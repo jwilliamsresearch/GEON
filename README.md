@@ -100,7 +100,7 @@ The example places are real. To refresh them from OpenStreetMap and Wikidata:
 
     uv run --with shapely tools/build_examples.py
 
-`explore.html` and `form.html` are edited by hand. `docs/shared/` holds the fonts, icons and map code from [jameswil.com](https://jameswil.com/), and is copied from there by its `scripts/share.sh`. Jameswil Sans and Jameswil Mono are copyright James Williams and are not covered by the licences below. The icons are [Phosphor](https://phosphoricons.com/) (MIT), and the maps use [Leaflet](https://leafletjs.com/) (BSD-2-Clause), [MapLibre](https://maplibre.org/) (BSD-3-Clause) and [OpenFreeMap](https://openfreemap.org/).
+`explore.html` and `form.html` are edited by hand. `docs/shared/` holds the fonts, icons and map code from [jameswil.com](https://jameswil.com/), and is copied from there by its `scripts/share.sh`. The icons are [Phosphor](https://phosphoricons.com/) (MIT), and the maps use [Leaflet](https://leafletjs.com/) (BSD-2-Clause), [MapLibre](https://maplibre.org/) (BSD-3-Clause) and [OpenFreeMap](https://openfreemap.org/).
 
 ## License
 

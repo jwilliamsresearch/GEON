@@ -17,7 +17,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
-body { margin: 0; background: var(--page); color: var(--text); font: 400 1.0625rem/1.6 "Jameswil Sans", system-ui, sans-serif; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 1.0625rem/1.6 "Hanken Grotesk", system-ui, sans-serif; }
 h1, h2, h3, h4 { margin: 0; line-height: 1.15; letter-spacing: -.015em; font-weight: 700; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem); line-height: 1; letter-spacing: -.028em; }
 h2 { font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.15rem); letter-spacing: -.02em; }
@@ -25,7 +25,7 @@ h3 { font-size: 1.2rem; }
 p { margin: 0 0 1rem; } p:last-child { margin-bottom: 0; }
 a { color: var(--link); text-underline-offset: .2em; }
 :is(a, button, pre, select, textarea, label):focus-visible, input:focus-visible + label { outline: 3px solid var(--coral); outline-offset: 2px; }
-code, pre, textarea { font-family: "Jameswil Mono", ui-monospace, monospace; }
+code, pre, textarea { font-family: "JetBrains Mono", ui-monospace, monospace; }
 :not(pre) > code { font-size: .92em; color: var(--syn-key); }
 pre { margin: 0; font-size: .875rem; line-height: 1.6; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; } th, td { padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -55,7 +55,7 @@ thead th { color: var(--dim); font-weight: 500; }
 .card pre { white-space: pre-wrap; font-size: .84rem; } .credit { position: absolute; right: 0; bottom: 0; width: calc(100% - 365px); margin: 0; font-size: .85rem; line-height: 1.4; text-align: right; } .credit a { color: inherit; }
 
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
-.btn, .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.3rem; border: 2px solid var(--button); border-radius: 99px; background: none; color: var(--text); font: 600 1rem "Jameswil Sans", sans-serif; text-decoration: none; cursor: pointer; }
+.btn, .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.3rem; border: 2px solid var(--button); border-radius: 99px; background: none; color: var(--text); font: 600 1rem "Hanken Grotesk", sans-serif; text-decoration: none; cursor: pointer; }
 .btn:hover, .chip:hover { background: color-mix(in srgb, var(--button) 12%, transparent); }
 .btn.main, .chip.active { background: var(--button); color: var(--on-button); }
 .chip { padding: .45rem 1.05rem; border-width: 1px; font-weight: 500; } .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
