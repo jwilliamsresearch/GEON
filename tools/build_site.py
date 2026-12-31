@@ -19,7 +19,7 @@ import tiktoken
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS, PAGES = ROOT / "docs", ROOT / "tools" / "pages"
-SITE = "https://jameswil.com/geon/"
+SITE = "https://jwilliamsresearch.github.io/GEON/"
 NAV = [("index", "About"), ("guide", "Guide"), ("examples", "Examples"), ("spec", "Spec"), ("explore", "Map"), ("form", "Build"), ("check", "Check")]
 AUTHOR = {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}
 COORD = re.compile(r"-?\d+(\.\d+)?, *-?\d+(\.\d+)?")

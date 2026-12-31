@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GEON specification 0.1.1: fields, vocabularies and syntax</title>
   <meta name="description" content="The full GEON specification: required and optional fields, place types, 13 experience scales, nesting, syntax, validation and GeoJSON conversion, with examples.">
-  <link rel="canonical" href="https://jameswil.com/geon/spec.html">
+  <link rel="canonical" href="https://jwilliamsresearch.github.io/GEON/spec.html">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="icon" type="image/png" href="icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GEON">
   <meta property="og:title" content="GEON specification 0.1.1: fields, vocabularies and syntax">
   <meta property="og:description" content="The full GEON specification: required and optional fields, place types, 13 experience scales, nesting, syntax, validation and GeoJSON conversion, with examples.">
-  <meta property="og:url" content="https://jameswil.com/geon/spec.html">
-  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta property="og:url" content="https://jwilliamsresearch.github.io/GEON/spec.html">
+  <meta property="og:image" content="https://jwilliamsresearch.github.io/GEON/og.png">
   <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="shared/JameswilSans.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
   <script>
     document.documentElement.classList.toggle('light', (localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light');
   </script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "name": "GEON specification 0.1.1: fields, vocabularies and syntax", "description": "The full GEON specification: required and optional fields, place types, 13 experience scales, nesting, syntax, validation and GeoJSON conversion, with examples.", "url": "https://jameswil.com/geon/spec.html", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "@type": "TechArticle", "headline": "GEON specification 0.1.1: fields, vocabularies and syntax", "dateModified": "2026-12-31", "isPartOf": {"@id": "https://jameswil.com/geon/#site"}, "version": "0.1.1", "datePublished": "2026-02", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "name": "GEON specification 0.1.1: fields, vocabularies and syntax", "description": "The full GEON specification: required and optional fields, place types, 13 experience scales, nesting, syntax, validation and GeoJSON conversion, with examples.", "url": "https://jwilliamsresearch.github.io/GEON/spec.html", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "@type": "TechArticle", "headline": "GEON specification 0.1.1: fields, vocabularies and syntax", "dateModified": "2026-12-31", "isPartOf": {"@id": "https://jwilliamsresearch.github.io/GEON/#site"}, "version": "0.1.1", "datePublished": "2026-02", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
 </head>
 
 <body>
@@ -575,7 +575,7 @@
 <li>Ask for GEON back when you want a proposal that a person can read and edit, then validate it.</li>
 <li>Treat what a model writes as a suggestion. Record it in <code>SOURCE</code> and lower its <code>CONFIDENCE</code>.</li>
 </ul>
-<p>In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The <a href="https://jameswil.com/geon/geojson.html">comparison page</a> measures the real examples. It has not been measured whether models reason better with it.</p>
+<p>In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The <a href="https://jwilliamsresearch.github.io/GEON/geojson.html">comparison page</a> measures the real examples. It has not been measured whether models reason better with it.</p>
 <h2 id="7-validation">7. Validation</h2>
 <div class="scroll"><table>
 <thead>
@@ -707,7 +707,7 @@
   <span class="geon-key">geometry:</span> <span class="geon-value">high (mapped outline, simplified)</span>
   <span class="geon-key">experience:</span> <span class="geon-value">medium (calculated from the map, not observed)</span>
 <span class="geon-key">UPDATED:</span> <span class="geon-value">2026-12-31</span></code></pre>
-<p>Everything in this example comes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © OpenStreetMap contributors, or is calculated from it. More are on the <a href="https://jameswil.com/geon/examples.html">examples page</a>.</p>
+<p>Everything in this example comes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © OpenStreetMap contributors, or is calculated from it. More are on the <a href="https://jwilliamsresearch.github.io/GEON/examples.html">examples page</a>.</p>
 <h2 id="appendix-b-reference-libraries">Appendix B. Reference libraries</h2>
 <div class="scroll"><table>
 <thead>

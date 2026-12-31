@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jameswil.com/geon/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jameswil.com/geon/check.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jameswil.com/geon/examples.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jameswil.com/geon/explore.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jameswil.com/geon/form.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jameswil.com/geon/geojson.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jameswil.com/geon/guide.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jameswil.com/geon/spec.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://jwilliamsresearch.github.io/GEON/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://jwilliamsresearch.github.io/GEON/check.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://jwilliamsresearch.github.io/GEON/examples.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://jwilliamsresearch.github.io/GEON/explore.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://jwilliamsresearch.github.io/GEON/form.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://jwilliamsresearch.github.io/GEON/geojson.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://jwilliamsresearch.github.io/GEON/guide.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://jwilliamsresearch.github.io/GEON/spec.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

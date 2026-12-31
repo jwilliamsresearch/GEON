@@ -246,7 +246,7 @@ GeoJSON rarely says how a place feels, so a converted document needs a person to
 - Ask for GEON back when you want a proposal that a person can read and edit, then validate it.
 - Treat what a model writes as a suggestion. Record it in `SOURCE` and lower its `CONFIDENCE`.
 
-In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The [comparison page](https://jameswil.com/geon/geojson.html) measures the real examples. It has not been measured whether models reason better with it.
+In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The [comparison page](https://jwilliamsresearch.github.io/GEON/geojson.html) measures the real examples. It has not been measured whether models reason better with it.
 
 ## 7. Validation
 
@@ -365,7 +365,7 @@ CONFIDENCE:
 UPDATED: 2026-12-31
 ```
 
-Everything in this example comes from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, or is calculated from it. More are on the [examples page](https://jameswil.com/geon/examples.html).
+Everything in this example comes from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, or is calculated from it. More are on the [examples page](https://jwilliamsresearch.github.io/GEON/examples.html).
 
 ## Appendix B. Reference libraries
 

@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://jameswil.com/geon/">Website</a> ·
+  <a href="https://jwilliamsresearch.github.io/GEON/">Website</a> ·
   <a href="spec.md">Specification</a> ·
-  <a href="https://jameswil.com/geon/explore.html">Map Explorer</a> ·
-  <a href="https://jameswil.com/geon/form.html">Place Builder</a> ·
-  <a href="https://jameswil.com/geon/check.html">Checker</a> ·
+  <a href="https://jwilliamsresearch.github.io/GEON/explore.html">Map Explorer</a> ·
+  <a href="https://jwilliamsresearch.github.io/GEON/form.html">Place Builder</a> ·
+  <a href="https://jwilliamsresearch.github.io/GEON/check.html">Checker</a> ·
   <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper</a>
 </p>
 
@@ -82,7 +82,7 @@ Each implementation parses and generates GEON and converts from GeoJSON. The Pyt
 
 ## Specification
 
-See [`spec.md`](spec.md) for the complete version 0.1.1 specification, also [on the web](https://jameswil.com/geon/spec.html). Version 0.1.1 is an editorial revision: the format is the same as 0.1.0. It covers:
+See [`spec.md`](spec.md) for the complete version 0.1.1 specification, also [on the web](https://jwilliamsresearch.github.io/GEON/spec.html). Version 0.1.1 is an editorial revision: the format is the same as 0.1.0. It covers:
 - **Core Fields**: `PLACE`, `TYPE`, `LOCATION`, `BOUNDARY`.
 - **Semantic Fields**: `PURPOSE`, `EXPERIENCE`, `CHARACTER`.
 - **Relational Fields**: `ADJACENCIES`, `CONNECTIVITY`, `CONTAINS`.
@@ -100,7 +100,7 @@ The example places are real. To refresh them from OpenStreetMap and Wikidata:
 
     uv run --with shapely tools/build_examples.py
 
-`explore.html` and `form.html` are edited by hand. `docs/shared/` holds the fonts, icons and map code from [jameswil.com](https://jameswil.com/), and is copied from there. Jameswil Sans and Jameswil Mono are copyright James Williams and are not covered by the licences below. The icons are [Phosphor](https://phosphoricons.com/) (MIT), and the maps use [Leaflet](https://leafletjs.com/) (BSD-2-Clause), [MapLibre](https://maplibre.org/) (BSD-3-Clause) and [OpenFreeMap](https://openfreemap.org/).
+`explore.html` and `form.html` are edited by hand. `docs/shared/` holds the fonts, icons and map code from [jameswil.com](https://jameswil.com/), and is copied from there by its `scripts/share.sh`. Jameswil Sans and Jameswil Mono are copyright James Williams and are not covered by the licences below. The icons are [Phosphor](https://phosphoricons.com/) (MIT), and the maps use [Leaflet](https://leafletjs.com/) (BSD-2-Clause), [MapLibre](https://maplibre.org/) (BSD-3-Clause) and [OpenFreeMap](https://openfreemap.org/).
 
 ## License
 
