@@ -94,7 +94,7 @@
     <main class="doc" id="main">
 <p><strong>Geospatial Experience-Oriented Notation, version 0.1.1</strong></p>
 <ul>
-<li><strong>Status:</strong> Draft, open for comment</li>
+<li><strong>Status:</strong> Final. No further versions are planned, and the format is no longer supported</li>
 <li><strong>Published:</strong> February 2026 (0.1.0). Revised December 2026 (0.1.1)</li>
 <li><strong>Author:</strong> James Williams</li>
 <li><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
@@ -575,7 +575,7 @@
 <li>Ask for GEON back when you want a proposal that a person can read and edit, then validate it.</li>
 <li>Treat what a model writes as a suggestion. Record it in <code>SOURCE</code> and lower its <code>CONFIDENCE</code>.</li>
 </ul>
-<p>In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The <a href="https://jameswil.com/geon/geojson.html">comparison page</a> measures the real examples. It has not yet been measured whether models reason better with it.</p>
+<p>In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The <a href="https://jameswil.com/geon/geojson.html">comparison page</a> measures the real examples. It has not been measured whether models reason better with it.</p>
 <h2 id="7-validation">7. Validation</h2>
 <div class="scroll"><table>
 <thead>
@@ -653,7 +653,7 @@
     <span class="geon-key">event:</span> <span class="geon-value">opened</span>
   - <span class="geon-key">year:</span> <span class="geon-value">2007</span>
     <span class="geon-key">event:</span> <span class="geon-value">listed as a World Heritage Site</span></code></pre>
-<p>You may add fields of your own. Write the name in capitals with underscores, and choose one that is unlikely to clash with a later version.</p>
+<p>You may add fields of your own. Write the name in capitals with underscores.</p>
 <h2 id="appendix-a-a-full-example">Appendix A. A full example</h2>
 <pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Bull Ring Markets, Birmingham</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
@@ -740,18 +740,18 @@
 <tr>
 <td>To GeoJSON</td>
 <td>Yes</td>
-<td>Not yet</td>
-<td>Not yet</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Validate</td>
 <td>Yes</td>
-<td>Not yet</td>
-<td>Not yet</td>
+<td>No</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<p>Known limits: when writing a document out, the libraries keep only the main fields of a nested place. The Python library does not yet write <code>HISTORY</code> in a form it can read back.</p>
+<p>Known limits: when writing a document out, the libraries keep only the main fields of a nested place. The Python library does not write <code>HISTORY</code> in a form it can read back.</p>
 <h2 id="appendix-c-changes">Appendix C. Changes</h2>
 <h3 id="011-december-2026">0.1.1, December 2026</h3>
 <ul>
@@ -761,6 +761,7 @@
 <li>Listed what each library supports.</li>
 <li>Replaced every example with a real place, built from OpenStreetMap and Wikidata.</li>
 <li>Made no change to fields, vocabularies or validation rules.</li>
+<li>This is the final version.</li>
 </ul>
 <h3 id="010-february-2026">0.1.0, February 2026</h3>
 <ul>
@@ -778,6 +779,7 @@
         <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
         <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
       </div>
+      <p>GEON is complete. Version 0.1.1, December 2026, is the final version. Everything stays online and free to use, with no further updates or support.</p>
       <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
     </div>
   </footer>

@@ -75,6 +75,7 @@
         <div class="sun"><strong>13</strong>shared scales for how a place feels</div>
         <div class="coral"><strong>3</strong>required fields: a name, a type and a location</div>
       </div>
+      <p class="final"><i class="i i-seal-check" aria-hidden="true"></i><span><strong>This is the final version of GEON.</strong> It is complete and free to use, and is no longer updated or supported.</span></p>
       <p class="note">Measured across the <a href="examples.html">11 example places</a>, all built from OpenStreetMap and Wikidata. GeoJSON squeezed onto one line is smaller still, though hard to read: GEON takes 15% more than that. <a href="geojson.html">See how the formats compare</a>.</p>
 
       <section class="wide" id="demo">
@@ -158,7 +159,7 @@ fn main() {
 }</pre>
             <pre id="lib-js" class="lib-content" tabindex="0">git clone https://github.com/jwilliamsresearch/GEON.git
 
-// The library is TypeScript source, not yet on npm. Run with: npx tsx example.ts
+// The library is TypeScript source, not on npm. Run with: npx tsx example.ts
 import { parse } from './GEON/geon-js/src';
 
 const place = parse(`PLACE: Old Market Square
@@ -174,10 +175,10 @@ console.log(place.place);   // Old Market Square</pre>
         <h2>Common questions</h2>
         <div class="qa">
           <div><h3>Does it replace GeoJSON?</h3><p>No. GeoJSON is still the right choice for drawing shapes and storing geometry. GEON is for the point where a person or a model has to reason about a place. <a href="geojson.html">Compare the two</a>.</p></div>
-          <div><h3>Do language models reason better with it?</h3><p>That has not been measured yet. The paper shows that two models could describe a place from a GEON file. It measured size and not reasoning. A comparison of reasoning quality is future work.</p></div>
+          <div><h3>Do language models reason better with it?</h3><p>That has not been measured. The paper shows that two models could describe a place from a GEON file. It measured size and not reasoning. A comparison of reasoning quality is future work.</p></div>
           <div><h3>Do I need to write code?</h3><p>No. The <a href="form.html">Place Builder</a> writes the file for you, and any text editor will do if you would rather type it.</p></div>
           <div><h3>Is it free to use?</h3><p>Yes. The specification is CC BY 4.0 and the libraries are MIT, so both can be used commercially.</p></div>
-          <div><h3>Is it finished?</h3><p>It is a draft at version 0.1.1. Comments are welcome through <a href="https://github.com/jwilliamsresearch/GEON/issues">GitHub issues</a>.</p></div>
+          <div><h3>Is it still being developed?</h3><p>No. Version 0.1.1, from December 2026, is the final version. The site, tools and code stay online as they are, with no further updates or support. The licences let anyone copy GEON and carry it on.</p></div>
         </div>
       </section>
 
@@ -206,6 +207,7 @@ console.log(place.place);   // Old Market Square</pre>
         <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
         <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
       </div>
+      <p>GEON is complete. Version 0.1.1, December 2026, is the final version. Everything stays online and free to use, with no further updates or support.</p>
       <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
     </div>
   </footer>

@@ -2,7 +2,7 @@
 
 **Geospatial Experience-Oriented Notation, version 0.1.1**
 
-- **Status:** Draft, open for comment
+- **Status:** Final. No further versions are planned, and the format is no longer supported
 - **Published:** February 2026 (0.1.0). Revised December 2026 (0.1.1)
 - **Author:** James Williams
 - **Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
@@ -246,7 +246,7 @@ GeoJSON rarely says how a place feels, so a converted document needs a person to
 - Ask for GEON back when you want a proposal that a person can read and edit, then validate it.
 - Treat what a model writes as a suggestion. Record it in `SOURCE` and lower its `CONFIDENCE`.
 
-In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The [comparison page](https://jameswil.com/geon/geojson.html) measures the real examples. It has not yet been measured whether models reason better with it.
+In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The [comparison page](https://jameswil.com/geon/geojson.html) measures the real examples. It has not been measured whether models reason better with it.
 
 ## 7. Validation
 
@@ -306,7 +306,7 @@ HISTORY:
     event: listed as a World Heritage Site
 ```
 
-You may add fields of your own. Write the name in capitals with underscores, and choose one that is unlikely to clash with a later version.
+You may add fields of your own. Write the name in capitals with underscores.
 
 ## Appendix A. A full example
 
@@ -374,10 +374,10 @@ Everything in this example comes from [OpenStreetMap](https://www.openstreetmap.
 | Read GEON | Yes | Yes | Yes |
 | Write GEON | Yes | Yes | Yes |
 | From GeoJSON | Yes | Yes | Yes |
-| To GeoJSON | Yes | Not yet | Not yet |
-| Validate | Yes | Not yet | Not yet |
+| To GeoJSON | Yes | No | No |
+| Validate | Yes | No | No |
 
-Known limits: when writing a document out, the libraries keep only the main fields of a nested place. The Python library does not yet write `HISTORY` in a form it can read back.
+Known limits: when writing a document out, the libraries keep only the main fields of a nested place. The Python library does not write `HISTORY` in a form it can read back.
 
 ## Appendix C. Changes
 
@@ -389,6 +389,7 @@ Known limits: when writing a document out, the libraries keep only the main fiel
 - Listed what each library supports.
 - Replaced every example with a real place, built from OpenStreetMap and Wikidata.
 - Made no change to fields, vocabularies or validation rules.
+- This is the final version.
 
 ### 0.1.0, February 2026
 

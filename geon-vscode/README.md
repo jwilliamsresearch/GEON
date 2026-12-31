@@ -13,9 +13,6 @@ This extension adds language support for **GEON (Geospatial Experience-Oriented 
 2. Navigate to `geon-vscode`.
 3. Run `code --install-extension .` (requires packaging) or open the folder in VS Code and press `F5` to debug.
 
-## Contributing
+## Status
 
-This is a basic grammar-based extension. Future updates could include:
-- Snippets for common place types.
-- A semantic validator using the `geon-rs` binary.
-- Live preview of GeoJSON output.
+This extension is complete and no longer updated or supported.

@@ -38,6 +38,8 @@ ADJACENCIES:
 
 *Data: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL) and Wikidata (CC0).*
 
+> **Final version.** GEON is complete and no longer updated or supported. See [Status](#status).
+
 ## The GEON Philosophy
 
 ### 1. Place > Geometry
@@ -74,14 +76,9 @@ Each implementation parses and generates GEON and converts from GeoJSON. The Pyt
 
 *Note: the Python library converts in both directions. See section 5 of the [specification](spec.md).*
 
-## Ecosystem & Future Ideas
+## Status
 
-We are actively exploring tools to enhance the GEON ecosystem. Contributions are welcome!
-
-- **CLI Tool**: A unified `geon` command-line tool (likely via `geon-rs`) for validating, formatting, and converting files.
-- **IDE Support**: A VS Code extension for syntax highlighting, snippets, and live validation.
-- **MCP Server**: A Model Context Protocol server to allow LLMs to natively search and read GEON repositories.
-- **QGIS Plugin**: A plugin to render `.geon` files directly on QGIS canvases by converting them to GeoJSON on the fly.
+**GEON is complete and no longer supported.** Version 0.1.1, December 2026, is the final version. The site, specification and code stay online and free to use, but there will be no further updates, fixes or support. The licences let anyone copy it and carry it on.
 
 ## Specification
 
