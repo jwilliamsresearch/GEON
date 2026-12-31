@@ -1,0 +1,78 @@
+<!--{"title": "GEON vs GeoJSON: which format for places and LLMs?", "description": "How GEON and GeoJSON differ, with the same place in both, token counts, what is lost in conversion, and when to use each with maps, databases and language models.", "nav": "", "type": "article"}-->
+  <main id="main">
+    <div class="field"><div class="wrap top"><h1>GEON and GeoJSON</h1><p>One draws places and the other describes them. Here is the same square in both, and how to choose.</p></div></div>
+    <div class="wrap">
+      <section class="wide">
+        <h2>The same place, twice</h2>
+        <p>Both hold the same facts about Nottingham's Market Square.</p>
+        <div class="pair">
+          <div class="panel"><header>GEON <span>{{tokens:geon}} tokens</span></header><pre tabindex="0">{{geon:PLACE: Nottingham Market Square
+TYPE: public_space
+LOCATION: 52.9534, -1.1499
+PURPOSE:
+  - civic gathering
+  - events and festivals
+EXPERIENCE:
+  openness: high
+  noise_level: moderate
+ADJACENCIES:
+  - Council House (immediate east)}}</pre></div>
+          <div class="panel"><header>GeoJSON <span>{{tokens:pretty}} tokens, or {{tokens:compact}} on one line</span></header><pre tabindex="0">{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -1.1499,
+      52.9534
+    ]
+  },
+  "properties": {
+    "name": "Nottingham Market Square",
+    "geon_type": "public_space",
+    "purpose": [
+      "civic gathering",
+      "events and festivals"
+    ],
+    "experience": {
+      "openness": "high",
+      "noise_level": "moderate"
+    },
+    "adjacencies": [
+      "Council House (immediate east)"
+    ]
+  }
+}</pre></div>
+        </div>
+      </section>
+      <section class="row" id="tokens">
+        <h2>How many tokens</h2>
+        <div><p>In this example GEON takes {{tokens:geon}} tokens. GeoJSON takes {{tokens:pretty}} laid out in the usual way, and {{tokens:compact}} with every space and line break removed. Most of the saving is in brackets, quotes and indentation.</p><p>So if you only care about size, compact GeoJSON comes close. It is also hard for a person to read, and its property names mean whatever their author decided. Across the fuller comparison in <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>, GEON used 20% fewer tokens.</p><p>Counted with the <code>cl100k_base</code> tokeniser. Other models count a little differently.</p></div>
+      </section>
+      <section class="row" id="differences">
+        <h2>How they differ</h2>
+        <div><div class="scroll"><table><thead><tr><th></th><th>GEON</th><th>GeoJSON</th><th>WKT</th></tr></thead><tbody>
+<tr><th>Written for</th><td>People and language models</td><td>Software</td><td>Software</td></tr>
+<tr><th>Meaning</th><td>Named fields with shared words</td><td>Open properties, no shared meaning</td><td>None</td></tr>
+<tr><th>How a place feels</th><td>13 scales</td><td>Nothing built in</td><td>None</td></tr>
+<tr><th>Relationships</th><td>Written out</td><td>Must be computed</td><td>Must be computed</td></tr>
+<tr><th>Change over time</th><td>Built in</td><td>Nothing built in</td><td>None</td></tr>
+<tr><th>Lines and complex shapes</th><td>One boundary</td><td>All common shapes</td><td>All common shapes</td></tr>
+<tr><th>Order of coordinates</th><td>Latitude, longitude</td><td>Longitude, latitude</td><td>Usually longitude, latitude</td></tr>
+<tr><th>Software support</th><td>Three small libraries</td><td>Almost everything</td><td>Most spatial databases</td></tr></tbody></table></div></div>
+      </section>
+      <section class="row" id="choose">
+        <h2>Which to use</h2>
+        <div><h3>Use GeoJSON when</h3><ul><li>you are drawing on a map, or sending shapes between systems</li><li>geometry has to be exact, or has holes, lines or many parts</li><li>you need tools that already exist</li></ul><h3>Use GEON when</h3><ul><li>a language model has to answer questions about a place</li><li>people will read, write or argue with the description</li><li>what a place is like matters more than its outline</li></ul><p>Many projects want both: GeoJSON for the map, and a GEON file beside it for the description, joined by <code>ID</code>.</p></div>
+      </section>
+      <section class="row" id="convert">
+        <h2>Converting</h2>
+        <div><p>The <a href="check.html">checker</a> turns GEON into GeoJSON in the browser, and the <a href="explore.html">Map Explorer</a> goes the other way. In Python:</p><pre class="block" tabindex="0">import json
+import geon
+
+place = geon.parse(open("square.geon").read())
+json.dump(geon.to_geojson(place), open("square.geojson", "w"))
+
+back = geon.from_geojson(json.load(open("square.geojson")))</pre><p>Going to GeoJSON leaves out nested places, views, lifespan and history. Coming back, the converter restores the name, type, location, boundary, purposes, experience and sources. Keep the GEON file as the original.</p></div>
+      </section>
+    </div>
+  </main>

@@ -6,19 +6,19 @@
 const HERO_PLACES = [
     {
         name: "Nottingham Market Square",
-        lat: 52.9548,
-        lon: -1.1581,
+        lat: 52.9534,
+        lon: -1.1499,
         zoom: 16.5,
         text: `PLACE: Nottingham Market Square
 TYPE: public_space
-LOCATION: 52.9548, -1.1581
+LOCATION: 52.9534, -1.1499
 AREA: 22000 sqm
 PURPOSE:
   - civic gathering
   - events
 EXPERIENCE:
   openness: high
-  activity_density: variable`
+  activity_density: busy`
     },
     {
         name: "Eiffel Tower",
@@ -92,7 +92,7 @@ PURPOSE:
   - recreation
 CHARACTER:
   - Bethesda Terrace
-  - "Lung of the city"
+  - lung of the city
 ECOLOGY:
   habitat_type: constructed nature
   biodiversity: diverse`

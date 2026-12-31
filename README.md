@@ -10,6 +10,7 @@
   <a href="spec.md">Specification</a> ·
   <a href="https://jameswil.com/geon/explore.html">Map Explorer</a> ·
   <a href="https://jameswil.com/geon/form.html">Place Builder</a> ·
+  <a href="https://jameswil.com/geon/check.html">Checker</a> ·
   <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper</a>
 </p>
 
@@ -22,7 +23,7 @@ GEON (Geospatial Experience-Oriented Notation) bridges the gap between machine-o
 ```yaml
 PLACE: Nottingham Market Square
 TYPE: public_space
-LOCATION: 52.9548, -1.1581
+LOCATION: 52.9534, -1.1499
 PURPOSE:
   - civic gathering
   - events and festivals
@@ -31,7 +32,7 @@ EXPERIENCE:
   activity_density: variable
   noise_level: moderate
 ADJACENCIES:
-  - Council House (immediate west)
+  - Council House (immediate east)
 TEMPORAL:
   weekday_footfall: 2000-3000 people/hour
 ```
@@ -80,7 +81,6 @@ We are actively exploring tools to enhance the GEON ecosystem. Contributions are
 - **IDE Support**: A VS Code extension for syntax highlighting, snippets, and live validation.
 - **MCP Server**: A Model Context Protocol server to allow LLMs to natively search and read GEON repositories.
 - **QGIS Plugin**: A plugin to render `.geon` files directly on QGIS canvases by converting them to GeoJSON on the fly.
-- **Web Validator**: A simple drag-and-drop web app to check GEON file validity and preview its structure.
 
 ## Specification
 
@@ -90,11 +90,17 @@ See [`spec.md`](spec.md) for the complete version 0.1.1 specification, also [on 
 - **Relational Fields**: `ADJACENCIES`, `CONNECTIVITY`, `CONTAINS`.
 - **Temporal Fields**: `TEMPORAL`, `LIFESPAN`.
 
+
+
+## Editing the website
+
+The site is in `docs/`. The pages are built from `spec.md`, `docs/examples/` and `tools/pages/`:
+
+    uv run --with markdown --with tiktoken tools/build_site.py
+
+`explore.html` and `form.html` are edited by hand. `docs/shared/` holds the fonts, icons and map code from [jameswil.com](https://jameswil.com/), and is copied from there. Jameswil Sans and Jameswil Mono are copyright James Williams and are not covered by the licences below. The icons are [Phosphor](https://phosphoricons.com/) (MIT), and the maps use [Leaflet](https://leafletjs.com/) (BSD-2-Clause), [MapLibre](https://maplibre.org/) (BSD-3-Clause) and [OpenFreeMap](https://openfreemap.org/).
+
 ## License
 
 GEON Specification: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 Code Implementations: MIT License
-
-## Editing the website
-
-The site is in `docs/`. After changing `spec.md`, rebuild its web page with `uv run --with markdown tools/build_site.py`.

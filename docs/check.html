@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEON checker: validate a file and convert it to GeoJSON</title>
+  <meta name="description" content="Paste a GEON file to check it against the specification. Finds missing fields, values off the scales and indentation mistakes by line, and converts to GeoJSON.">
+  <link rel="canonical" href="https://jameswil.com/geon/check.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEON">
+  <meta property="og:title" content="GEON checker: validate a file and convert it to GeoJSON">
+  <meta property="og:description" content="Paste a GEON file to check it against the specification. Finds missing fields, values off the scales and indentation mistakes by line, and converts to GeoJSON.">
+  <meta property="og:url" content="https://jameswil.com/geon/check.html">
+  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="shared/JameswilSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script>
+    document.documentElement.classList.toggle('light', (localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light');
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "name": "GEON checker: validate a file and convert it to GeoJSON", "description": "Paste a GEON file to check it against the specification. Finds missing fields, values off the scales and indentation mistakes by line, and converts to GeoJSON.", "url": "https://jameswil.com/geon/check.html", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "@type": "WebApplication", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+    <nav aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="guide.html">Guide</a>
+      <a href="examples.html">Examples</a>
+      <a href="spec.html">Spec</a>
+      <a href="explore.html">Map</a>
+      <a href="form.html">Build</a>
+      <a href="check.html" aria-current="page">Check</a>
+    </nav>
+    <button class="theme" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="i i-moon" aria-hidden="true"></i><i class="i i-sun" aria-hidden="true"></i></button>
+  </header>
+  <main id="main">
+    <div class="field"><div class="wrap top"><h1>Check a GEON file</h1><p>Paste a file or open one. It is checked in your browser and never uploaded.</p></div></div>
+    <div class="wrap">
+      <div class="checker">
+        <div>
+          <div class="tools" style="margin-bottom:1rem">
+            <select id="example" aria-label="Load an example"><option value="">Load an example</option><option value="nottingham-market-square">Nottingham Market Square</option><option value="birmingham-bullring-markets">Birmingham Bullring Markets</option><option value="central-park">Central Park</option><option value="cn-tower">CN Tower</option><option value="eiffel-tower">Eiffel Tower</option><option value="elizabeth-tower-big-ben">Elizabeth Tower (Big Ben)</option><option value="nottingham-castle">Nottingham Castle</option><option value="sherwood-forest">Sherwood Forest</option><option value="square-one-shopping-centre">Square One Shopping Centre</option><option value="sydney-opera-house">Sydney Opera House</option><option value="taj-mahal">Taj Mahal</option><option value="uluru-ayers-rock">Uluru / Ayers Rock</option><option value="varanasi-ghats">Varanasi Ghats</option></select>
+            <span><input type="file" id="file" accept=".geon,.txt,text/plain"><label class="filebtn" for="file">Open a file</label></span>
+          </div>
+          <textarea id="input" spellcheck="false" aria-label="GEON file" placeholder="PLACE: Victoria Park&#10;TYPE: public_space&#10;LOCATION: 52.9564, -1.1389"></textarea>
+        </div>
+        <div>
+          <div class="verdict" id="verdict" role="status">Paste a GEON file to check it.</div>
+          <ul id="issues"></ul>
+          <div class="panel"><header>As GeoJSON <button class="btn" style="padding:.3rem .9rem;border-width:1px" data-copy="geojson"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></header><pre id="geojson" tabindex="0"></pre></div>
+        </div>
+      </div>
+      <section class="row" id="levels">
+        <h2>What it looks for</h2>
+        <div><ul><li><strong>Errors</strong> make a file invalid: a missing name, type or location, or coordinates out of range.</li><li><strong>Warnings</strong> are worth a look: a value off its scale, a boundary that is not closed, or indentation that would make a line be skipped.</li><li><strong>Suggestions</strong> are recommended fields that are empty. A short file is fine without them.</li></ul><p>These are the rules in <a href="spec.html#7-validation">section 7 of the specification</a>, plus checks on layout.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <h2>Write down what a place is like.</h2>
+      <div class="cols">
+        <div><h3>Learn</h3><ul><li><a href="guide.html">Guide</a></li><li><a href="examples.html">Examples</a></li><li><a href="spec.html">Specification</a></li><li><a href="geojson.html">GEON and GeoJSON</a></li></ul></div>
+        <div><h3>Tools</h3><ul><li><a href="explore.html">Map Explorer</a></li><li><a href="form.html">Place Builder</a></li><li><a href="check.html">Checker</a></li></ul></div>
+        <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
+        <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
+      </div>
+      <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="geon.js"></script>
+  <script src="check.js"></script>
+</body>
+
+</html>

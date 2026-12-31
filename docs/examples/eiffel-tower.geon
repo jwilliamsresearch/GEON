@@ -1,0 +1,12 @@
+PLACE: Eiffel Tower
+TYPE: landmark
+LOCATION: 48.8584, 2.2945
+ELEVATION: 330m (tip)
+PART_OF: Paris, France
+ADJACENCIES:
+  - Champ de Mars
+  - River Seine
+CHARACTER:
+  - wrought iron construction
+  - global icon
+  - engineering marvel

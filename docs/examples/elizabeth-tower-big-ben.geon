@@ -1,0 +1,10 @@
+PLACE: Elizabeth Tower (Big Ben)
+TYPE: landmark
+LOCATION: 51.5007, -0.1246
+PART_OF: Palace of Westminster
+BUILT_FORM:
+  style: neo-gothic
+PURPOSE:
+  - clock tower
+  - timekeeping
+  - symbol of London

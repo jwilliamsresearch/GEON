@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEON examples: 13 places described in plain text</title>
+  <meta name="description" content="Thirteen example GEON files to read, copy and download, from the Eiffel Tower and Uluru to a street market with places nested inside it. Free to reuse.">
+  <link rel="canonical" href="https://jameswil.com/geon/examples.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEON">
+  <meta property="og:title" content="GEON examples: 13 places described in plain text">
+  <meta property="og:description" content="Thirteen example GEON files to read, copy and download, from the Eiffel Tower and Uluru to a street market with places nested inside it. Free to reuse.">
+  <meta property="og:url" content="https://jameswil.com/geon/examples.html">
+  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="shared/JameswilSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script>
+    document.documentElement.classList.toggle('light', (localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light');
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "name": "GEON examples: 13 places described in plain text", "description": "Thirteen example GEON files to read, copy and download, from the Eiffel Tower and Uluru to a street market with places nested inside it. Free to reuse.", "url": "https://jameswil.com/geon/examples.html", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "@type": "TechArticle", "headline": "GEON examples: 13 places described in plain text", "dateModified": "2026-12-31", "isPartOf": {"@id": "https://jameswil.com/geon/#site"}}</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+    <nav aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="guide.html">Guide</a>
+      <a href="examples.html" aria-current="page">Examples</a>
+      <a href="spec.html">Spec</a>
+      <a href="explore.html">Map</a>
+      <a href="form.html">Build</a>
+      <a href="check.html">Check</a>
+    </nav>
+    <button class="theme" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="i i-moon" aria-hidden="true"></i><i class="i i-sun" aria-hidden="true"></i></button>
+  </header>
+  <main id="main">
+    <div class="field"><div class="wrap top"><h1>GEON examples</h1><p>Thirteen places, from a few lines to a full record. Copy one and change it to describe somewhere you know.</p></div></div>
+    <div class="wrap">
+      <section class="row example" id="nottingham-market-square">
+        <div><h2>Nottingham Market Square</h2><p>Public space</p></div>
+        <div>
+          <pre class="block" id="x-nottingham-market-square" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.95340, -1.14990</span>
+<span class="geon-key">AREA:</span> <span class="geon-value">22000 sqm</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - civic gathering</span>
+<span class="geon-list">  - events and festivals</span>
+<span class="geon-list">  - informal commerce</span>
+<span class="geon-list">  - circulation</span>
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
+  <span class="geon-key">enclosure:</span> <span class="geon-value">medium</span>
+  <span class="geon-key">accessibility:</span> <span class="geon-value">high</span>
+  <span class="geon-key">activity_density:</span> <span class="geon-value">busy (daytime), sparse (evening)</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - one of the largest public squares in England</span>
+<span class="geon-list">  - Georgian and Victorian surrounding architecture</span>
+<span class="geon-list">  - civic focal point since medieval era</span>
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - Old Market Square tram stop (beside the square)</span>
+<span class="geon-list">  - Council House (immediate east)</span>
+<span class="geon-list">  - Exchange Arcade (southeast corner)</span>
+<span class="geon-section">CONNECTIVITY:</span>
+  <span class="geon-key">pedestrian_entries:</span> <span class="geon-value">6</span>
+  <span class="geon-key">vehicular_access:</span> <span class="geon-value">restricted</span>
+  <span class="geon-key">public_transport:</span> <span class="geon-value">tram (adjacent)</span>
+<span class="geon-section">TEMPORAL:</span>
+  <span class="geon-key">weekday_footfall:</span> <span class="geon-value">2000-3000 people/hour</span>
+  <span class="geon-key">weekend_events:</span> <span class="geon-value">2-3 per month</span>
+  <span class="geon-key">evening_activity:</span> <span class="geon-value">low (20% of daytime)</span>
+<span class="geon-section">SOURCE:</span>
+<span class="geon-list">  - field survey (2025-01)</span>
+<span class="geon-list">  - OpenStreetMap</span>
+<span class="geon-key">UPDATED:</span> <span class="geon-value">2025-01-15</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-nottingham-market-square"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/nottingham-market-square.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=nottingham-market-square"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="birmingham-bullring-markets">
+        <div><h2>Birmingham Bullring Markets</h2><p>Public space, with places inside it</p></div>
+        <div>
+          <pre class="block" id="x-birmingham-bullring-markets" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Bullring Markets</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">ID:</span> <span class="geon-value">osgb:1000000347112034</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4777, -1.8933</span>
+<span class="geon-section">BOUNDARY:</span>
+<span class="geon-list">  - 52.4780, -1.8940</span>
+<span class="geon-list">  - 52.4780, -1.8926</span>
+<span class="geon-list">  - 52.4774, -1.8926</span>
+<span class="geon-list">  - 52.4774, -1.8940</span>
+<span class="geon-list">  - 52.4780, -1.8940</span>
+<span class="geon-key">AREA:</span> <span class="geon-value">4200 sqm</span>
+<span class="geon-key">ELEVATION:</span> <span class="geon-value">142m above sea level</span>
+
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - retail (fresh food, flowers, clothing)</span>
+<span class="geon-list">  - social gathering</span>
+<span class="geon-list">  - cultural heritage (market tradition since 1166)</span>
+<span class="geon-list">  - circulation (pedestrian link)</span>
+
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">medium</span>
+  <span class="geon-key">enclosure:</span> <span class="geon-value">medium-high (surrounding buildings)</span>
+  <span class="geon-key">activity_density:</span> <span class="geon-value">high (weekdays), very_high (weekends)</span>
+  <span class="geon-key">noise_level:</span> <span class="geon-value">loud</span>
+  <span class="geon-key">visual_complexity:</span> <span class="geon-value">very_high (stalls, signage, products)</span>
+  <span class="geon-key">sense_of_safety:</span> <span class="geon-value">high (daytime), moderate (evening)</span>
+  <span class="geon-key">social_diversity:</span> <span class="geon-value">very_high</span>
+
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - vibrant (energetic street market atmosphere)</span>
+<span class="geon-list">  - diverse (multicultural vendors and shoppers)</span>
+<span class="geon-list">  - authentic (working market, not tourist recreation)</span>
+<span class="geon-list">  - gritty (worn surfaces, informal trade)</span>
+
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - Bullring Shopping Centre (immediate south)</span>
+<span class="geon-list">  - St Martin's Church (100m west)</span>
+<span class="geon-list">  - Moor Street Station (200m east)</span>
+<span class="geon-list">  - Smithfield Market site (300m north)</span>
+
+<span class="geon-section">CONNECTIVITY:</span>
+  <span class="geon-key">pedestrian_entries:</span> <span class="geon-value">4 (north, south, east, west)</span>
+  <span class="geon-key">vehicular_access:</span> <span class="geon-value">service only (05:00-11:00)</span>
+  <span class="geon-key">cycling:</span> <span class="geon-value">Rea Valley Route (via Digbeth)</span>
+
+<span class="geon-section">CONTAINS:</span>
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">Outdoor Market</span>
+    <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4777, -1.8935</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">retail (fresh produce, flowers)</span>
+    <span class="geon-section">TEMPORAL:</span>
+      <span class="geon-key">trading_days:</span> <span class="geon-value">Tuesday, Thursday, Friday, Saturday</span>
+      <span class="geon-key">trading_hours:</span> <span class="geon-value">09:00-17:00</span>
+
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">Rag Market</span>
+    <span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4776, -1.8931</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">retail (clothing, textiles, household)</span>
+    <span class="geon-section">TEMPORAL:</span>
+      <span class="geon-key">trading_days:</span> <span class="geon-value">Tuesday, Thursday, Friday, Saturday</span>
+      <span class="geon-key">trading_hours:</span> <span class="geon-value">09:00-17:00</span>
+
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Digbeth and Eastside</span>
+
+<span class="geon-section">VIEWSHEDS:</span>
+<span class="geon-list">  - St Martin's Church spire (prominent, 100m west)</span>
+<span class="geon-list">  - Rotunda (visible, 200m southwest)</span>
+<span class="geon-list">  - Selfridges building (immediate south, iconic facade)</span>
+
+<span class="geon-section">TEMPORAL:</span>
+  <span class="geon-key">weekday_footfall:</span> <span class="geon-value">5000-8000 people/hour (Thursday peak)</span>
+  <span class="geon-key">weekend_footfall:</span> <span class="geon-value">8000-12000 people/hour (Saturday peak)</span>
+  <span class="geon-key">seasonal_variation:</span> <span class="geon-value">+30% December (Christmas), -20% January</span>
+  <span class="geon-key">event_schedule:</span> <span class="geon-value">none (regular trading only)</span>
+
+<span class="geon-section">BUILT_FORM:</span>
+  <span class="geon-key">market_hall_height:</span> <span class="geon-value">2 stories</span>
+  <span class="geon-key">stall_configuration:</span> <span class="geon-value">modular (2m x 2m typical)</span>
+  <span class="geon-key">canopy:</span> <span class="geon-value">metal frame with fabric (outdoor market)</span>
+  <span class="geon-key">materials:</span> <span class="geon-value">brick (hall), steel and fabric (outdoor), asphalt (ground)</span>
+  <span class="geon-key">condition:</span> <span class="geon-value">fair (worn, functional, some weathering)</span>
+
+<span class="geon-section">INFRASTRUCTURE:</span>
+  <span class="geon-key">utilities:</span> <span class="geon-value">electricity (stalls), water (limited), drainage</span>
+  <span class="geon-key">waste_management:</span> <span class="geon-value">commercial collection (daily)</span>
+  <span class="geon-key">digital:</span> <span class="geon-value">mobile coverage (good), limited public WiFi</span>
+
+<span class="geon-section">DEMOGRAPHICS:</span>
+  <span class="geon-key">vendor_count:</span> <span class="geon-value">~120 (variable)</span>
+  <span class="geon-key">visitor_demographics:</span> <span class="geon-value">diverse (age, ethnicity, socioeconomic)</span>
+  <span class="geon-key">catchment:</span> <span class="geon-value">Birmingham city region + tourist visitors</span>
+
+<span class="geon-section">ECONOMY:</span>
+  <span class="geon-key">stall_rents:</span> <span class="geon-value">50-150 per day (estimated, varies by location)</span>
+  <span class="geon-key">employment:</span> <span class="geon-value">~200 traders + support staff</span>
+
+<span class="geon-section">SOURCE:</span>
+<span class="geon-list">  - Ordnance Survey MasterMap Topography Layer (2024-11)</span>
+<span class="geon-list">  - Birmingham City Council market data (2024)</span>
+<span class="geon-list">  - OpenStreetMap (2025-01)</span>
+<span class="geon-list">  - Field observation (2025-01-18, Saturday 11:00-13:00)</span>
+<span class="geon-list">  - Historical records (Birmingham Archives)</span>
+
+<span class="geon-section">CONFIDENCE:</span>
+  <span class="geon-key">geometry:</span> <span class="geon-value">high (OS survey)</span>
+  <span class="geon-key">footfall:</span> <span class="geon-value">medium (council estimates, not direct measurement)</span>
+  <span class="geon-key">experience_qualities:</span> <span class="geon-value">medium (single observation, winter)</span>
+  <span class="geon-key">economic_data:</span> <span class="geon-value">low (estimated from partial sources)</span>
+
+<span class="geon-key">UPDATED:</span> <span class="geon-value">2025-01-20T09:00:00Z</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-birmingham-bullring-markets"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/birmingham-bullring-markets.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=birmingham-bullring-markets"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="central-park">
+        <div><h2>Central Park</h2><p>Public space</p></div>
+        <div>
+          <pre class="block" id="x-central-park" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Central Park</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">40.7829, -73.9654</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Manhattan, New York City</span>
+<span class="geon-key">AREA:</span> <span class="geon-value">3.41 km²</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - urban park</span>
+<span class="geon-list">  - recreation</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - Bethesda Terrace</span>
+<span class="geon-list">  - lung of the city</span>
+<span class="geon-section">ECOLOGY:</span>
+  <span class="geon-key">habitat_type:</span> <span class="geon-value">constructed nature</span>
+  <span class="geon-key">biodiversity:</span> <span class="geon-value">diverse</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-central-park"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/central-park.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=central-park"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="cn-tower">
+        <div><h2>CN Tower</h2><p>Landmark</p></div>
+        <div>
+          <pre class="block" id="x-cn-tower" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">CN Tower</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">landmark</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">43.6426, -79.3871</span>
+<span class="geon-key">ELEVATION:</span> <span class="geon-value">553.3m</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Toronto, Canada</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - communications tower</span>
+<span class="geon-list">  - tourism</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - glass floor</span>
+<span class="geon-list">  - 360 restaurant</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-cn-tower"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/cn-tower.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=cn-tower"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="eiffel-tower">
+        <div><h2>Eiffel Tower</h2><p>Landmark</p></div>
+        <div>
+          <pre class="block" id="x-eiffel-tower" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Eiffel Tower</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">landmark</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">48.8584, 2.2945</span>
+<span class="geon-key">ELEVATION:</span> <span class="geon-value">330m (tip)</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Paris, France</span>
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - Champ de Mars</span>
+<span class="geon-list">  - River Seine</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - wrought iron construction</span>
+<span class="geon-list">  - global icon</span>
+<span class="geon-list">  - engineering marvel</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-eiffel-tower"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/eiffel-tower.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=eiffel-tower"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="elizabeth-tower-big-ben">
+        <div><h2>Elizabeth Tower (Big Ben)</h2><p>Landmark</p></div>
+        <div>
+          <pre class="block" id="x-elizabeth-tower-big-ben" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Elizabeth Tower (Big Ben)</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">landmark</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">51.5007, -0.1246</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Palace of Westminster</span>
+<span class="geon-section">BUILT_FORM:</span>
+  <span class="geon-key">style:</span> <span class="geon-value">neo-gothic</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - clock tower</span>
+<span class="geon-list">  - timekeeping</span>
+<span class="geon-list">  - symbol of London</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-elizabeth-tower-big-ben"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/elizabeth-tower-big-ben.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=elizabeth-tower-big-ben"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="nottingham-castle">
+        <div><h2>Nottingham Castle</h2><p>Landmark</p></div>
+        <div>
+          <pre class="block" id="x-nottingham-castle" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Castle</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">landmark</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.94900, -1.15600</span>
+<span class="geon-key">ELEVATION:</span> <span class="geon-value">40m above river level</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - tourism (museum and gallery)</span>
+<span class="geon-list">  - heritage</span>
+<span class="geon-list">  - recreation</span>
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">medium</span>
+  <span class="geon-key">enclosure:</span> <span class="geon-value">medium</span>
+  <span class="geon-key">accessibility:</span> <span class="geon-value">medium</span>
+  <span class="geon-key">safety:</span> <span class="geon-value">high</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - 17th-century ducal mansion on medieval castle site</span>
+<span class="geon-list">  - panoramic views across Nottingham from Castle Rock</span>
+<span class="geon-list">  - Robin Hood heritage and legend connections</span>
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - Ye Olde Trip to Jerusalem (50m south)</span>
+<span class="geon-list">  - Castle Boulevard (immediate south)</span>
+<span class="geon-list">  - The Park Estate (west)</span>
+<span class="geon-section">CONNECTIVITY:</span>
+  <span class="geon-key">pedestrian_access:</span> <span class="geon-value">stepped and ramped</span>
+  <span class="geon-key">vehicular_access:</span> <span class="geon-value">limited</span>
+  <span class="geon-key">nearest_tram:</span> <span class="geon-value">Nottingham station (400m)</span>
+<span class="geon-section">TEMPORAL:</span>
+  <span class="geon-key">opening_hours:</span> <span class="geon-value">10:00-17:00 (Tue-Sun)</span>
+  <span class="geon-key">peak_season:</span> <span class="geon-value">summer (June-August)</span>
+  <span class="geon-key">events:</span> <span class="geon-value">seasonal exhibitions</span>
+<span class="geon-section">SOURCE:</span>
+<span class="geon-list">  - Nottingham City Council</span>
+<span class="geon-list">  - OpenStreetMap</span>
+<span class="geon-key">UPDATED:</span> <span class="geon-value">2025-01-15</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-nottingham-castle"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/nottingham-castle.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=nottingham-castle"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="sherwood-forest">
+        <div><h2>Sherwood Forest</h2><p>Natural feature</p></div>
+        <div>
+          <pre class="block" id="x-sherwood-forest" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Sherwood Forest</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">natural_feature</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">53.20360, -1.06890</span>
+<span class="geon-key">AREA:</span> <span class="geon-value">423 hectares</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - ecology</span>
+<span class="geon-list">  - recreation</span>
+<span class="geon-list">  - heritage</span>
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
+  <span class="geon-key">noise:</span> <span class="geon-value">low</span>
+  <span class="geon-key">safety:</span> <span class="geon-value">high</span>
+  <span class="geon-key">naturalness:</span> <span class="geon-value">very_high</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - ancient oak woodland, remnant of royal hunting forest</span>
+<span class="geon-list">  - home to the Major Oak (800+ years old)</span>
+<span class="geon-list">  - Robin Hood legend origins</span>
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - Edwinstowe village (immediate east)</span>
+<span class="geon-list">  - Sherwood Forest visitor centre (within)</span>
+<span class="geon-list">  - Clumber Park (8km north)</span>
+<span class="geon-section">CONNECTIVITY:</span>
+  <span class="geon-key">pedestrian_trails:</span> <span class="geon-value">extensive network</span>
+  <span class="geon-key">vehicular_access:</span> <span class="geon-value">car park at visitor centre</span>
+  <span class="geon-key">nearest_rail:</span> <span class="geon-value">Mansfield (10km)</span>
+<span class="geon-section">TEMPORAL:</span>
+  <span class="geon-key">peak_season:</span> <span class="geon-value">summer (June-August)</span>
+  <span class="geon-key">autumn_interest:</span> <span class="geon-value">high (leaf colour)</span>
+  <span class="geon-key">dawn_chorus:</span> <span class="geon-value">April-June</span>
+<span class="geon-section">SOURCE:</span>
+<span class="geon-list">  - Natural England</span>
+<span class="geon-list">  - OpenStreetMap</span>
+<span class="geon-key">UPDATED:</span> <span class="geon-value">2025-01-15</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-sherwood-forest"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/sherwood-forest.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=sherwood-forest"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="square-one-shopping-centre">
+        <div><h2>Square One Shopping Centre</h2><p>Building</p></div>
+        <div>
+          <pre class="block" id="x-square-one-shopping-centre" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Square One Shopping Centre</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">43.5932, -79.6424</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Mississauga, Canada</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - commercial complex</span>
+<span class="geon-list">  - retail</span>
+<span class="geon-section">BUILT_FORM:</span>
+  <span class="geon-key">scale:</span> <span class="geon-value">very_large</span>
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - transit hub</span>
+<span class="geon-list">  - urban centre</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-square-one-shopping-centre"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/square-one-shopping-centre.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=square-one-shopping-centre"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="sydney-opera-house">
+        <div><h2>Sydney Opera House</h2><p>Building</p></div>
+        <div>
+          <pre class="block" id="x-sydney-opera-house" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Sydney Opera House</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">-33.8568, 151.2153</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Bennelong Point, Sydney</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - performing arts centre</span>
+<span class="geon-list">  - tourism</span>
+<span class="geon-section">BUILT_FORM:</span>
+  <span class="geon-key">architect:</span> <span class="geon-value">Jørn Utzon</span>
+  <span class="geon-key">roof:</span> <span class="geon-value">shell-like structure</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - waterfront setting</span>
+<span class="geon-list">  - icon of Australia</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-sydney-opera-house"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/sydney-opera-house.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=sydney-opera-house"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="taj-mahal">
+        <div><h2>Taj Mahal</h2><p>Landmark</p></div>
+        <div>
+          <pre class="block" id="x-taj-mahal" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Taj Mahal</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">landmark</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">27.1751, 78.0421</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Agra, India</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - mausoleum</span>
+<span class="geon-list">  - tourism</span>
+<span class="geon-section">BUILT_FORM:</span>
+  <span class="geon-key">materials:</span> <span class="geon-value">white marble</span>
+  <span class="geon-key">style:</span> <span class="geon-value">Mughal architecture</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - UNESCO World Heritage Site</span>
+<span class="geon-list">  - Symbol of love</span>
+<span class="geon-list">  - symmetrical</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-taj-mahal"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/taj-mahal.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=taj-mahal"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="uluru-ayers-rock">
+        <div><h2>Uluru / Ayers Rock</h2><p>Natural feature</p></div>
+        <div>
+          <pre class="block" id="x-uluru-ayers-rock" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Uluru / Ayers Rock</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">natural_feature</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">-25.3444, 131.0369</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Northern Territory, Australia</span>
+<span class="geon-key">ELEVATION:</span> <span class="geon-value">863m</span>
+<span class="geon-section">CHARACTER:</span>
+<span class="geon-list">  - inselberg (sandstone)</span>
+<span class="geon-list">  - sacred to Anangu people</span>
+<span class="geon-list">  - UNESCO World Heritage</span>
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">visual:</span> <span class="geon-value">changes color at sunrise/sunset</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-uluru-ayers-rock"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/uluru-ayers-rock.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=uluru-ayers-rock"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+      <section class="row example" id="varanasi-ghats">
+        <div><h2>Varanasi Ghats</h2><p>Public space</p></div>
+        <div>
+          <pre class="block" id="x-varanasi-ghats" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Varanasi Ghats</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">25.3036, 83.0113</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Varanasi, India</span>
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - River Ganges</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - riverfront steps</span>
+<span class="geon-list">  - religious ceremonies (Aarti)</span>
+<span class="geon-list">  - cremation</span>
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">atmosphere:</span> <span class="geon-value">spiritual</span>
+  <span class="geon-key">mood:</span> <span class="geon-value">chaotic / ancient</span></pre>
+          <div class="tools"><button class="btn" data-copy="x-varanasi-ghats"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/varanasi-ghats.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example=varanasi-ghats"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <h2>Write down what a place is like.</h2>
+      <div class="cols">
+        <div><h3>Learn</h3><ul><li><a href="guide.html">Guide</a></li><li><a href="examples.html">Examples</a></li><li><a href="spec.html">Specification</a></li><li><a href="geojson.html">GEON and GeoJSON</a></li></ul></div>
+        <div><h3>Tools</h3><ul><li><a href="explore.html">Map Explorer</a></li><li><a href="form.html">Place Builder</a></li><li><a href="check.html">Checker</a></li></ul></div>
+        <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
+        <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
+      </div>
+      <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+
+</html>

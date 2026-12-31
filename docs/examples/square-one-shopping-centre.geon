@@ -1,0 +1,12 @@
+PLACE: Square One Shopping Centre
+TYPE: building
+LOCATION: 43.5932, -79.6424
+PART_OF: Mississauga, Canada
+PURPOSE:
+  - commercial complex
+  - retail
+BUILT_FORM:
+  scale: very_large
+ADJACENCIES:
+  - transit hub
+  - urban centre

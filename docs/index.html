@@ -17,731 +17,204 @@
   <meta property="og:image" content="https://jameswil.com/geon/og.png">
   <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="preload" href="shared/JameswilSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shared/map/leaflet.css">
   <link rel="stylesheet" href="site.css">
   <script>
-    (function () {
-      var t = localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.classList.toggle('light', t === 'light');
-    })();
+    document.documentElement.classList.toggle('light', (localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light');
   </script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jameswil.com/geon/#site", "url": "https://jameswil.com/geon/", "name": "GEON", "alternateName": "Geospatial Experience-Oriented Notation", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}}, {"@type": "SoftwareSourceCode", "name": "GEON", "description": "A human and AI-readable text format for describing places, with libraries in Python, Rust and TypeScript.", "codeRepository": "https://github.com/jwilliamsresearch/GEON", "programmingLanguage": ["Python", "Rust", "TypeScript"], "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "url": "https://jameswil.com/geon/"}, {"@type": "ScholarlyArticle", "headline": "Geospatial Experience-Oriented Notation (GEON): A Semantic Format for LLM-Native Spatial Intelligence", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "datePublished": "2026-02", "url": "https://jameswil.com/assets/papers/Williams2026GEON.pdf"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jameswil.com/geon/#site", "url": "https://jameswil.com/geon/", "name": "GEON", "alternateName": "Geospatial Experience-Oriented Notation", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}}, {"@type": "SoftwareSourceCode", "name": "GEON", "description": "GEON is an open text format that describes what a place is for, how it feels and what surrounds it. Readable by people and LLMs, and converts to and from GeoJSON.", "codeRepository": "https://github.com/jwilliamsresearch/GEON", "programmingLanguage": ["Python", "Rust", "TypeScript"], "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "url": "https://jameswil.com/geon/"}, {"@type": "ScholarlyArticle", "headline": "Geospatial Experience-Oriented Notation (GEON): A Semantic Format for LLM-Native Spatial Intelligence", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "datePublished": "2026-02", "url": "https://jameswil.com/assets/papers/Williams2026GEON.pdf"}]}</script>
 </head>
+
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
-      <nav aria-label="Main">
-        <a href="index.html" aria-current=page>About</a>
-        <a href="spec.html">Specification</a>
-        <a href="explore.html">Map</a>
-        <a href="form.html">Build</a>
-        <a href="https://github.com/jwilliamsresearch/GEON">GitHub</a>
-      </nav>
-      <button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="Switch between light and dark">&#9790;</button>
-    </div>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">About</a>
+      <a href="guide.html">Guide</a>
+      <a href="examples.html">Examples</a>
+      <a href="spec.html">Spec</a>
+      <a href="explore.html">Map</a>
+      <a href="form.html">Build</a>
+      <a href="check.html">Check</a>
+    </nav>
+    <button class="theme" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="i i-moon" aria-hidden="true"></i><i class="i i-sun" aria-hidden="true"></i></button>
   </header>
-
   <main id="main">
-    <div class="wrap hero">
-      <div>
-        <h1>GEON: a human and AI-readable format for place</h1>
-        <p class="lead">Map files say where a place is. GEON also says what it is for, how it feels and what surrounds it, in plain text that people and language models can both read.</p>
-        <div class="actions">
-          <a class="btn main" href="explore.html">Explore the map</a>
-          <a class="btn" href="form.html">Build a place</a>
-          <a class="btn" href="spec.html">Read the spec</a>
+    <div class="field">
+      <div class="wrap hero">
+        <div>
+          <h1>GEON: a human and AI-readable format for place</h1>
+          <p class="lead">Map files say where a place is. GEON also says what it is for, how it feels and what surrounds it, in plain text that people and language models can both read.</p>
+          <div class="actions">
+            <a class="btn main" href="guide.html">Read the guide</a>
+            <a class="btn" href="explore.html">Explore the map</a>
+            <a class="btn" href="form.html">Build a place</a>
+          </div>
         </div>
-      </div>
-      <div class="stage">
-        <div id="heroMap" aria-hidden="true"></div>
-        <div class="card"><pre id="heroGeon" aria-label="Example GEON file"><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
+        <div class="stage">
+          <div class="shape"><div id="heroMap" aria-hidden="true"></div></div>
+          <div class="card"><pre id="heroGeon" aria-label="Example GEON file"><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9548, -1.1581</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9534, -1.1499</span>
 <span class="geon-key">AREA:</span> <span class="geon-value">22000 sqm</span>
 <span class="geon-section">PURPOSE:</span>
 <span class="geon-list">  - civic gathering</span>
 <span class="geon-list">  - events</span>
 <span class="geon-section">EXPERIENCE:</span>
   <span class="geon-key">openness:</span> <span class="geon-value">high</span>
-  <span class="geon-key">activity_density:</span> <span class="geon-value">variable</span></pre></div>
+  <span class="geon-key">activity_density:</span> <span class="geon-value">busy</span></pre></div>
+          <p class="credit">Map: <a href="https://openfreemap.org">OpenFreeMap</a>, &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+        </div>
       </div>
     </div>
-
-    <div class="wrap facts">
-      <div><strong>20%</strong><p>fewer tokens than the same facts in GeoJSON</p></div>
-      <div><strong>8.8</strong><p>facts in every 100 tokens, 31% more than GeoJSON</p></div>
-      <div><strong>3</strong><p>required fields: a name, a type and a location</p></div>
-      <p>Token figures are from <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the GEON paper</a> (Williams, 2026), which compares formats holding the same information.</p>
-    </div>
-
-    <section class="wrap" id="demo">
-      <h2>From a map to an answer</h2>
-      <p>Choose a place to see it as GEON, as GeoJSON, and as something a language model could say about it.</p>
-      <div class="chips">
-        <button class="place-chip active" onclick="selectPlace(0)">Market Square</button>
-        <button class="place-chip" onclick="selectPlace(1)">Nottingham Castle</button>
-        <button class="place-chip" onclick="selectPlace(2)">Sherwood Forest</button>
+    <div class="wrap">
+      <div class="facts">
+        <div class="sky"><strong>20%</strong>fewer tokens than the same facts in GeoJSON</div>
+        <div class="mint"><strong>8.8</strong>facts in every 100 tokens, 31% more than GeoJSON</div>
+        <div class="sun"><strong>13</strong>shared scales for how a place feels</div>
+        <div class="coral"><strong>3</strong>required fields: a name, a type and a location</div>
       </div>
-      <div class="demo">
-        <div class="panel"><header>Map <span>Select a marker to switch</span></header><div id="demoMap"></div></div>
-        <div class="panel"><header>GEON <span id="geonTokenBadge"></span></header><pre id="geonOutput" tabindex="0"></pre></div>
-        <div class="panel"><header>GeoJSON <span id="geojsonTokenBadge"></span></header><pre id="geojsonOutput" tabindex="0"></pre></div>
-        <div class="panel"><header>Example answer <span id="llmFieldsBadge"></span></header><div class="llm-content" id="llmOutput" tabindex="0"></div></div>
-      </div>
-    </section>
+      <p class="note">Token figures are from <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the GEON paper</a> (Williams, 2026). <a href="geojson.html">See how the formats compare</a>.</p>
 
-    <section class="wrap" id="write">
-      <h2>How to write a GEON file</h2>
-      <div class="steps">
-        <ol>
-          <li><strong>Name the place.</strong> Give it a <code>PLACE</code>, a <code>TYPE</code> and a <code>LOCATION</code>. That is already a valid file.</li>
-          <li><strong>Say what it is for.</strong> List its uses under <code>PURPOSE</code>, indented by two spaces.</li>
-          <li><strong>Say how it feels.</strong> Choose from the shared scales under <code>EXPERIENCE</code>, so that places can be compared.</li>
-          <li><strong>Say how you know.</strong> Put your <code>SOURCE</code> and its date. How a place feels is an observation, and somebody made it.</li>
-        </ol>
-        <pre class="block" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Victoria Park</span>
-<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9403, -1.1340</span>
-<span class="geon-section">PURPOSE:</span>
-<span class="geon-list">  - recreation</span>
-<span class="geon-section">EXPERIENCE:</span>
-  <span class="geon-key">noise_level:</span> <span class="geon-value">quiet</span>
-  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
-<span class="geon-section">SOURCE:</span>
-<span class="geon-list">  - field visit (2026-05)</span></pre>
-      </div>
-    </section>
+      <section class="wide" id="demo">
+        <h2>From a map to an answer</h2>
+        <p>Choose a place to see it as GEON, as GeoJSON, and as something a language model could say about it.</p>
+        <div class="chips">
+          <button class="chip place-chip active" onclick="selectPlace(0)">Market Square</button>
+          <button class="chip place-chip" onclick="selectPlace(1)">Nottingham Castle</button>
+          <button class="chip place-chip" onclick="selectPlace(2)">Sherwood Forest</button>
+        </div>
+        <div class="demo">
+          <div class="panel"><header>Map <span>Select a marker to switch</span></header><div id="demoMap"></div></div>
+          <div class="panel"><header>GEON <span id="geonTokenBadge"></span></header><pre id="geonOutput" tabindex="0"></pre></div>
+          <div class="panel"><header>GeoJSON <span id="geojsonTokenBadge"></span></header><pre id="geojsonOutput" tabindex="0"></pre></div>
+          <div class="panel"><header>Example answer <span id="llmFieldsBadge"></span></header><div class="llm-content" id="llmOutput" tabindex="0"></div></div>
+        </div>
+      </section>
 
-    <section class="wrap" id="compare">
-      <h2>GEON compared with GeoJSON and WKT</h2>
-      <p>The usual formats were built for machines to draw shapes. GEON is built for understanding, and works beside them.</p>
-      <div class="scroll"><table>
-        <thead><tr><th></th><th>GEON</th><th>GeoJSON</th><th>WKT</th></tr></thead>
-        <tbody>
-          <tr><th>Written for</th><td>People and language models</td><td>Machines</td><td>Machines</td></tr>
-          <tr><th>Meaning</th><td>Named fields with shared words</td><td>Open properties, no shared meaning</td><td>None</td></tr>
-          <tr><th>How a place feels</th><td>13 scales</td><td>None</td><td>None</td></tr>
-          <tr><th>Relationships</th><td>Written out</td><td>Must be computed</td><td>Must be computed</td></tr>
-          <tr><th>Change over time</th><td>Built in</td><td>Limited</td><td>None</td></tr>
-          <tr><th>Tokens for the same facts</th><td>Baseline</td><td>About 24% more</td><td>Holds geometry only</td></tr>
-          <tr><th>Best for</th><td>Describing and reasoning</td><td>Drawing and exchange</td><td>Databases</td></tr>
-        </tbody>
-      </table></div>
-    </section>
+      <section class="row" id="uses">
+        <h2>What it is for</h2>
+        <div class="qa">
+          <div><h3>Giving an assistant a sense of place</h3><p>A travel, property or planning assistant can be handed a few GEON files and answer questions such as &ldquo;where could I read in peace near the station?&rdquo;</p></div>
+          <div><h3>Recording what a survey finds</h3><p>Field notes, interviews and walk-alongs become files that can be compared, because everyone uses the same scales and says where each judgement came from.</p></div>
+          <div><h3>Discussing a change</h3><p>A model or a designer can describe how a street might be different, in a form that others can read, argue with and edit.</p></div>
+          <div><h3>Keeping local knowledge</h3><p>Somebody who knows a place well can write it down without mapping software. It reads like notes.</p></div>
+        </div>
+      </section>
 
-    <section class="wrap" id="fields">
-      <h2>What GEON can record</h2>
-      <p>Three fields are required. The rest are there when you need them, and the <a href="spec.html">specification</a> defines each one.</p>
-      <div class="groups">
-        <div class="group" style="--c: var(--syn-key)">
-          <h3>Identity and geometry</h3>
-          <div><p>Name, type and coordinates, with boundary, elevation and area where they help.</p><ul><li><code>PLACE</code> <span class="req">required</span></li><li><code>TYPE</code> <span class="req">required</span></li><li><code>LOCATION</code> <span class="req">required</span></li><li><code>ID</code></li><li><code>BOUNDARY</code></li><li><code>EXTENT</code></li><li><code>ELEVATION</code></li><li><code>AREA</code></li></ul></div>
+      <section class="row" id="fields">
+        <h2>What it can record</h2>
+        <div>
+<div class="group"><i class="i i-map-pin" aria-hidden="true"></i><div><h3>Identity and geometry</h3><p>Name, type and coordinates, with boundary, elevation and area where they help.</p><ul class="names"><li><code>PLACE</code> <span class="req">required</span></li><li><code>TYPE</code> <span class="req">required</span></li><li><code>LOCATION</code> <span class="req">required</span></li><li><code>ID</code></li><li><code>BOUNDARY</code></li><li><code>EXTENT</code></li><li><code>ELEVATION</code></li><li><code>AREA</code></li></ul></div></div>
+<div class="group"><i class="i i-heart" aria-hidden="true"></i><div><h3>Purpose and character</h3><p>What a place is for, how it feels on 13 scales such as openness, noise and safety, and its traits.</p><ul class="names"><li><code>PURPOSE</code></li><li><code>EXPERIENCE</code></li><li><code>CHARACTER</code></li></ul></div></div>
+<div class="group"><i class="i i-graph" aria-hidden="true"></i><div><h3>Relationships</h3><p>What is beside it, inside it and in view, and how people reach it.</p><ul class="names"><li><code>ADJACENCIES</code></li><li><code>CONNECTIVITY</code></li><li><code>CONTAINS</code></li><li><code>PART_OF</code></li><li><code>VIEWSHEDS</code></li></ul></div></div>
+<div class="group"><i class="i i-clock" aria-hidden="true"></i><div><h3>Time</h3><p>Footfall, opening hours, seasons and events, and how long the place has been there.</p><ul class="names"><li><code>TEMPORAL</code></li><li><code>LIFESPAN</code></li></ul></div></div>
+<div class="group"><i class="i i-seal-check" aria-hidden="true"></i><div><h3>Provenance</h3><p>Where the information came from, how far to trust it and when it was last changed.</p><ul class="names"><li><code>SOURCE</code></li><li><code>CONFIDENCE</code></li><li><code>UPDATED</code></li></ul></div></div>
+<div class="group"><i class="i i-stack" aria-hidden="true"></i><div><h3>Extended fields</h3><p>Details for particular kinds of work, from planning to ecology.</p><ul class="names"><li><code>BUILT_FORM</code></li><li><code>ECOLOGY</code></li><li><code>INFRASTRUCTURE</code></li><li><code>DEMOGRAPHICS</code></li><li><code>ECONOMY</code></li><li><code>VISUAL</code></li><li><code>VERTICAL_PROFILE</code></li><li><code>HISTORY</code></li></ul></div></div>
         </div>
-        <div class="group" style="--c: var(--syn-section)">
-          <h3>Purpose and character</h3>
-          <div><p>What a place is for, how it feels on 13 scales such as openness, noise and safety, and its traits.</p><ul><li><code>PURPOSE</code></li><li><code>EXPERIENCE</code></li><li><code>CHARACTER</code></li></ul></div>
-        </div>
-        <div class="group" style="--c: var(--syn-list)">
-          <h3>Relationships</h3>
-          <div><p>What is beside it, inside it and in view, and how people reach it.</p><ul><li><code>ADJACENCIES</code></li><li><code>CONNECTIVITY</code></li><li><code>CONTAINS</code></li><li><code>PART_OF</code></li><li><code>VIEWSHEDS</code></li></ul></div>
-        </div>
-        <div class="group" style="--c: var(--syn-coord)">
-          <h3>Time</h3>
-          <div><p>Footfall, opening hours, seasons and events, and how long the place has been there.</p><ul><li><code>TEMPORAL</code></li><li><code>LIFESPAN</code></li></ul></div>
-        </div>
-        <div class="group" style="--c: var(--syn-key)">
-          <h3>Provenance</h3>
-          <div><p>Where the information came from, how far to trust it and when it was last changed.</p><ul><li><code>SOURCE</code></li><li><code>CONFIDENCE</code></li><li><code>UPDATED</code></li></ul></div>
-        </div>
-        <div class="group" style="--c: var(--syn-section)">
-          <h3>Extended fields</h3>
-          <div><p>Details for particular kinds of work, from planning to ecology.</p><ul><li><code>BUILT_FORM</code></li><li><code>ECOLOGY</code></li><li><code>INFRASTRUCTURE</code></li><li><code>DEMOGRAPHICS</code></li><li><code>ECONOMY</code></li><li><code>VISUAL</code></li><li><code>VERTICAL_PROFILE</code></li><li><code>HISTORY</code></li></ul></div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="wrap" id="tools">
-      <h2>Try it in the browser</h2>
-      <p>Two tools, with nothing to install.</p>
-      <div class="two">
-        <div><h3><a href="explore.html">Map Explorer</a></h3><p>Click the map to fetch OpenStreetMap features, search by name or paste GeoJSON. It writes the GEON, checks it and compares the token counts.</p></div>
-        <div><h3><a href="form.html">Place Builder</a></h3><p>Fill in a form that covers every GEON field and watch the file appear as you type.</p></div>
-      </div>
-    </section>
+      <section class="wide" id="tools">
+        <h2>Try it in the browser</h2>
+        <p>Three tools, with nothing to install.</p>
+        <div class="tiles">
+          <a class="tile" href="explore.html"><i class="i i-map-trifold" aria-hidden="true"></i><h3>Map Explorer</h3><p>Click the map, search by name or paste GeoJSON, and get the place as GEON.</p></a>
+          <a class="tile" href="form.html"><i class="i i-pencil-simple-line" aria-hidden="true"></i><h3>Place Builder</h3><p>Fill in a form that covers every field, and the file writes itself.</p></a>
+          <a class="tile" href="check.html"><i class="i i-check-circle" aria-hidden="true"></i><h3>Checker</h3><p>Paste a file to find mistakes, line by line, and convert it to GeoJSON.</p></a>
+        </div>
+      </section>
 
-    <section class="wrap" id="libraries">
-      <h2>Libraries for Python, Rust and TypeScript</h2>
-      <p>All three read and write GEON and convert from GeoJSON. The Python library also validates, and converts back to GeoJSON.</p>
-      <div class="chips">
-        <button class="lib-tab active" aria-pressed="true" onclick="switchLibTab('py')">Python</button>
-        <button class="lib-tab" aria-pressed="false" onclick="switchLibTab('rs')">Rust</button>
-        <button class="lib-tab" aria-pressed="false" onclick="switchLibTab('js')">TypeScript</button>
-      </div>
-      <div class="block">
-        <pre id="lib-py" class="lib-content active" tabindex="0">pip install "git+https://github.com/jwilliamsresearch/GEON.git#subdirectory=geon-py"
+      <section class="row" id="libraries">
+        <h2>Libraries for Python, Rust and TypeScript</h2>
+        <div>
+          <p>All three read and write GEON and convert from GeoJSON. The Python library also validates, and converts back to GeoJSON.</p>
+          <div class="chips">
+            <button class="chip lib-tab active" aria-pressed="true" onclick="switchLibTab('py')">Python</button>
+            <button class="chip lib-tab" aria-pressed="false" onclick="switchLibTab('rs')">Rust</button>
+            <button class="chip lib-tab" aria-pressed="false" onclick="switchLibTab('js')">TypeScript</button>
+          </div>
+          <div class="block">
+            <pre id="lib-py" class="lib-content active" tabindex="0">pip install "git+https://github.com/jwilliamsresearch/GEON.git#subdirectory=geon-py"
 
 import geon
 
 place = geon.parse("""
 PLACE: Victoria Park
 TYPE: public_space
-LOCATION: 52.9403, -1.1340
+LOCATION: 52.9564, -1.1389
 """)
 
 print(place.place)                  # Victoria Park
 print(geon.validate(place).valid)   # True
 print(geon.to_geojson(place))</pre>
-        <pre id="lib-rs" class="lib-content" tabindex="0">cargo add --git https://github.com/jwilliamsresearch/GEON.git geon-rs
+            <pre id="lib-rs" class="lib-content" tabindex="0">cargo add --git https://github.com/jwilliamsresearch/GEON.git geon-rs
 
 use geon_rs::parse;
 
 fn main() {
-    let place = parse("PLACE: Victoria Park\nTYPE: public_space\nLOCATION: 52.9403, -1.1340");
+    let place = parse("PLACE: Victoria Park\nTYPE: public_space\nLOCATION: 52.9564, -1.1389");
     println!("{}", place.place);   // Victoria Park
 }</pre>
-        <pre id="lib-js" class="lib-content" tabindex="0">git clone https://github.com/jwilliamsresearch/GEON.git
+            <pre id="lib-js" class="lib-content" tabindex="0">git clone https://github.com/jwilliamsresearch/GEON.git
 
 // The library is TypeScript source, not yet on npm. Run with: npx tsx example.ts
 import { parse } from './GEON/geon-js/src';
 
 const place = parse(`PLACE: Victoria Park
 TYPE: public_space
-LOCATION: 52.9403, -1.1340`);
+LOCATION: 52.9564, -1.1389`);
 
 console.log(place.place);   // Victoria Park</pre>
-      </div>
-    </section>
+          </div>
+        </div>
+      </section>
 
-    <section class="wrap" id="questions">
-      <h2>Common questions</h2>
-      <div class="faq">
-        <div><h3>What is GEON?</h3><p>GEON stands for Geospatial Experience-Oriented Notation. It is a plain text format for describing places, written so that both people and language models can read it. Files end in <code>.geon</code>.</p></div>
-        <div><h3>Does it replace GeoJSON?</h3><p>No. GeoJSON is still the right choice for drawing shapes and storing geometry. GEON is for the point where a person or a model has to reason about a place, and it converts to and from GeoJSON.</p></div>
-        <div><h3>Do language models reason better with it?</h3><p>That has not been measured yet. The paper shows that GEON uses fewer tokens and carries more facts in each, and that two models could describe a place from it. A comparison of reasoning quality is future work.</p></div>
-        <div><h3>Do I need to write code?</h3><p>No. The <a href="form.html">Place Builder</a> is a form that writes the file for you, and a text editor is enough if you would rather type it.</p></div>
-        <div><h3>Is it free to use?</h3><p>Yes. The specification is CC BY 4.0 and the libraries are MIT, so both can be used commercially.</p></div>
-        <div><h3>Is it finished?</h3><p>It is a draft at version 0.1.1. Comments are welcome through <a href="https://github.com/jwilliamsresearch/GEON/issues">GitHub issues</a>.</p></div>
-      </div>
-    </section>
+      <section class="row" id="questions">
+        <h2>Common questions</h2>
+        <div class="qa">
+          <div><h3>Does it replace GeoJSON?</h3><p>No. GeoJSON is still the right choice for drawing shapes and storing geometry. GEON is for the point where a person or a model has to reason about a place. <a href="geojson.html">Compare the two</a>.</p></div>
+          <div><h3>Do language models reason better with it?</h3><p>That has not been measured yet. The paper shows that GEON uses fewer tokens and carries more facts in each, and that two models could describe a place from it. A comparison of reasoning quality is future work.</p></div>
+          <div><h3>Do I need to write code?</h3><p>No. The <a href="form.html">Place Builder</a> writes the file for you, and any text editor will do if you would rather type it.</p></div>
+          <div><h3>Is it free to use?</h3><p>Yes. The specification is CC BY 4.0 and the libraries are MIT, so both can be used commercially.</p></div>
+          <div><h3>Is it finished?</h3><p>It is a draft at version 0.1.1. Comments are welcome through <a href="https://github.com/jwilliamsresearch/GEON/issues">GitHub issues</a>.</p></div>
+        </div>
+      </section>
 
-    <section class="wrap" id="cite">
-      <h2>Cite GEON</h2>
-      <p>The reasoning behind the format, and its evaluation, are in <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>. The <a href="https://jameswil.com/work/geon/">project page</a> tells the shorter story.</p>
-      <pre class="block" tabindex="0">@misc{williams2026geon,
+      <section class="row" id="cite">
+        <h2>Cite GEON</h2>
+        <div>
+          <p>The reasoning behind the format, and its evaluation, are in <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>.</p>
+          <pre class="block" id="bib" tabindex="0">@misc{williams2026geon,
   author = {Williams, James},
   title  = {Geospatial Experience-Oriented Notation (GEON): A Semantic Format for LLM-Native Spatial Intelligence},
   year   = {2026},
   url    = {https://jameswil.com/geon/}
 }</pre>
-    </section>
+          <div class="tools"><button class="btn" data-copy="bib"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="foot">
     <div class="wrap">
-      <p><strong>GEON</strong>, Geospatial Experience-Oriented Notation. Specification 0.1.1. Developed by <a href="https://jameswil.com/">James Williams</a> at the University of Nottingham.</p>
-      <p>The specification is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under MIT. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+      <h2>Write down what a place is like.</h2>
+      <div class="cols">
+        <div><h3>Learn</h3><ul><li><a href="guide.html">Guide</a></li><li><a href="examples.html">Examples</a></li><li><a href="spec.html">Specification</a></li><li><a href="geojson.html">GEON and GeoJSON</a></li></ul></div>
+        <div><h3>Tools</h3><ul><li><a href="explore.html">Map Explorer</a></li><li><a href="form.html">Place Builder</a></li><li><a href="check.html">Checker</a></li></ul></div>
+        <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
+        <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
+      </div>
+      <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
     </div>
   </footer>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="site.js"></script>
+  <script src="shared/map/leaflet.js"></script>
+  <script src="shared/map/basemap.js"></script>
   <script src="hero-data.js"></script>
-  <script>
-    // ── Theme ────────────────────────────────────────────────────────────────
-
-    let currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
-    function applyTheme(theme) {
-      currentTheme = theme;
-      document.documentElement.classList.toggle('light', theme === 'light');
-      document.getElementById('themeBtn').innerHTML = theme === 'dark' ? '&#9790;' : '&#9788;';
-    }
-    function toggleTheme() {
-      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-      localStorage.setItem('geon-theme', currentTheme);
-    }
-    applyTheme(currentTheme);
-
-    function switchLibTab(lang) {
-      document.querySelectorAll('.lib-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.lib-tab').forEach(t => t.setAttribute('aria-pressed', 'false'));
-      event.currentTarget.classList.add('active');
-      event.currentTarget.setAttribute('aria-pressed', 'true');
-      document.querySelectorAll('.lib-content').forEach(c => c.classList.remove('active'));
-      document.getElementById('lib-' + lang).classList.add('active');
-    }
-
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // ── Place data ────────────────────────────────────────────────────────────
-
-    const PLACES = [
-      {
-        name: 'Nottingham Market Square',
-        lat: 52.9548, lon: -1.1581,
-        geon: `PLACE: Nottingham Market Square
-TYPE: public_space
-LOCATION: 52.95480, -1.15810
-AREA: 22000 sqm
-PURPOSE:
-  - civic gathering
-  - events and festivals
-  - informal commerce
-  - circulation
-EXPERIENCE:
-  openness: high
-  enclosure: medium
-  accessibility: high
-  activity_density: variable
-CHARACTER:
-  - one of the largest public squares in England
-  - Georgian and Victorian surrounding architecture
-  - civic focal point since medieval era
-ADJACENCIES:
-  - Old Market Square tram stop (50m north)
-  - Council House (immediate west)
-  - Exchange Arcade (southeast corner)
-CONNECTIVITY:
-  pedestrian_entries: 6
-  vehicular_access: restricted
-  public_transport: tram (adjacent)
-TEMPORAL:
-  weekday_footfall: 2000-3000 people/hour
-  weekend_events: 2-3 per month
-  evening_activity: low (20% of daytime)
-SOURCE:
-  - field survey (2025-01)
-  - OpenStreetMap
-UPDATED: 2025-01-15`,
-        geojson: {
-          type: 'Feature',
-          geometry: { type: 'Point', coordinates: [-1.1581, 52.9548] },
-          properties: {
-            name: 'Nottingham Market Square',
-            type: 'public_space',
-            area: '22000 sqm',
-            purpose: ['civic gathering', 'events and festivals', 'informal commerce', 'circulation'],
-            experience_openness: 'high',
-            experience_enclosure: 'medium',
-            experience_accessibility: 'high',
-            experience_activity_density: 'variable',
-            character: [
-              'one of the largest public squares in England',
-              'Georgian and Victorian surrounding architecture',
-              'civic focal point since medieval era'
-            ],
-            adjacency_1: 'Old Market Square tram stop (50m north)',
-            adjacency_2: 'Council House (immediate west)',
-            adjacency_3: 'Exchange Arcade (southeast corner)',
-            connectivity_pedestrian_entries: 6,
-            connectivity_vehicular_access: 'restricted',
-            connectivity_public_transport: 'tram (adjacent)',
-            temporal_weekday_footfall: '2000-3000 people/hour',
-            temporal_weekend_events: '2-3 per month',
-            temporal_evening_activity: 'low (20% of daytime)',
-            source: ['field survey (2025-01)', 'OpenStreetMap'],
-            updated: '2025-01-15'
-          }
-        },
-        llm: {
-          prompt: 'Using this GEON data, describe this place for a first-time visitor.',
-          response: 'Nottingham Market Square is one of England\'s largest <span class="geon-ref">public squares</span> (<span class="geon-ref">22,000 sqm</span>), serving as the city\'s civic heart since the medieval era. Expect a <span class="geon-ref">highly open</span> space with <span class="geon-ref">variable activity density</span> -- it hosts <span class="geon-ref">2-3 weekend events</span> monthly with <span class="geon-ref">2,000-3,000 people/hour</span> on weekdays. The surrounding <span class="geon-ref">Georgian and Victorian architecture</span> frames a space used for <span class="geon-ref">civic gathering, events, and informal commerce</span>. The square is easily accessible by <span class="geon-ref">tram (adjacent)</span> with <span class="geon-ref">6 pedestrian entries</span>, though <span class="geon-ref">vehicular access is restricted</span>. Evening activity drops to about <span class="geon-ref">20% of daytime</span> levels.',
-          fields: 12,
-          hallucinations: 0
-        }
-      },
-      {
-        name: 'Nottingham Castle',
-        lat: 52.9490, lon: -1.1560,
-        geon: `PLACE: Nottingham Castle
-TYPE: landmark
-LOCATION: 52.94900, -1.15600
-ELEVATION: 40m above river level
-PURPOSE:
-  - tourism (museum and gallery)
-  - heritage
-  - recreation
-EXPERIENCE:
-  openness: medium
-  enclosure: medium
-  accessibility: medium
-  safety: high
-CHARACTER:
-  - 17th-century ducal mansion on medieval castle site
-  - panoramic views across Nottingham from Castle Rock
-  - Robin Hood heritage and legend connections
-ADJACENCIES:
-  - Ye Olde Trip to Jerusalem (50m south)
-  - Castle Boulevard (immediate south)
-  - The Park Estate (west)
-CONNECTIVITY:
-  pedestrian_access: stepped and ramped
-  vehicular_access: limited
-  nearest_tram: Nottingham station (400m)
-TEMPORAL:
-  opening_hours: 10:00-17:00 (Tue-Sun)
-  peak_season: summer (June-August)
-  events: seasonal exhibitions
-SOURCE:
-  - Nottingham City Council
-  - OpenStreetMap
-UPDATED: 2025-01-15`,
-        geojson: {
-          type: 'Feature',
-          geometry: { type: 'Point', coordinates: [-1.1560, 52.9490] },
-          properties: {
-            name: 'Nottingham Castle',
-            type: 'landmark',
-            elevation: '40m above river level',
-            purpose: ['tourism (museum and gallery)', 'heritage', 'recreation'],
-            experience_openness: 'medium',
-            experience_enclosure: 'medium',
-            experience_accessibility: 'medium',
-            experience_safety: 'high',
-            character: [
-              '17th-century ducal mansion on medieval castle site',
-              'panoramic views across Nottingham from Castle Rock',
-              'Robin Hood heritage and legend connections'
-            ],
-            adjacency_1: 'Ye Olde Trip to Jerusalem (50m south)',
-            adjacency_2: 'Castle Boulevard (immediate south)',
-            connectivity_pedestrian_access: 'stepped and ramped',
-            connectivity_vehicular_access: 'limited',
-            temporal_opening_hours: '10:00-17:00 (Tue-Sun)',
-            temporal_peak_season: 'summer (June-August)',
-            source: ['Nottingham City Council', 'OpenStreetMap'],
-            updated: '2025-01-15'
-          }
-        },
-        llm: {
-          prompt: 'Using this GEON data, describe this place for a first-time visitor.',
-          response: 'Nottingham Castle is a <span class="geon-ref">landmark</span> perched on <span class="geon-ref">Castle Rock</span>, <span class="geon-ref">40m above river level</span>, offering <span class="geon-ref">panoramic views across Nottingham</span>. The current <span class="geon-ref">17th-century ducal mansion</span> replaced the medieval fortification and now operates as a <span class="geon-ref">museum and gallery</span>, open <span class="geon-ref">Tue-Sun 10:00-17:00</span>. Expect <span class="geon-ref">medium accessibility</span> due to <span class="geon-ref">stepped and ramped pedestrian access</span> on the elevated site. The castle connects to <span class="geon-ref">Robin Hood heritage</span>, and nearby you\'ll find <span class="geon-ref">Ye Olde Trip to Jerusalem</span> (50m south), one of England\'s oldest pubs. <span class="geon-ref">Summer</span> is peak season for visitors.',
-          fields: 11,
-          hallucinations: 0
-        }
-      },
-      {
-        name: 'Sherwood Forest',
-        lat: 53.2036, lon: -1.0689,
-        geon: `PLACE: Sherwood Forest
-TYPE: natural_feature
-LOCATION: 53.20360, -1.06890
-AREA: 423 hectares
-PURPOSE:
-  - ecology
-  - recreation
-  - heritage
-EXPERIENCE:
-  openness: high
-  noise: low
-  safety: high
-  naturalness: very_high
-CHARACTER:
-  - ancient oak woodland, remnant of royal hunting forest
-  - home to the Major Oak (800+ years old)
-  - Robin Hood legend origins
-ADJACENCIES:
-  - Edwinstowe village (immediate east)
-  - Sherwood Forest visitor centre (within)
-  - Clumber Park (8km north)
-CONNECTIVITY:
-  pedestrian_trails: extensive network
-  vehicular_access: car park at visitor centre
-  nearest_rail: Mansfield (10km)
-TEMPORAL:
-  peak_season: summer (June-August)
-  autumn_interest: high (leaf colour)
-  dawn_chorus: April-June
-SOURCE:
-  - Natural England
-  - OpenStreetMap
-UPDATED: 2025-01-15`,
-        geojson: {
-          type: 'Feature',
-          geometry: { type: 'Point', coordinates: [-1.0689, 53.2036] },
-          properties: {
-            name: 'Sherwood Forest',
-            type: 'natural_feature',
-            area: '423 hectares',
-            purpose: ['ecology', 'recreation', 'heritage'],
-            experience_openness: 'high',
-            experience_noise: 'low',
-            experience_safety: 'high',
-            experience_naturalness: 'very_high',
-            character: [
-              'ancient oak woodland, remnant of royal hunting forest',
-              'home to the Major Oak (800+ years old)',
-              'Robin Hood legend origins'
-            ],
-            adjacency_1: 'Edwinstowe village (immediate east)',
-            adjacency_2: 'Sherwood Forest visitor centre (within)',
-            adjacency_3: 'Clumber Park (8km north)',
-            connectivity_pedestrian_trails: 'extensive network',
-            connectivity_vehicular_access: 'car park at visitor centre',
-            temporal_peak_season: 'summer (June-August)',
-            temporal_autumn_interest: 'high (leaf colour)',
-            source: ['Natural England', 'OpenStreetMap'],
-            updated: '2025-01-15'
-          }
-        },
-        llm: {
-          prompt: 'Using this GEON data, describe this place for a first-time visitor.',
-          response: 'Sherwood Forest is a <span class="geon-ref">natural feature</span> covering <span class="geon-ref">423 hectares</span> of <span class="geon-ref">ancient oak woodland</span> north of Nottingham, famous as the <span class="geon-ref">origin of the Robin Hood legend</span>. The <span class="geon-ref">very high naturalness</span> and <span class="geon-ref">low noise</span> levels create a peaceful retreat with <span class="geon-ref">high safety</span>. The centrepiece is the <span class="geon-ref">Major Oak (800+ years old)</span>, accessible via an <span class="geon-ref">extensive pedestrian trail network</span>. Visit in <span class="geon-ref">summer</span> for the best weather, <span class="geon-ref">April-June for the dawn chorus</span>, or <span class="geon-ref">autumn for spectacular leaf colours</span>. Park at the <span class="geon-ref">visitor centre</span> near <span class="geon-ref">Edwinstowe village</span>.',
-          fields: 12,
-          hallucinations: 0
-        }
-      }
-    ];
-
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-    function estimateTokens(text) { return Math.max(1, Math.round(text.length / 4)); }
-
-    function highlightGeon(text) {
-      return text.split('\n').map(line => {
-        if (line.match(/^\s*-\s+(-?\d+\.?\d*),\s*(-?\d+\.?\d*)/))
-          return `<span class="geon-list">  - </span><span class="geon-coord">${esc(line.replace(/^\s*-\s+/, ''))}</span>`;
-        if (line.match(/^\s*-\s+/))
-          return `<span class="geon-list">${esc(line)}</span>`;
-        const m = line.match(/^(\s*)([\w_]+):\s*(.*)$/);
-        if (m) {
-          const [, indent, key, value] = m;
-          const sections = ['PURPOSE', 'EXPERIENCE', 'CHARACTER', 'ADJACENCIES', 'CONNECTIVITY', 'CONTAINS', 'TEMPORAL', 'SOURCE', 'CONFIDENCE', 'BOUNDARY', 'VIEWSHEDS'];
-          if (!value && sections.includes(key)) return `${indent}<span class="geon-section">${esc(key)}:</span>`;
-          const isCoord = value.match(/^-?\d+\.?\d*,\s*-?\d+\.?\d*$/);
-          return `${indent}<span class="geon-key">${esc(key)}:</span> <span class="${isCoord ? 'geon-coord' : 'geon-value'}">${esc(value)}</span>`;
-        }
-        return esc(line);
-      }).join('\n');
-    }
-
-    // ── Map setup ─────────────────────────────────────────────────────────────
-
-    const demoMap = L.map('demoMap', { zoomControl: false, attributionControl: false }).setView([52.97, -1.14], 11);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(demoMap);
-    L.control.attribution({ prefix: false }).addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>').addTo(demoMap);
-
-    const markerGroup = L.layerGroup().addTo(demoMap);
-    let activeMarkerIdx = 0;
-
-    const defaultIcon = L.circleMarker([0, 0], { radius: 8, color: '#6c8cff', fillColor: '#6c8cff', fillOpacity: 0.5, weight: 2 }).options;
-    const activeIcon = L.circleMarker([0, 0], { radius: 10, color: '#fff', fillColor: '#6c8cff', fillOpacity: 1, weight: 3 }).options;
-
-    const markers = PLACES.map((p, i) => {
-      const m = L.circleMarker([p.lat, p.lon], i === 0 ? activeIcon : defaultIcon).addTo(markerGroup);
-      m.bindTooltip(p.name, { direction: 'top', offset: [0, -10] });
-      m.on('click', () => selectPlace(i));
-      return m;
-    });
-
-    // Fix map rendering after scroll into view
-    const mapObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) demoMap.invalidateSize(); });
-    }, { threshold: 0.1 });
-    mapObserver.observe(document.getElementById('demoMap'));
-
-    // ── Pipeline animation ────────────────────────────────────────────────────
-
-    let currentPlace = 0;
-
-    function selectPlace(idx) {
-      currentPlace = idx;
-      const place = PLACES[idx];
-
-      // Update chips
-      document.querySelectorAll('.place-chip').forEach((c, i) => c.classList.toggle('active', i === idx));
-
-      // Update markers
-      markers.forEach((m, i) => {
-        m.setStyle(i === idx ? activeIcon : defaultIcon);
-        if (i === idx) m.setRadius(10); else m.setRadius(8);
-      });
-
-      // Pan map
-      demoMap.flyTo([place.lat, place.lon], place.name === 'Sherwood Forest' ? 12 : 15, { duration: 0.8, animate: !still });
-
-      // Cascade panel updates with flash animation
-      const delays = [0, 150, 300, 450];
-
-      delays.forEach((delay, i) => {
-        setTimeout(() => {
-          if (i === 1) updateGeonPanel(place);
-          if (i === 2) updateGeojsonPanel(place);
-          if (i === 3) updateLlmPanel(place);
-        }, delay);
-      });
-    }
-
-    function updateGeonPanel(place) {
-      const gt = estimateTokens(place.geon);
-      document.getElementById('geonTokenBadge').textContent = `~${gt} tokens`;
-      document.getElementById('geonOutput').innerHTML = highlightGeon(place.geon);
-    }
-
-    function updateGeojsonPanel(place) {
-      const geojsonStr = JSON.stringify(place.geojson, null, 2);
-      const jt = estimateTokens(geojsonStr);
-      const gt = estimateTokens(place.geon);
-      const overhead = ((jt / gt - 1) * 100).toFixed(0);
-      document.getElementById('geojsonTokenBadge').textContent = `~${jt} tokens (+${overhead}%)`;
-      document.getElementById('geojsonOutput').textContent = geojsonStr;
-    }
-
-    function updateLlmPanel(place) {
-      const llm = place.llm;
-      document.getElementById('llmFieldsBadge').textContent = `${llm.fields} fields used`;
-      document.getElementById('llmOutput').innerHTML = `
-        <div class="llm-prompt">
-          <strong>Prompt</strong>
-          ${esc(llm.prompt)}
-        </div>
-        <div class="llm-response">${llm.response}</div>
-        <div class="llm-grounding">
-          An example answer. The <span class="geon-ref">highlighted</span> terms come from the GEON file.
-        </div>
-      `;
-    }
-
-    // ── Initialize ────────────────────────────────────────────────────────────
-
-    // ── Hero Animation ────────────────────────────────────────────────────────
-
-    // Simplified map for hero
-    const heroMap = L.map('heroMap', {
-      zoomControl: false,
-      attributionControl: true,
-      zoomSnap: 0.1,
-      dragging: false,
-      scrollWheelZoom: false,
-      doubleClickZoom: false,
-      boxZoom: false,
-      keyboard: false,
-      touchZoom: false
-    }).setView([52.9548, -1.1581], 16); // Default start
-
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      className: 'hero-tiles'
-    }).addTo(heroMap);
-
-    heroMap.attributionControl.setPosition('topright').setPrefix(false);
-
-    // Hero marker
-    const heroMarker = L.circleMarker([0, 0], {
-      radius: 12, color: '#fff', fillColor: '#6c8cff', fillOpacity: 1, weight: 3
-    }).addTo(heroMap);
-
-    let heroIndex = 0;
-    let heroTypingDetails = { timeout: null, interval: null, cycleTimeout: null };
-
-    // NOTE: HERO_PLACES is now loaded from hero-data.js
-
-    // --- Improved HTML Typing for Syntax Highlighting ---
-
-    function typeHeroHtml(html, elementId, speed = 10) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-
-      // Clear previous
-      if (heroTypingDetails.interval) clearInterval(heroTypingDetails.interval);
-
-      // 1. Set the full syntax-highlighted HTML immediately
-      el.innerHTML = html;
-
-      // 2. Find all Text Nodes in the DOM tree
-      const textNodes = [];
-      function collectTextNodes(node) {
-        if (node.nodeType === 3) { // Text node
-          // Only strictly text content that isn't just whitespace? 
-          // Actually we want all text to appear correctly spacing-wise.
-          textNodes.push({ node: node, fullText: node.nodeValue });
-          node.nodeValue = ''; // Clear it initially
-        } else {
-          node.childNodes.forEach(collectTextNodes);
-        }
-      }
-      collectTextNodes(el);
-
-      // 3. Animate revealing characters across all text nodes sequentially
-      let currentNodeIndex = 0;
-      let currentCharIndex = 0;
-
-      heroTypingDetails.interval = setInterval(() => {
-        // Stop if done
-        if (currentNodeIndex >= textNodes.length) {
-          clearInterval(heroTypingDetails.interval);
-          return;
-        }
-
-        const textNodeData = textNodes[currentNodeIndex];
-        const char = textNodeData.fullText.charAt(currentCharIndex);
-
-        textNodeData.node.nodeValue += char;
-        currentCharIndex++;
-
-        // Move to next node if finished current
-        if (currentCharIndex >= textNodeData.fullText.length) {
-          currentNodeIndex++;
-          currentCharIndex = 0;
-        }
-
-        // Auto-scroll (optional, keep bottom in view)
-        el.scrollTop = el.scrollHeight;
-
-      }, speed);
-    }
-
-    function runHeroCycle() {
-      if (typeof HERO_PLACES === 'undefined' || HERO_PLACES.length === 0) {
-        console.warn('HERO_PLACES not found or empty.');
-        return;
-      }
-
-      const p = HERO_PLACES[heroIndex];
-
-      // 1. Move Map & Marker
-      if (still) heroMap.setView([p.lat, p.lon], p.zoom);
-      else heroMap.flyTo([p.lat, p.lon], p.zoom, { duration: 3.0, easeLinearity: 0.25 });
-      heroMarker.setLatLng([p.lat, p.lon]);
-
-      // 2. Start Typing
-      if (heroTypingDetails.timeout) clearTimeout(heroTypingDetails.timeout);
-      heroTypingDetails.timeout = setTimeout(() => {
-        // Use regex or highlightGeon to get HTML first
-        // highlightGeon is defined below, ensure it is available or hoisted.
-        // JS functions are hoisted.
-        const highlightedHtml = highlightGeon(p.text);
-        if (still) document.getElementById('heroGeon').innerHTML = highlightedHtml;
-        else typeHeroHtml(highlightedHtml, 'heroGeon', 5);
-      }, 500);
-
-      // 3. Schedule Next Cycle
-      heroIndex = (heroIndex + 1) % HERO_PLACES.length;
-
-      if (heroTypingDetails.cycleTimeout) clearTimeout(heroTypingDetails.cycleTimeout);
-      if (!still) heroTypingDetails.cycleTimeout = setTimeout(runHeroCycle, 12000); // 12s per place
-    }
-
-    // Start Animation Loop once map is ready/loaded
-    heroMap.whenReady(() => {
-      // Small delay to ensure everything is rendered
-      setTimeout(runHeroCycle, 1000);
-    });
-
-    // ── Pipeline Init ─────────────────────────────────────────────────────────
-
-    // Load first place immediately
-    updateGeonPanel(PLACES[0]);
-    updateGeojsonPanel(PLACES[0]);
-    updateLlmPanel(PLACES[0]);
-
-    // Run initial pipeline animation after a brief delay
-    setTimeout(() => selectPlace(0), 500);
-  </script>
+  <script src="home.js"></script>
 </body>
 
 </html>

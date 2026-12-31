@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEON">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="shared/JameswilSans.woff2" as="font" type="font/woff2" crossorigin>
+{{head}}  <link rel="stylesheet" href="site.css">
+  <script>
+    document.documentElement.classList.toggle('light', (localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light');
+  </script>
+  <script type="application/ld+json">{{ld}}</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+    <nav aria-label="Main">
+{{nav}}    </nav>
+    <button class="theme" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="i i-moon" aria-hidden="true"></i><i class="i i-sun" aria-hidden="true"></i></button>
+  </header>
+{{body}}
+  <footer class="foot">
+    <div class="wrap">
+      <h2>Write down what a place is like.</h2>
+      <div class="cols">
+        <div><h3>Learn</h3><ul><li><a href="guide.html">Guide</a></li><li><a href="examples.html">Examples</a></li><li><a href="spec.html">Specification</a></li><li><a href="geojson.html">GEON and GeoJSON</a></li></ul></div>
+        <div><h3>Tools</h3><ul><li><a href="explore.html">Map Explorer</a></li><li><a href="form.html">Place Builder</a></li><li><a href="check.html">Checker</a></li></ul></div>
+        <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
+        <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
+      </div>
+      <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+{{scripts}}</body>
+
+</html>

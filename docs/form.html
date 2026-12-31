@@ -13,51 +13,52 @@
   <meta property="og:url" content="https://jameswil.com/geon/form.html">
   <meta property="og:image" content="https://jameswil.com/geon/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="shared/fonts.css">
+  <link rel="stylesheet" href="shared/icons.css">
 <style>
   /* ── Theme variables (shared with index.html) ─────────── */
   :root {
-    --bg: #0a1330;
-    --surface: #111d42;
-    --surface2: #182655;
-    --border: #2a3a70;
-    --text: #e6ecfb;
-    --text-dim: #a9b7dc;
-    --accent: #82b4ff;
-    --accent-dim: #5f97ea;
+    --bg: #14161c;
+    --surface: #1f222b;
+    --surface2: #2a2e3a;
+    --border: #353a47;
+    --text: #f1efe9;
+    --text-dim: #b5b8c2;
+    --accent: #9fb0ff;
+    --accent-dim: #8094f5;
     --green: #4ade80;
     --orange: #fb923c;
     --red: #f87171;
     --shadow: rgba(0,0,0,0.4);
-    --font-mono: "Red Hat Mono", ui-monospace, Consolas, monospace;
-    --font-sans: "Red Hat Text", system-ui, sans-serif;
-    --syn-key: #82b4ff;
-    --syn-value: #e6ecfb;
+    --font-mono: "Jameswil Mono", ui-monospace, monospace;
+    --font-sans: "Jameswil Sans", system-ui, sans-serif;
+    --syn-key: #9fb0ff;
+    --syn-value: #f1efe9;
     --syn-list: #ff9fd0;
-    --syn-coord: #ffcb6b;
-    --syn-comment: #a9b7dc;
-    --syn-section: #c4a7ff;
+    --syn-coord: #ffd05c;
+    --syn-comment: #b5b8c2;
+    --syn-section: #cdb4ff;
   }
 
   :root.light {
-    --bg: #ffffff;
-    --surface: #f3f6fc;
-    --surface2: #e6edf9;
-    --border: #cdd8ec;
-    --text: #0a1c44;
-    --text-dim: #47577c;
-    --accent: #1257c4;
-    --accent-dim: #0d469f;
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface2: #eeece5;
+    --border: #dcd9cf;
+    --text: #16181d;
+    --text-dim: #4d525c;
+    --accent: #2343dc;
+    --accent-dim: #1b35b3;
     --green: #16a34a;
     --orange: #d97706;
     --red: #dc2626;
     --shadow: rgba(0,0,0,0.1);
-    --syn-key: #1257c4;
-    --syn-value: #0a1c44;
+    --syn-key: #2343dc;
+    --syn-value: #16181d;
     --syn-list: #a32a75;
-    --syn-coord: #8f5200;
-    --syn-comment: #47577c;
-    --syn-section: #5f33b0;
+    --syn-coord: #8a4f00;
+    --syn-comment: #4d525c;
+    --syn-section: #6a35b8;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -505,19 +506,30 @@
 
   .custom-purpose-row input { flex: 1; }
 
-  /* Site refresh: matches index.html, and fits small screens */
-  header h1 { font-family: "Red Hat Display", sans-serif; font-weight: 800; }
+  /* Matches site.css: the floating bar, warm paper and pill buttons */
+  html, body { background: var(--bg); }
+  button, input, select, textarea { font-family: inherit; }
+  header { margin: 12px 12px 0; padding: .6rem .8rem .6rem 1.2rem; border: 0; border-radius: 26px; background: #16181d; color: #fff; gap: 10px 14px; }
+  :root:not(.light) header { background: #262a35; }
+  header h1, header h1 span { color: #fff; font-size: 1.3rem; font-weight: 700; }
+  header .subtitle { color: #cfd2dc; font-size: 1rem; }
   header .logo { width: 34px; height: 34px; border-radius: 0; box-shadow: none; }
-  .nav-link { border-radius: 99px; font-size: 14px; }
-  :root:not(.light) .btn:not(.btn-secondary) { color: #0a1330; }
+  .nav-links { gap: 2px 1.2rem; }
+  .nav-link, .nav-link.active { padding: .35rem 0; border: 0; border-radius: 0; background: none; color: #cfd2dc; font-size: 1.0625rem; }
+  .nav-link:hover, .nav-link.active { color: #fff; } .nav-link.active { box-shadow: inset 0 -2px #5fe3a1; }
+  .theme-toggle { width: 42px; height: 42px; border: 0; border-radius: 50%; background: #ffffff1f; color: #fff; } .theme-toggle:hover { color: #fff; background: #ffffff38; }
+  .btn { border-radius: 99px; } .light .btn:not(.btn-secondary) { color: #fff; } :root:not(.light) .btn:not(.btn-secondary) { color: #14161c; }
+  .main { margin: 12px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+  .status-bar { border: 0; background: none; font-size: 14px; }
+  .empty-state .icon { font-size: 2.6rem; opacity: 1; color: var(--accent); }
+  @media (max-width: 1100px) { header .subtitle { display: none; } header h1 { flex: 1; } }
   @media (max-width: 800px) {
     body { height: auto; min-height: 100vh; overflow: auto; }
-    header { flex-wrap: wrap; } header .subtitle, .resize-handle { display: none; } header h1 { flex: 1; }
+    header { flex-wrap: wrap; } .resize-handle { display: none; }
     .nav-links { order: 3; width: 100%; flex-wrap: wrap; }
     .main { flex-direction: column; overflow: visible; }
     .left-panel, .form-panel, .right-panel { width: 100% !important; min-width: 0 !important; max-width: none !important; flex: none !important; }
-    .left-panel { height: 60vh; } .right-panel { min-height: 50vh; } .status-bar { flex-wrap: wrap; }
-    .toolbar { flex-wrap: wrap; }
+    .left-panel { height: 60vh; } .right-panel { min-height: 50vh; } .status-bar { flex-wrap: wrap; } .toolbar { flex-wrap: wrap; }
   }
 </style>
 </head>
@@ -527,13 +539,16 @@
   <img class="logo" src="icon.svg" alt="GEON logo">
   <h1><span>GEON</span> Builder</h1>
   <span class="subtitle">Build a GEON place description from scratch</span>
-  <nav class="nav-links">
-    <a class="nav-link" href="index.html">About</a>
-    <a class="nav-link" href="spec.html">Spec</a>
-    <a class="nav-link" href="explore.html">Map</a>
-    <a class="nav-link active" href="form.html">Build</a>
+  <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="index.html">About</a>
+      <a class="nav-link" href="guide.html">Guide</a>
+      <a class="nav-link" href="examples.html">Examples</a>
+      <a class="nav-link" href="spec.html">Spec</a>
+      <a class="nav-link" href="explore.html">Map</a>
+      <a class="nav-link active" href="form.html" aria-current=page>Build</a>
+      <a class="nav-link" href="check.html">Check</a>
   </nav>
-  <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Toggle light/dark theme">&#9790;</button>
+  <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Toggle light/dark theme"><i class="i i-moon" aria-hidden="true"></i></button>
 </header>
 
 <div class="main">
@@ -542,7 +557,7 @@
     <!-- ── Identity (required) ─────────────────────── -->
     <div class="section" id="secIdentity">
       <div class="section-header" onclick="toggleSection('secIdentity')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Identity</h2>
         <span class="required-tag">Required</span>
       </div>
@@ -579,7 +594,7 @@
     <!-- ── Geometry ─────────────────────────────────── -->
     <div class="section" id="secGeometry">
       <div class="section-header" onclick="toggleSection('secGeometry')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Geometry</h2>
         <span class="required-tag">Required</span>
         <span class="section-tag">Location</span>
@@ -588,16 +603,16 @@
         <div class="inline-fields">
           <div class="field">
             <label>Latitude</label>
-            <input type="number" id="fLat" step="any" placeholder="52.9548" oninput="rebuild()">
+            <input type="number" id="fLat" step="any" placeholder="52.9534" oninput="rebuild()">
           </div>
           <div class="field">
             <label>Longitude</label>
-            <input type="number" id="fLon" step="any" placeholder="-1.1581" oninput="rebuild()">
+            <input type="number" id="fLon" step="any" placeholder="-1.1499" oninput="rebuild()">
           </div>
         </div>
         <div class="field">
           <label>BOUNDARY <span class="hint">- one coordinate per line: lat, lon</span></label>
-          <textarea id="fBoundary" rows="4" placeholder="52.9552, -1.1590&#10;52.9552, -1.1570&#10;52.9544, -1.1570&#10;52.9544, -1.1590&#10;52.9552, -1.1590" oninput="rebuild()"></textarea>
+          <textarea id="fBoundary" rows="4" placeholder="52.9538, -1.1508&#10;52.9538, -1.1490&#10;52.9530, -1.1490&#10;52.9530, -1.1508&#10;52.9538, -1.1508" oninput="rebuild()"></textarea>
         </div>
         <div class="inline-fields">
           <div class="field">
@@ -624,7 +639,7 @@
     <!-- ── Purpose ─────────────────────────────────── -->
     <div class="section" id="secPurpose">
       <div class="section-header" onclick="toggleSection('secPurpose')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Purpose</h2>
         <span class="section-tag">Semantic</span>
       </div>
@@ -643,7 +658,7 @@
     <!-- ── Experience ──────────────────────────────── -->
     <div class="section" id="secExperience">
       <div class="section-header" onclick="toggleSection('secExperience')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Experience</h2>
         <span class="section-tag">Semantic</span>
       </div>
@@ -655,7 +670,7 @@
     <!-- ── Character ───────────────────────────────── -->
     <div class="section" id="secCharacter">
       <div class="section-header" onclick="toggleSection('secCharacter')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Character</h2>
         <span class="section-tag">Semantic</span>
       </div>
@@ -670,14 +685,14 @@
     <!-- ── Adjacencies ─────────────────────────────── -->
     <div class="section" id="secAdjacencies">
       <div class="section-header" onclick="toggleSection('secAdjacencies')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Adjacencies</h2>
         <span class="section-tag">Relational</span>
       </div>
       <div class="section-body">
         <div class="field">
           <label>Neighbouring places <span class="hint">- one per line, include direction/distance</span></label>
-          <textarea id="fAdjacencies" rows="3" placeholder="Council House (immediate west)&#10;Exchange Arcade (southeast corner)&#10;Old Market Square (50m north)" oninput="rebuild()"></textarea>
+          <textarea id="fAdjacencies" rows="3" placeholder="Council House (immediate east)&#10;Exchange Arcade (southeast corner)&#10;Old Market Square (50m north)" oninput="rebuild()"></textarea>
         </div>
       </div>
     </div>
@@ -685,7 +700,7 @@
     <!-- ── Connectivity ────────────────────────────── -->
     <div class="section" id="secConnectivity">
       <div class="section-header" onclick="toggleSection('secConnectivity')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Connectivity</h2>
         <span class="section-tag">Relational</span>
       </div>
@@ -703,7 +718,7 @@
     <!-- ── Contains ────────────────────────────────── -->
     <div class="section collapsed" id="secContains">
       <div class="section-header" onclick="toggleSection('secContains')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Contains</h2>
         <span class="section-tag">Relational</span>
       </div>
@@ -718,7 +733,7 @@
     <!-- ── Part Of / Viewsheds ─────────────────────── -->
     <div class="section collapsed" id="secRelOther">
       <div class="section-header" onclick="toggleSection('secRelOther')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Part Of / Viewsheds</h2>
         <span class="section-tag">Relational</span>
       </div>
@@ -737,7 +752,7 @@
     <!-- ── Temporal ────────────────────────────────── -->
     <div class="section collapsed" id="secTemporal">
       <div class="section-header" onclick="toggleSection('secTemporal')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Temporal</h2>
         <span class="section-tag">Temporal</span>
       </div>
@@ -762,7 +777,7 @@
     <!-- ── Source / Confidence / Updated ────────────── -->
     <div class="section collapsed" id="secProvenance">
       <div class="section-header" onclick="toggleSection('secProvenance')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Provenance</h2>
         <span class="section-tag">Data</span>
       </div>
@@ -788,7 +803,7 @@
     <!-- ── Extended / Domain ────────────────────────── -->
     <div class="section collapsed" id="secExtended">
       <div class="section-header" onclick="toggleSection('secExtended')">
-        <span class="chevron">&#9660;</span>
+        <span class="chevron"><i class="i i-caret-down" aria-hidden="true"></i></span>
         <h2>Extended Fields</h2>
         <span class="section-tag">Domain</span>
       </div>
@@ -859,7 +874,7 @@
 
     <div class="output-area" id="outputArea">
       <div class="empty-state" id="emptyState">
-        <div class="icon">&#x1F3D7;</div>
+        <div class="icon"><i class="i i-pencil-simple-line" aria-hidden="true"></i></div>
         <p>Fill in the form fields on the left to build a GEON place description.</p>
       </div>
       <pre id="outputPre" style="display:none"></pre>
@@ -889,7 +904,7 @@ let currentTheme = localStorage.getItem('geon-theme') || (matchMedia('(prefers-c
 function applyTheme(theme) {
   currentTheme = theme;
   document.documentElement.classList.toggle('light', theme === 'light');
-  document.getElementById('themeBtn').innerHTML = theme === 'dark' ? '&#9790;' : '&#9788;';
+  document.getElementById('themeBtn').innerHTML = `<i class="i i-${theme === 'dark' ? 'moon' : 'sun'}" aria-hidden="true"></i>`;
   localStorage.setItem('geon-theme', theme);
 }
 

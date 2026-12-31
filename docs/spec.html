@@ -17,32 +17,30 @@
   <meta property="og:image" content="https://jameswil.com/geon/og.png">
   <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600&display=swap">
+  <link rel="preload" href="shared/JameswilSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <script>
-    (function () {
-      var t = localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.classList.toggle('light', t === 'light');
-    })();
+    document.documentElement.classList.toggle('light', (localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light');
   </script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GEON Specification 0.1.1", "description": "The full definition of the GEON text format for describing places.", "version": "0.1.1", "datePublished": "2026-02", "dateModified": "2026-12-31", "license": "https://creativecommons.org/licenses/by/4.0/", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "url": "https://jameswil.com/geon/spec.html", "isPartOf": {"@id": "https://jameswil.com/geon/#site"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "name": "GEON specification 0.1.1: fields, vocabularies and syntax", "description": "The full GEON specification: required and optional fields, place types, 13 experience scales, nesting, syntax, validation and GeoJSON conversion, with examples.", "url": "https://jameswil.com/geon/spec.html", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "@type": "TechArticle", "headline": "GEON specification 0.1.1: fields, vocabularies and syntax", "dateModified": "2026-12-31", "isPartOf": {"@id": "https://jameswil.com/geon/#site"}, "version": "0.1.1", "datePublished": "2026-02", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
 </head>
+
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
-      <nav aria-label="Main">
-        <a href="index.html">About</a>
-        <a href="spec.html" aria-current=page>Specification</a>
-        <a href="explore.html">Map</a>
-        <a href="form.html">Build</a>
-        <a href="https://github.com/jwilliamsresearch/GEON">GitHub</a>
-      </nav>
-      <button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="Switch between light and dark">&#9790;</button>
-    </div>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+    <nav aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="guide.html">Guide</a>
+      <a href="examples.html">Examples</a>
+      <a href="spec.html" aria-current="page">Spec</a>
+      <a href="explore.html">Map</a>
+      <a href="form.html">Build</a>
+      <a href="check.html">Check</a>
+    </nav>
+    <button class="theme" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="i i-moon" aria-hidden="true"></i><i class="i i-sun" aria-hidden="true"></i></button>
   </header>
+  <div class="field"><div class="wrap top"><h1>GEON specification</h1><p>Every field, value and rule in version 0.1.1. New to GEON? Start with <a href="guide.html" style="color:inherit">the guide</a>.</p></div></div>
   <div class="wrap spec">
     <nav class="toc" aria-label="Contents"><div class="toc">
 <ul>
@@ -92,9 +90,8 @@
 </li>
 </ul>
 </div>
-<p style="margin-top:1rem"><a href="spec.md">Plain text version</a></p></nav>
+</nav>
     <main class="doc" id="main">
-<h1 id="geon-specification">GEON Specification</h1>
 <p><strong>Geospatial Experience-Oriented Notation, version 0.1.1</strong></p>
 <ul>
 <li><strong>Status:</strong> Draft, open for comment</li>
@@ -107,15 +104,15 @@
 <p>GEON is a plain text format for describing places. It records what a place is called, what it is for, how it feels, what is around it and how it changes, next to where it is. People can write it by hand, and language models can read it without decoding long lists of coordinates.</p>
 <pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9548, -1.1581</span>
-<span class="geon-section">PURPOSE:</span><span class="geon-value"></span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9534, -1.1499</span>
+<span class="geon-section">PURPOSE:</span>
 <span class="geon-list">  - civic gathering</span>
 <span class="geon-list">  - events and festivals</span>
-<span class="geon-section">EXPERIENCE:</span><span class="geon-value"></span>
+<span class="geon-section">EXPERIENCE:</span>
   <span class="geon-key">openness:</span> <span class="geon-value">high</span>
   <span class="geon-key">noise_level:</span> <span class="geon-value">moderate</span>
-<span class="geon-section">ADJACENCIES:</span><span class="geon-value"></span>
-<span class="geon-list">  - Council House (immediate west)</span></code></pre>
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - Council House (immediate east)</span></code></pre>
 <h3 id="11-design-principles">1.1 Design principles</h3>
 <ol>
 <li><strong>Semantic richness over geometric precision.</strong> A few metres of uncertainty is acceptable when the description is good.</li>
@@ -133,7 +130,7 @@
 <p>A document describes one place. It must have a name, a type and a location. Everything else is optional.</p>
 <pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Victoria Park</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9403, -1.1340</span></code></pre>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9564, -1.1389</span></code></pre>
 <h3 id="22-core-fields">2.2 Core fields</h3>
 <p>Field names are written in capitals and are case-sensitive.</p>
 <h4 id="221-identity">2.2.1 Identity</h4>
@@ -465,7 +462,7 @@
 </tbody>
 </table></div>
 <p>A value may carry a note in brackets, and may differ by time:</p>
-<pre tabindex="0"><code><span class="geon-section">EXPERIENCE:</span><span class="geon-value"></span>
+<pre tabindex="0"><code><span class="geon-section">EXPERIENCE:</span>
   <span class="geon-key">noise_level:</span> <span class="geon-value">loud (market days), quiet (Sundays)</span>
   <span class="geon-key">sense_of_safety:</span> <span class="geon-value">safe (daytime), neutral (after dark)</span></code></pre>
 <p>A document may add qualities of its own, such as <code>accessibility</code>. Validators do not check them.</p>
@@ -520,11 +517,11 @@
 <pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Bullring Markets</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
 <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4777, -1.8933</span>
-<span class="geon-section">CONTAINS:</span><span class="geon-value"></span>
+<span class="geon-section">CONTAINS:</span>
   - <span class="geon-key">PLACE:</span> <span class="geon-value">Rag Market</span>
     <span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
     <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4776, -1.8931</span>
-    <span class="geon-section">PURPOSE:</span><span class="geon-value"></span>
+    <span class="geon-section">PURPOSE:</span>
 <span class="geon-list">      - retail (clothing, textiles, household)</span></code></pre>
 <p>A nested place should meet the same requirements as any other, and validators check it the same way. To point to a parent without nesting, use <code>PART_OF</code>.</p>
 <h3 id="42-neighbours-and-views">4.2 Neighbours and views</h3>
@@ -612,7 +609,7 @@
 <li>A list with one item may be written on the same line for <code>PURPOSE</code> and <code>SOURCE</code>.</li>
 </ul>
 <p>List items need their two spaces. Current libraries skip items that are indented differently, and do so without an error:</p>
-<pre tabindex="0"><code><span class="geon-section">PURPOSE:</span><span class="geon-value"></span>
+<pre tabindex="0"><code><span class="geon-section">PURPOSE:</span>
 <span class="geon-list">  - retail</span>
 <span class="geon-list">  - social gathering</span></code></pre>
 <h3 id="82-comments">8.2 Comments</h3>
@@ -644,7 +641,7 @@
 </tr>
 </tbody>
 </table></div>
-<pre tabindex="0"><code><span class="geon-section">HISTORY:</span><span class="geon-value"></span>
+<pre tabindex="0"><code><span class="geon-section">HISTORY:</span>
   - <span class="geon-key">year:</span> <span class="geon-value">1166</span>
     <span class="geon-key">event:</span> <span class="geon-value">market charter granted</span></code></pre>
 <p>You may add fields of your own. Write the name in capitals with underscores, and choose one that is unlikely to clash with a later version.</p>
@@ -653,7 +650,7 @@
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
 <span class="geon-key">ID:</span> <span class="geon-value">osgb:1000000347112034</span>
 <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4777, -1.8933</span>
-<span class="geon-section">BOUNDARY:</span><span class="geon-value"></span>
+<span class="geon-section">BOUNDARY:</span>
 <span class="geon-list">  - 52.4780, -1.8940</span>
 <span class="geon-list">  - 52.4780, -1.8926</span>
 <span class="geon-list">  - 52.4774, -1.8926</span>
@@ -662,13 +659,13 @@
 <span class="geon-key">AREA:</span> <span class="geon-value">4200 sqm</span>
 <span class="geon-key">ELEVATION:</span> <span class="geon-value">142m above sea level</span>
 
-<span class="geon-section">PURPOSE:</span><span class="geon-value"></span>
+<span class="geon-section">PURPOSE:</span>
 <span class="geon-list">  - retail (fresh food, flowers, clothing)</span>
 <span class="geon-list">  - social gathering</span>
 <span class="geon-list">  - cultural heritage (market tradition since 1166)</span>
 <span class="geon-list">  - circulation (pedestrian link)</span>
 
-<span class="geon-section">EXPERIENCE:</span><span class="geon-value"></span>
+<span class="geon-section">EXPERIENCE:</span>
   <span class="geon-key">openness:</span> <span class="geon-value">medium</span>
   <span class="geon-key">enclosure:</span> <span class="geon-value">medium-high (surrounding buildings)</span>
   <span class="geon-key">activity_density:</span> <span class="geon-value">high (weekdays), very_high (weekends)</span>
@@ -677,29 +674,29 @@
   <span class="geon-key">sense_of_safety:</span> <span class="geon-value">high (daytime), moderate (evening)</span>
   <span class="geon-key">social_diversity:</span> <span class="geon-value">very_high</span>
 
-<span class="geon-section">CHARACTER:</span><span class="geon-value"></span>
+<span class="geon-section">CHARACTER:</span>
 <span class="geon-list">  - vibrant (energetic street market atmosphere)</span>
 <span class="geon-list">  - diverse (multicultural vendors and shoppers)</span>
 <span class="geon-list">  - authentic (working market, not tourist recreation)</span>
 <span class="geon-list">  - gritty (worn surfaces, informal trade)</span>
 
-<span class="geon-section">ADJACENCIES:</span><span class="geon-value"></span>
+<span class="geon-section">ADJACENCIES:</span>
 <span class="geon-list">  - Bullring Shopping Centre (immediate south)</span>
 <span class="geon-list">  - St Martin's Church (100m west)</span>
 <span class="geon-list">  - Moor Street Station (200m east)</span>
 <span class="geon-list">  - Smithfield Market site (300m north)</span>
 
-<span class="geon-section">CONNECTIVITY:</span><span class="geon-value"></span>
+<span class="geon-section">CONNECTIVITY:</span>
   <span class="geon-key">pedestrian_entries:</span> <span class="geon-value">4 (north, south, east, west)</span>
   <span class="geon-key">vehicular_access:</span> <span class="geon-value">service only (05:00-11:00)</span>
   <span class="geon-key">cycling:</span> <span class="geon-value">Rea Valley Route (via Digbeth)</span>
 
-<span class="geon-section">CONTAINS:</span><span class="geon-value"></span>
+<span class="geon-section">CONTAINS:</span>
   - <span class="geon-key">PLACE:</span> <span class="geon-value">Outdoor Market</span>
     <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
     <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4777, -1.8935</span>
     <span class="geon-key">PURPOSE:</span> <span class="geon-value">retail (fresh produce, flowers)</span>
-    <span class="geon-section">TEMPORAL:</span><span class="geon-value"></span>
+    <span class="geon-section">TEMPORAL:</span>
       <span class="geon-key">trading_days:</span> <span class="geon-value">Tuesday, Thursday, Friday, Saturday</span>
       <span class="geon-key">trading_hours:</span> <span class="geon-value">09:00-17:00</span>
 
@@ -707,52 +704,52 @@
     <span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
     <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4776, -1.8931</span>
     <span class="geon-key">PURPOSE:</span> <span class="geon-value">retail (clothing, textiles, household)</span>
-    <span class="geon-section">TEMPORAL:</span><span class="geon-value"></span>
+    <span class="geon-section">TEMPORAL:</span>
       <span class="geon-key">trading_days:</span> <span class="geon-value">Tuesday, Thursday, Friday, Saturday</span>
       <span class="geon-key">trading_hours:</span> <span class="geon-value">09:00-17:00</span>
 
 <span class="geon-key">PART_OF:</span> <span class="geon-value">Digbeth and Eastside</span>
 
-<span class="geon-section">VIEWSHEDS:</span><span class="geon-value"></span>
+<span class="geon-section">VIEWSHEDS:</span>
 <span class="geon-list">  - St Martin's Church spire (prominent, 100m west)</span>
 <span class="geon-list">  - Rotunda (visible, 200m southwest)</span>
 <span class="geon-list">  - Selfridges building (immediate south, iconic facade)</span>
 
-<span class="geon-section">TEMPORAL:</span><span class="geon-value"></span>
+<span class="geon-section">TEMPORAL:</span>
   <span class="geon-key">weekday_footfall:</span> <span class="geon-value">5000-8000 people/hour (Thursday peak)</span>
   <span class="geon-key">weekend_footfall:</span> <span class="geon-value">8000-12000 people/hour (Saturday peak)</span>
   <span class="geon-key">seasonal_variation:</span> <span class="geon-value">+30% December (Christmas), -20% January</span>
   <span class="geon-key">event_schedule:</span> <span class="geon-value">none (regular trading only)</span>
 
-<span class="geon-section">BUILT_FORM:</span><span class="geon-value"></span>
+<span class="geon-section">BUILT_FORM:</span>
   <span class="geon-key">market_hall_height:</span> <span class="geon-value">2 stories</span>
   <span class="geon-key">stall_configuration:</span> <span class="geon-value">modular (2m x 2m typical)</span>
   <span class="geon-key">canopy:</span> <span class="geon-value">metal frame with fabric (outdoor market)</span>
   <span class="geon-key">materials:</span> <span class="geon-value">brick (hall), steel and fabric (outdoor), asphalt (ground)</span>
   <span class="geon-key">condition:</span> <span class="geon-value">fair (worn, functional, some weathering)</span>
 
-<span class="geon-section">INFRASTRUCTURE:</span><span class="geon-value"></span>
+<span class="geon-section">INFRASTRUCTURE:</span>
   <span class="geon-key">utilities:</span> <span class="geon-value">electricity (stalls), water (limited), drainage</span>
   <span class="geon-key">waste_management:</span> <span class="geon-value">commercial collection (daily)</span>
   <span class="geon-key">digital:</span> <span class="geon-value">mobile coverage (good), limited public WiFi</span>
 
-<span class="geon-section">DEMOGRAPHICS:</span><span class="geon-value"></span>
+<span class="geon-section">DEMOGRAPHICS:</span>
   <span class="geon-key">vendor_count:</span> <span class="geon-value">~120 (variable)</span>
   <span class="geon-key">visitor_demographics:</span> <span class="geon-value">diverse (age, ethnicity, socioeconomic)</span>
   <span class="geon-key">catchment:</span> <span class="geon-value">Birmingham city region + tourist visitors</span>
 
-<span class="geon-section">ECONOMY:</span><span class="geon-value"></span>
+<span class="geon-section">ECONOMY:</span>
   <span class="geon-key">stall_rents:</span> <span class="geon-value">50-150 per day (estimated, varies by location)</span>
   <span class="geon-key">employment:</span> <span class="geon-value">~200 traders + support staff</span>
 
-<span class="geon-section">SOURCE:</span><span class="geon-value"></span>
+<span class="geon-section">SOURCE:</span>
 <span class="geon-list">  - Ordnance Survey MasterMap Topography Layer (2024-11)</span>
 <span class="geon-list">  - Birmingham City Council market data (2024)</span>
 <span class="geon-list">  - OpenStreetMap (2025-01)</span>
 <span class="geon-list">  - Field observation (2025-01-18, Saturday 11:00-13:00)</span>
 <span class="geon-list">  - Historical records (Birmingham Archives)</span>
 
-<span class="geon-section">CONFIDENCE:</span><span class="geon-value"></span>
+<span class="geon-section">CONFIDENCE:</span>
   <span class="geon-key">geometry:</span> <span class="geon-value">high (OS survey)</span>
   <span class="geon-key">footfall:</span> <span class="geon-value">medium (council estimates, not direct measurement)</span>
   <span class="geon-key">experience_qualities:</span> <span class="geon-value">medium (single observation, winter)</span>
@@ -819,25 +816,20 @@
 </ul>
     </main>
   </div>
+
   <footer class="foot">
     <div class="wrap">
-      <p><strong>GEON</strong>, Geospatial Experience-Oriented Notation. Specification 0.1.1. Developed by <a href="https://jameswil.com/">James Williams</a> at the University of Nottingham.</p>
-      <p>The specification is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under MIT. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+      <h2>Write down what a place is like.</h2>
+      <div class="cols">
+        <div><h3>Learn</h3><ul><li><a href="guide.html">Guide</a></li><li><a href="examples.html">Examples</a></li><li><a href="spec.html">Specification</a></li><li><a href="geojson.html">GEON and GeoJSON</a></li></ul></div>
+        <div><h3>Tools</h3><ul><li><a href="explore.html">Map Explorer</a></li><li><a href="form.html">Place Builder</a></li><li><a href="check.html">Checker</a></li></ul></div>
+        <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
+        <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
+      </div>
+      <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
     </div>
   </footer>
-  <script>
-    let currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
-    function applyTheme(theme) {
-      currentTheme = theme;
-      document.documentElement.classList.toggle('light', theme === 'light');
-      document.getElementById('themeBtn').innerHTML = theme === 'dark' ? '&#9790;' : '&#9788;';
-    }
-    function toggleTheme() {
-      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-      localStorage.setItem('geon-theme', currentTheme);
-    }
-    applyTheme(currentTheme);
-  </script>
+  <script src="site.js"></script>
 </body>
 
 </html>

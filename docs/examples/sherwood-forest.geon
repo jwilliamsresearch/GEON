@@ -1,0 +1,33 @@
+PLACE: Sherwood Forest
+TYPE: natural_feature
+LOCATION: 53.20360, -1.06890
+AREA: 423 hectares
+PURPOSE:
+  - ecology
+  - recreation
+  - heritage
+EXPERIENCE:
+  openness: high
+  noise: low
+  safety: high
+  naturalness: very_high
+CHARACTER:
+  - ancient oak woodland, remnant of royal hunting forest
+  - home to the Major Oak (800+ years old)
+  - Robin Hood legend origins
+ADJACENCIES:
+  - Edwinstowe village (immediate east)
+  - Sherwood Forest visitor centre (within)
+  - Clumber Park (8km north)
+CONNECTIVITY:
+  pedestrian_trails: extensive network
+  vehicular_access: car park at visitor centre
+  nearest_rail: Mansfield (10km)
+TEMPORAL:
+  peak_season: summer (June-August)
+  autumn_interest: high (leaf colour)
+  dawn_chorus: April-June
+SOURCE:
+  - Natural England
+  - OpenStreetMap
+UPDATED: 2025-01-15

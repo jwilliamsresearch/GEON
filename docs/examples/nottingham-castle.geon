@@ -1,0 +1,33 @@
+PLACE: Nottingham Castle
+TYPE: landmark
+LOCATION: 52.94900, -1.15600
+ELEVATION: 40m above river level
+PURPOSE:
+  - tourism (museum and gallery)
+  - heritage
+  - recreation
+EXPERIENCE:
+  openness: medium
+  enclosure: medium
+  accessibility: medium
+  safety: high
+CHARACTER:
+  - 17th-century ducal mansion on medieval castle site
+  - panoramic views across Nottingham from Castle Rock
+  - Robin Hood heritage and legend connections
+ADJACENCIES:
+  - Ye Olde Trip to Jerusalem (50m south)
+  - Castle Boulevard (immediate south)
+  - The Park Estate (west)
+CONNECTIVITY:
+  pedestrian_access: stepped and ramped
+  vehicular_access: limited
+  nearest_tram: Nottingham station (400m)
+TEMPORAL:
+  opening_hours: 10:00-17:00 (Tue-Sun)
+  peak_season: summer (June-August)
+  events: seasonal exhibitions
+SOURCE:
+  - Nottingham City Council
+  - OpenStreetMap
+UPDATED: 2025-01-15

@@ -1,0 +1,70 @@
+<!--{"title": "How to write GEON: a guide with examples and LLM prompts", "description": "Learn to describe a place in GEON, from three lines to a full record. Covers purpose, experience scales, neighbours, sources, common mistakes and prompts for LLMs.", "nav": "Guide", "type": "article"}-->
+  <main id="main">
+    <div class="field"><div class="wrap top"><h1>How to write GEON</h1><p>Start with three lines and add what matters. You need a text editor and somewhere you know.</p></div></div>
+    <div class="wrap">
+      <section class="row" id="three-lines">
+        <h2>Start with three lines</h2>
+        <div><p>Every file needs a name, a type and a location. Latitude comes first, then longitude.</p><pre class="block" tabindex="0">{{geon:PLACE: Victoria Park
+TYPE: public_space
+LOCATION: 52.9564, -1.1389}}</pre><p>There are ten types: public space, street, building, transport hub, infrastructure, natural feature, district, landmark, threshold and hybrid. If two fit, choose the one a visitor would say. A railway station in a grand building is a <code>transport_hub</code>.</p></div>
+      </section>
+      <section class="row" id="purpose">
+        <h2>Say what it is for</h2>
+        <div><p>List the uses, most important first, each on its own line after two spaces and a dash. Say what people really do there, and not only what it was built for.</p><pre class="block" tabindex="0">{{geon:PURPOSE:
+  - recreation
+  - walking route to the city centre
+  - lunch breaks (office workers)}}</pre></div>
+      </section>
+      <section class="row" id="experience">
+        <h2>Say how it feels</h2>
+        <div><p>Thirteen qualities have shared scales, so that two places can be compared. Use the ones you noticed and leave out the rest.</p><pre class="block" tabindex="0">{{geon:EXPERIENCE:
+  openness: high
+  noise_level: moderate (road on the north side)
+  sense_of_safety: safe (daytime), neutral (after dark)}}</pre><p>A note in brackets explains a value, and a second value covers a different time. The <a href="spec.html#32-experiential-qualities">specification lists every scale</a>. For anything a scale can't say, use <code>CHARACTER</code>.</p></div>
+      </section>
+      <section class="row" id="around">
+        <h2>Say what is around it</h2>
+        <div><p>Name the neighbours and give a direction or a distance. This saves the reader from working it out from coordinates.</p><pre class="block" tabindex="0">{{geon:ADJACENCIES:
+  - swimming baths (immediate south)
+  - tram stop (400m west)
+CONNECTIVITY:
+  pedestrian_entries: 4
+  cycling: shared path
+PART_OF: Sneinton}}</pre><p>To describe places inside this one, such as the stalls in a market, nest them under <code>CONTAINS</code>. The <a href="examples.html#birmingham-bullring-markets">Bullring Markets example</a> shows how.</p></div>
+      </section>
+      <section class="row" id="source">
+        <h2>Say how you know</h2>
+        <div><p>How a place feels is an observation, and somebody made it. Record who, how and when, and how sure you are.</p><pre class="block" tabindex="0">{{geon:SOURCE:
+  - site visit (2026-05-14, Thursday 12:00-13:00)
+  - OpenStreetMap (2026-05)
+CONFIDENCE:
+  geometry: high
+  experience: medium (one visit, dry weather)
+UPDATED: 2026-05-14}}</pre></div>
+      </section>
+      <section class="row" id="models">
+        <h2>Use it with a language model</h2>
+        <div><p>Paste the file into the conversation as it is. These prompts are starting points.</p><h3>Ask about a place</h3><pre class="block" id="p1" tabindex="0" style="white-space:pre-wrap">Here is a place described in GEON, a plain text format for places. Using only what the file says, answer the question below. If the file does not say, tell me what is missing.
+
+Question: Would this suit someone who wants somewhere quiet to read for an hour?
+
+[paste your .geon file]</pre><div class="tools"><button class="btn" data-copy="p1"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></div><h3>Turn notes into GEON</h3><pre class="block" id="p2" tabindex="0" style="white-space:pre-wrap">Turn my notes into a GEON file. Follow the specification at https://jameswil.com/geon/spec.md.
+Use two spaces for each level of indentation. Use the values on the experience scales where they fit.
+Do not add facts that are not in my notes. Leave a field out if my notes do not cover it.
+
+[paste your notes]</pre><div class="tools"><button class="btn" data-copy="p2"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></div><h3>Suggest a change</h3><pre class="block" id="p3" tabindex="0" style="white-space:pre-wrap">Here is a street described in GEON. Suggest one change that would make it feel safer after dark.
+Reply with the full GEON file as it would be after the change, then list the lines you changed and why.
+Add "model suggestion" to SOURCE.
+
+[paste your .geon file]</pre><div class="tools"><button class="btn" data-copy="p3"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></div><p>Models make mistakes with indentation and invent details. Put what they write through the <a href="check.html">checker</a>, and read it against what you know.</p></div>
+      </section>
+      <section class="row" id="mistakes">
+        <h2>Common mistakes</h2>
+        <div><div class="scroll"><table><thead><tr><th>Mistake</th><th>What happens</th><th>Do this</th></tr></thead><tbody><tr><td>Longitude first</td><td>The place lands somewhere else in the world</td><td>Latitude, then longitude</td></tr><tr><td>Tabs, or four spaces</td><td>The line is skipped, with no error</td><td>Two spaces for each level</td></tr><tr><td>Notes after <code>#</code></td><td>The note becomes part of the value</td><td>Put notes in brackets</td></tr><tr><td><code>high</code> on every scale</td><td>A warning, as some scales have their own words</td><td>Check the scale: noise runs from <code>very_quiet</code> to <code>very_loud</code></td></tr><tr><td>No source</td><td>Nobody can tell a survey from a guess</td><td>Add <code>SOURCE</code> with a date</td></tr></tbody></table></div></div>
+      </section>
+      <section class="row" id="next">
+        <h2>Where to go next</h2>
+        <div><p>Read the <a href="examples.html">examples</a>, fill in the <a href="form.html">Place Builder</a>, or look up a field in the <a href="spec.html">specification</a>.</p></div>
+      </section>
+    </div>
+  </main>

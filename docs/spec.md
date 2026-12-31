@@ -16,7 +16,7 @@ GEON is a plain text format for describing places. It records what a place is ca
 ```geon
 PLACE: Nottingham Market Square
 TYPE: public_space
-LOCATION: 52.9548, -1.1581
+LOCATION: 52.9534, -1.1499
 PURPOSE:
   - civic gathering
   - events and festivals
@@ -24,7 +24,7 @@ EXPERIENCE:
   openness: high
   noise_level: moderate
 ADJACENCIES:
-  - Council House (immediate west)
+  - Council House (immediate east)
 ```
 
 ### 1.1 Design principles
@@ -50,7 +50,7 @@ A document describes one place. It must have a name, a type and a location. Ever
 ```geon
 PLACE: Victoria Park
 TYPE: public_space
-LOCATION: 52.9403, -1.1340
+LOCATION: 52.9564, -1.1389
 ```
 
 ### 2.2 Core fields

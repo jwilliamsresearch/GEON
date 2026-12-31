@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEON vs GeoJSON: which format for places and LLMs?</title>
+  <meta name="description" content="How GEON and GeoJSON differ, with the same place in both, token counts, what is lost in conversion, and when to use each with maps, databases and language models.">
+  <link rel="canonical" href="https://jameswil.com/geon/geojson.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEON">
+  <meta property="og:title" content="GEON vs GeoJSON: which format for places and LLMs?">
+  <meta property="og:description" content="How GEON and GeoJSON differ, with the same place in both, token counts, what is lost in conversion, and when to use each with maps, databases and language models.">
+  <meta property="og:url" content="https://jameswil.com/geon/geojson.html">
+  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="shared/JameswilSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script>
+    document.documentElement.classList.toggle('light', (localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light');
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "name": "GEON vs GeoJSON: which format for places and LLMs?", "description": "How GEON and GeoJSON differ, with the same place in both, token counts, what is lost in conversion, and when to use each with maps, databases and language models.", "url": "https://jameswil.com/geon/geojson.html", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "@type": "TechArticle", "headline": "GEON vs GeoJSON: which format for places and LLMs?", "dateModified": "2026-12-31", "isPartOf": {"@id": "https://jameswil.com/geon/#site"}}</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+    <nav aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="guide.html">Guide</a>
+      <a href="examples.html">Examples</a>
+      <a href="spec.html">Spec</a>
+      <a href="explore.html">Map</a>
+      <a href="form.html">Build</a>
+      <a href="check.html">Check</a>
+    </nav>
+    <button class="theme" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="i i-moon" aria-hidden="true"></i><i class="i i-sun" aria-hidden="true"></i></button>
+  </header>
+  <main id="main">
+    <div class="field"><div class="wrap top"><h1>GEON and GeoJSON</h1><p>One draws places and the other describes them. Here is the same square in both, and how to choose.</p></div></div>
+    <div class="wrap">
+      <section class="wide">
+        <h2>The same place, twice</h2>
+        <p>Both hold the same facts about Nottingham's Market Square.</p>
+        <div class="pair">
+          <div class="panel"><header>GEON <span>68 tokens</span></header><pre tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9534, -1.1499</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - civic gathering</span>
+<span class="geon-list">  - events and festivals</span>
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
+  <span class="geon-key">noise_level:</span> <span class="geon-value">moderate</span>
+<span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - Council House (immediate east)</span></pre></div>
+          <div class="panel"><header>GeoJSON <span>132 tokens, or 76 on one line</span></header><pre tabindex="0">{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -1.1499,
+      52.9534
+    ]
+  },
+  "properties": {
+    "name": "Nottingham Market Square",
+    "geon_type": "public_space",
+    "purpose": [
+      "civic gathering",
+      "events and festivals"
+    ],
+    "experience": {
+      "openness": "high",
+      "noise_level": "moderate"
+    },
+    "adjacencies": [
+      "Council House (immediate east)"
+    ]
+  }
+}</pre></div>
+        </div>
+      </section>
+      <section class="row" id="tokens">
+        <h2>How many tokens</h2>
+        <div><p>In this example GEON takes 68 tokens. GeoJSON takes 132 laid out in the usual way, and 76 with every space and line break removed. Most of the saving is in brackets, quotes and indentation.</p><p>So if you only care about size, compact GeoJSON comes close. It is also hard for a person to read, and its property names mean whatever their author decided. Across the fuller comparison in <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>, GEON used 20% fewer tokens.</p><p>Counted with the <code>cl100k_base</code> tokeniser. Other models count a little differently.</p></div>
+      </section>
+      <section class="row" id="differences">
+        <h2>How they differ</h2>
+        <div><div class="scroll"><table><thead><tr><th></th><th>GEON</th><th>GeoJSON</th><th>WKT</th></tr></thead><tbody>
+<tr><th>Written for</th><td>People and language models</td><td>Software</td><td>Software</td></tr>
+<tr><th>Meaning</th><td>Named fields with shared words</td><td>Open properties, no shared meaning</td><td>None</td></tr>
+<tr><th>How a place feels</th><td>13 scales</td><td>Nothing built in</td><td>None</td></tr>
+<tr><th>Relationships</th><td>Written out</td><td>Must be computed</td><td>Must be computed</td></tr>
+<tr><th>Change over time</th><td>Built in</td><td>Nothing built in</td><td>None</td></tr>
+<tr><th>Lines and complex shapes</th><td>One boundary</td><td>All common shapes</td><td>All common shapes</td></tr>
+<tr><th>Order of coordinates</th><td>Latitude, longitude</td><td>Longitude, latitude</td><td>Usually longitude, latitude</td></tr>
+<tr><th>Software support</th><td>Three small libraries</td><td>Almost everything</td><td>Most spatial databases</td></tr></tbody></table></div></div>
+      </section>
+      <section class="row" id="choose">
+        <h2>Which to use</h2>
+        <div><h3>Use GeoJSON when</h3><ul><li>you are drawing on a map, or sending shapes between systems</li><li>geometry has to be exact, or has holes, lines or many parts</li><li>you need tools that already exist</li></ul><h3>Use GEON when</h3><ul><li>a language model has to answer questions about a place</li><li>people will read, write or argue with the description</li><li>what a place is like matters more than its outline</li></ul><p>Many projects want both: GeoJSON for the map, and a GEON file beside it for the description, joined by <code>ID</code>.</p></div>
+      </section>
+      <section class="row" id="convert">
+        <h2>Converting</h2>
+        <div><p>The <a href="check.html">checker</a> turns GEON into GeoJSON in the browser, and the <a href="explore.html">Map Explorer</a> goes the other way. In Python:</p><pre class="block" tabindex="0">import json
+import geon
+
+place = geon.parse(open("square.geon").read())
+json.dump(geon.to_geojson(place), open("square.geojson", "w"))
+
+back = geon.from_geojson(json.load(open("square.geojson")))</pre><p>Going to GeoJSON leaves out nested places, views, lifespan and history. Coming back, the converter restores the name, type, location, boundary, purposes, experience and sources. Keep the GEON file as the original.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <h2>Write down what a place is like.</h2>
+      <div class="cols">
+        <div><h3>Learn</h3><ul><li><a href="guide.html">Guide</a></li><li><a href="examples.html">Examples</a></li><li><a href="spec.html">Specification</a></li><li><a href="geojson.html">GEON and GeoJSON</a></li></ul></div>
+        <div><h3>Tools</h3><ul><li><a href="explore.html">Map Explorer</a></li><li><a href="form.html">Place Builder</a></li><li><a href="check.html">Checker</a></li></ul></div>
+        <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
+        <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
+      </div>
+      <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+
+</html>

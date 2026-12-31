@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to write GEON: a guide with examples and LLM prompts</title>
+  <meta name="description" content="Learn to describe a place in GEON, from three lines to a full record. Covers purpose, experience scales, neighbours, sources, common mistakes and prompts for LLMs.">
+  <link rel="canonical" href="https://jameswil.com/geon/guide.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEON">
+  <meta property="og:title" content="How to write GEON: a guide with examples and LLM prompts">
+  <meta property="og:description" content="Learn to describe a place in GEON, from three lines to a full record. Covers purpose, experience scales, neighbours, sources, common mistakes and prompts for LLMs.">
+  <meta property="og:url" content="https://jameswil.com/geon/guide.html">
+  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="shared/JameswilSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script>
+    document.documentElement.classList.toggle('light', (localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light');
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "name": "How to write GEON: a guide with examples and LLM prompts", "description": "Learn to describe a place in GEON, from three lines to a full record. Covers purpose, experience scales, neighbours, sources, common mistakes and prompts for LLMs.", "url": "https://jameswil.com/geon/guide.html", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "@type": "TechArticle", "headline": "How to write GEON: a guide with examples and LLM prompts", "dateModified": "2026-12-31", "isPartOf": {"@id": "https://jameswil.com/geon/#site"}}</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+    <nav aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="examples.html">Examples</a>
+      <a href="spec.html">Spec</a>
+      <a href="explore.html">Map</a>
+      <a href="form.html">Build</a>
+      <a href="check.html">Check</a>
+    </nav>
+    <button class="theme" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="i i-moon" aria-hidden="true"></i><i class="i i-sun" aria-hidden="true"></i></button>
+  </header>
+  <main id="main">
+    <div class="field"><div class="wrap top"><h1>How to write GEON</h1><p>Start with three lines and add what matters. You need a text editor and somewhere you know.</p></div></div>
+    <div class="wrap">
+      <section class="row" id="three-lines">
+        <h2>Start with three lines</h2>
+        <div><p>Every file needs a name, a type and a location. Latitude comes first, then longitude.</p><pre class="block" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Victoria Park</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9564, -1.1389</span></pre><p>There are ten types: public space, street, building, transport hub, infrastructure, natural feature, district, landmark, threshold and hybrid. If two fit, choose the one a visitor would say. A railway station in a grand building is a <code>transport_hub</code>.</p></div>
+      </section>
+      <section class="row" id="purpose">
+        <h2>Say what it is for</h2>
+        <div><p>List the uses, most important first, each on its own line after two spaces and a dash. Say what people really do there, and not only what it was built for.</p><pre class="block" tabindex="0"><span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - recreation</span>
+<span class="geon-list">  - walking route to the city centre</span>
+<span class="geon-list">  - lunch breaks (office workers)</span></pre></div>
+      </section>
+      <section class="row" id="experience">
+        <h2>Say how it feels</h2>
+        <div><p>Thirteen qualities have shared scales, so that two places can be compared. Use the ones you noticed and leave out the rest.</p><pre class="block" tabindex="0"><span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
+  <span class="geon-key">noise_level:</span> <span class="geon-value">moderate (road on the north side)</span>
+  <span class="geon-key">sense_of_safety:</span> <span class="geon-value">safe (daytime), neutral (after dark)</span></pre><p>A note in brackets explains a value, and a second value covers a different time. The <a href="spec.html#32-experiential-qualities">specification lists every scale</a>. For anything a scale can't say, use <code>CHARACTER</code>.</p></div>
+      </section>
+      <section class="row" id="around">
+        <h2>Say what is around it</h2>
+        <div><p>Name the neighbours and give a direction or a distance. This saves the reader from working it out from coordinates.</p><pre class="block" tabindex="0"><span class="geon-section">ADJACENCIES:</span>
+<span class="geon-list">  - swimming baths (immediate south)</span>
+<span class="geon-list">  - tram stop (400m west)</span>
+<span class="geon-section">CONNECTIVITY:</span>
+  <span class="geon-key">pedestrian_entries:</span> <span class="geon-value">4</span>
+  <span class="geon-key">cycling:</span> <span class="geon-value">shared path</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Sneinton</span></pre><p>To describe places inside this one, such as the stalls in a market, nest them under <code>CONTAINS</code>. The <a href="examples.html#birmingham-bullring-markets">Bullring Markets example</a> shows how.</p></div>
+      </section>
+      <section class="row" id="source">
+        <h2>Say how you know</h2>
+        <div><p>How a place feels is an observation, and somebody made it. Record who, how and when, and how sure you are.</p><pre class="block" tabindex="0"><span class="geon-section">SOURCE:</span>
+<span class="geon-list">  - site visit (2026-05-14, Thursday 12:00-13:00)</span>
+<span class="geon-list">  - OpenStreetMap (2026-05)</span>
+<span class="geon-section">CONFIDENCE:</span>
+  <span class="geon-key">geometry:</span> <span class="geon-value">high</span>
+  <span class="geon-key">experience:</span> <span class="geon-value">medium (one visit, dry weather)</span>
+<span class="geon-key">UPDATED:</span> <span class="geon-value">2026-05-14</span></pre></div>
+      </section>
+      <section class="row" id="models">
+        <h2>Use it with a language model</h2>
+        <div><p>Paste the file into the conversation as it is. These prompts are starting points.</p><h3>Ask about a place</h3><pre class="block" id="p1" tabindex="0" style="white-space:pre-wrap">Here is a place described in GEON, a plain text format for places. Using only what the file says, answer the question below. If the file does not say, tell me what is missing.
+
+Question: Would this suit someone who wants somewhere quiet to read for an hour?
+
+[paste your .geon file]</pre><div class="tools"><button class="btn" data-copy="p1"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></div><h3>Turn notes into GEON</h3><pre class="block" id="p2" tabindex="0" style="white-space:pre-wrap">Turn my notes into a GEON file. Follow the specification at https://jameswil.com/geon/spec.md.
+Use two spaces for each level of indentation. Use the values on the experience scales where they fit.
+Do not add facts that are not in my notes. Leave a field out if my notes do not cover it.
+
+[paste your notes]</pre><div class="tools"><button class="btn" data-copy="p2"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></div><h3>Suggest a change</h3><pre class="block" id="p3" tabindex="0" style="white-space:pre-wrap">Here is a street described in GEON. Suggest one change that would make it feel safer after dark.
+Reply with the full GEON file as it would be after the change, then list the lines you changed and why.
+Add "model suggestion" to SOURCE.
+
+[paste your .geon file]</pre><div class="tools"><button class="btn" data-copy="p3"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></div><p>Models make mistakes with indentation and invent details. Put what they write through the <a href="check.html">checker</a>, and read it against what you know.</p></div>
+      </section>
+      <section class="row" id="mistakes">
+        <h2>Common mistakes</h2>
+        <div><div class="scroll"><table><thead><tr><th>Mistake</th><th>What happens</th><th>Do this</th></tr></thead><tbody><tr><td>Longitude first</td><td>The place lands somewhere else in the world</td><td>Latitude, then longitude</td></tr><tr><td>Tabs, or four spaces</td><td>The line is skipped, with no error</td><td>Two spaces for each level</td></tr><tr><td>Notes after <code>#</code></td><td>The note becomes part of the value</td><td>Put notes in brackets</td></tr><tr><td><code>high</code> on every scale</td><td>A warning, as some scales have their own words</td><td>Check the scale: noise runs from <code>very_quiet</code> to <code>very_loud</code></td></tr><tr><td>No source</td><td>Nobody can tell a survey from a guess</td><td>Add <code>SOURCE</code> with a date</td></tr></tbody></table></div></div>
+      </section>
+      <section class="row" id="next">
+        <h2>Where to go next</h2>
+        <div><p>Read the <a href="examples.html">examples</a>, fill in the <a href="form.html">Place Builder</a>, or look up a field in the <a href="spec.html">specification</a>.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <h2>Write down what a place is like.</h2>
+      <div class="cols">
+        <div><h3>Learn</h3><ul><li><a href="guide.html">Guide</a></li><li><a href="examples.html">Examples</a></li><li><a href="spec.html">Specification</a></li><li><a href="geojson.html">GEON and GeoJSON</a></li></ul></div>
+        <div><h3>Tools</h3><ul><li><a href="explore.html">Map Explorer</a></li><li><a href="form.html">Place Builder</a></li><li><a href="check.html">Checker</a></li></ul></div>
+        <div><h3>Code and paper</h3><ul><li><a href="https://github.com/jwilliamsresearch/GEON">GitHub</a></li><li><a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper (PDF)</a></li><li><a href="spec.md">Specification as text</a></li></ul></div>
+        <div><h3>James Williams</h3><ul><li><a href="https://jameswil.com/">jameswil.com</a></li><li><a href="https://jameswil.com/work/geon/">About this project</a></li><li><a href="https://jameswil.com/lwswg/">Walking systems guides</a></li><li><a href="https://jameswil.com/contact/">Contact</a></li></ul></div>
+      </div>
+      <small>Geospatial Experience-Oriented Notation, specification 0.1.1. Developed by James Williams at the University of Nottingham. The specification is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code is MIT.</small>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+
+</html>

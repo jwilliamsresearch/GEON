@@ -1,0 +1,34 @@
+PLACE: Nottingham Market Square
+TYPE: public_space
+LOCATION: 52.95340, -1.14990
+AREA: 22000 sqm
+PURPOSE:
+  - civic gathering
+  - events and festivals
+  - informal commerce
+  - circulation
+EXPERIENCE:
+  openness: high
+  enclosure: medium
+  accessibility: high
+  activity_density: busy (daytime), sparse (evening)
+CHARACTER:
+  - one of the largest public squares in England
+  - Georgian and Victorian surrounding architecture
+  - civic focal point since medieval era
+ADJACENCIES:
+  - Old Market Square tram stop (beside the square)
+  - Council House (immediate east)
+  - Exchange Arcade (southeast corner)
+CONNECTIVITY:
+  pedestrian_entries: 6
+  vehicular_access: restricted
+  public_transport: tram (adjacent)
+TEMPORAL:
+  weekday_footfall: 2000-3000 people/hour
+  weekend_events: 2-3 per month
+  evening_activity: low (20% of daytime)
+SOURCE:
+  - field survey (2025-01)
+  - OpenStreetMap
+UPDATED: 2025-01-15

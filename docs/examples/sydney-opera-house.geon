@@ -1,0 +1,13 @@
+PLACE: Sydney Opera House
+TYPE: building
+LOCATION: -33.8568, 151.2153
+PART_OF: Bennelong Point, Sydney
+PURPOSE:
+  - performing arts centre
+  - tourism
+BUILT_FORM:
+  architect: Jørn Utzon
+  roof: shell-like structure
+CHARACTER:
+  - waterfront setting
+  - icon of Australia

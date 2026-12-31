@@ -1,0 +1,157 @@
+<!--{"title": "GEON: a human and AI-readable format for places", "description": "GEON is an open text format that describes what a place is for, how it feels and what surrounds it. Readable by people and LLMs, and converts to and from GeoJSON.", "nav": "About", "scripts": ["shared/map/leaflet.js", "shared/map/basemap.js", "hero-data.js", "home.js"], "css": ["shared/map/leaflet.css"], "type": "home"}-->
+  <main id="main">
+    <div class="field">
+      <div class="wrap hero">
+        <div>
+          <h1>GEON: a human and AI-readable format for place</h1>
+          <p class="lead">Map files say where a place is. GEON also says what it is for, how it feels and what surrounds it, in plain text that people and language models can both read.</p>
+          <div class="actions">
+            <a class="btn main" href="guide.html">Read the guide</a>
+            <a class="btn" href="explore.html">Explore the map</a>
+            <a class="btn" href="form.html">Build a place</a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="shape"><div id="heroMap" aria-hidden="true"></div></div>
+          <div class="card"><pre id="heroGeon" aria-label="Example GEON file">{{geon:PLACE: Nottingham Market Square
+TYPE: public_space
+LOCATION: 52.9534, -1.1499
+AREA: 22000 sqm
+PURPOSE:
+  - civic gathering
+  - events
+EXPERIENCE:
+  openness: high
+  activity_density: busy}}</pre></div>
+          <p class="credit">Map: <a href="https://openfreemap.org">OpenFreeMap</a>, &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="facts">
+        <div class="sky"><strong>20%</strong>fewer tokens than the same facts in GeoJSON</div>
+        <div class="mint"><strong>8.8</strong>facts in every 100 tokens, 31% more than GeoJSON</div>
+        <div class="sun"><strong>13</strong>shared scales for how a place feels</div>
+        <div class="coral"><strong>3</strong>required fields: a name, a type and a location</div>
+      </div>
+      <p class="note">Token figures are from <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the GEON paper</a> (Williams, 2026). <a href="geojson.html">See how the formats compare</a>.</p>
+
+      <section class="wide" id="demo">
+        <h2>From a map to an answer</h2>
+        <p>Choose a place to see it as GEON, as GeoJSON, and as something a language model could say about it.</p>
+        <div class="chips">
+          <button class="chip place-chip active" onclick="selectPlace(0)">Market Square</button>
+          <button class="chip place-chip" onclick="selectPlace(1)">Nottingham Castle</button>
+          <button class="chip place-chip" onclick="selectPlace(2)">Sherwood Forest</button>
+        </div>
+        <div class="demo">
+          <div class="panel"><header>Map <span>Select a marker to switch</span></header><div id="demoMap"></div></div>
+          <div class="panel"><header>GEON <span id="geonTokenBadge"></span></header><pre id="geonOutput" tabindex="0"></pre></div>
+          <div class="panel"><header>GeoJSON <span id="geojsonTokenBadge"></span></header><pre id="geojsonOutput" tabindex="0"></pre></div>
+          <div class="panel"><header>Example answer <span id="llmFieldsBadge"></span></header><div class="llm-content" id="llmOutput" tabindex="0"></div></div>
+        </div>
+      </section>
+
+      <section class="row" id="uses">
+        <h2>What it is for</h2>
+        <div class="qa">
+          <div><h3>Giving an assistant a sense of place</h3><p>A travel, property or planning assistant can be handed a few GEON files and answer questions such as &ldquo;where could I read in peace near the station?&rdquo;</p></div>
+          <div><h3>Recording what a survey finds</h3><p>Field notes, interviews and walk-alongs become files that can be compared, because everyone uses the same scales and says where each judgement came from.</p></div>
+          <div><h3>Discussing a change</h3><p>A model or a designer can describe how a street might be different, in a form that others can read, argue with and edit.</p></div>
+          <div><h3>Keeping local knowledge</h3><p>Somebody who knows a place well can write it down without mapping software. It reads like notes.</p></div>
+        </div>
+      </section>
+
+      <section class="row" id="fields">
+        <h2>What it can record</h2>
+        <div>
+<div class="group"><i class="i i-map-pin" aria-hidden="true"></i><div><h3>Identity and geometry</h3><p>Name, type and coordinates, with boundary, elevation and area where they help.</p><ul class="names"><li><code>PLACE</code> <span class="req">required</span></li><li><code>TYPE</code> <span class="req">required</span></li><li><code>LOCATION</code> <span class="req">required</span></li><li><code>ID</code></li><li><code>BOUNDARY</code></li><li><code>EXTENT</code></li><li><code>ELEVATION</code></li><li><code>AREA</code></li></ul></div></div>
+<div class="group"><i class="i i-heart" aria-hidden="true"></i><div><h3>Purpose and character</h3><p>What a place is for, how it feels on 13 scales such as openness, noise and safety, and its traits.</p><ul class="names"><li><code>PURPOSE</code></li><li><code>EXPERIENCE</code></li><li><code>CHARACTER</code></li></ul></div></div>
+<div class="group"><i class="i i-graph" aria-hidden="true"></i><div><h3>Relationships</h3><p>What is beside it, inside it and in view, and how people reach it.</p><ul class="names"><li><code>ADJACENCIES</code></li><li><code>CONNECTIVITY</code></li><li><code>CONTAINS</code></li><li><code>PART_OF</code></li><li><code>VIEWSHEDS</code></li></ul></div></div>
+<div class="group"><i class="i i-clock" aria-hidden="true"></i><div><h3>Time</h3><p>Footfall, opening hours, seasons and events, and how long the place has been there.</p><ul class="names"><li><code>TEMPORAL</code></li><li><code>LIFESPAN</code></li></ul></div></div>
+<div class="group"><i class="i i-seal-check" aria-hidden="true"></i><div><h3>Provenance</h3><p>Where the information came from, how far to trust it and when it was last changed.</p><ul class="names"><li><code>SOURCE</code></li><li><code>CONFIDENCE</code></li><li><code>UPDATED</code></li></ul></div></div>
+<div class="group"><i class="i i-stack" aria-hidden="true"></i><div><h3>Extended fields</h3><p>Details for particular kinds of work, from planning to ecology.</p><ul class="names"><li><code>BUILT_FORM</code></li><li><code>ECOLOGY</code></li><li><code>INFRASTRUCTURE</code></li><li><code>DEMOGRAPHICS</code></li><li><code>ECONOMY</code></li><li><code>VISUAL</code></li><li><code>VERTICAL_PROFILE</code></li><li><code>HISTORY</code></li></ul></div></div>
+        </div>
+      </section>
+
+      <section class="wide" id="tools">
+        <h2>Try it in the browser</h2>
+        <p>Three tools, with nothing to install.</p>
+        <div class="tiles">
+          <a class="tile" href="explore.html"><i class="i i-map-trifold" aria-hidden="true"></i><h3>Map Explorer</h3><p>Click the map, search by name or paste GeoJSON, and get the place as GEON.</p></a>
+          <a class="tile" href="form.html"><i class="i i-pencil-simple-line" aria-hidden="true"></i><h3>Place Builder</h3><p>Fill in a form that covers every field, and the file writes itself.</p></a>
+          <a class="tile" href="check.html"><i class="i i-check-circle" aria-hidden="true"></i><h3>Checker</h3><p>Paste a file to find mistakes, line by line, and convert it to GeoJSON.</p></a>
+        </div>
+      </section>
+
+      <section class="row" id="libraries">
+        <h2>Libraries for Python, Rust and TypeScript</h2>
+        <div>
+          <p>All three read and write GEON and convert from GeoJSON. The Python library also validates, and converts back to GeoJSON.</p>
+          <div class="chips">
+            <button class="chip lib-tab active" aria-pressed="true" onclick="switchLibTab('py')">Python</button>
+            <button class="chip lib-tab" aria-pressed="false" onclick="switchLibTab('rs')">Rust</button>
+            <button class="chip lib-tab" aria-pressed="false" onclick="switchLibTab('js')">TypeScript</button>
+          </div>
+          <div class="block">
+            <pre id="lib-py" class="lib-content active" tabindex="0">pip install "git+https://github.com/jwilliamsresearch/GEON.git#subdirectory=geon-py"
+
+import geon
+
+place = geon.parse("""
+PLACE: Victoria Park
+TYPE: public_space
+LOCATION: 52.9564, -1.1389
+""")
+
+print(place.place)                  # Victoria Park
+print(geon.validate(place).valid)   # True
+print(geon.to_geojson(place))</pre>
+            <pre id="lib-rs" class="lib-content" tabindex="0">cargo add --git https://github.com/jwilliamsresearch/GEON.git geon-rs
+
+use geon_rs::parse;
+
+fn main() {
+    let place = parse("PLACE: Victoria Park\nTYPE: public_space\nLOCATION: 52.9564, -1.1389");
+    println!("{}", place.place);   // Victoria Park
+}</pre>
+            <pre id="lib-js" class="lib-content" tabindex="0">git clone https://github.com/jwilliamsresearch/GEON.git
+
+// The library is TypeScript source, not yet on npm. Run with: npx tsx example.ts
+import { parse } from './GEON/geon-js/src';
+
+const place = parse(`PLACE: Victoria Park
+TYPE: public_space
+LOCATION: 52.9564, -1.1389`);
+
+console.log(place.place);   // Victoria Park</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="row" id="questions">
+        <h2>Common questions</h2>
+        <div class="qa">
+          <div><h3>Does it replace GeoJSON?</h3><p>No. GeoJSON is still the right choice for drawing shapes and storing geometry. GEON is for the point where a person or a model has to reason about a place. <a href="geojson.html">Compare the two</a>.</p></div>
+          <div><h3>Do language models reason better with it?</h3><p>That has not been measured yet. The paper shows that GEON uses fewer tokens and carries more facts in each, and that two models could describe a place from it. A comparison of reasoning quality is future work.</p></div>
+          <div><h3>Do I need to write code?</h3><p>No. The <a href="form.html">Place Builder</a> writes the file for you, and any text editor will do if you would rather type it.</p></div>
+          <div><h3>Is it free to use?</h3><p>Yes. The specification is CC BY 4.0 and the libraries are MIT, so both can be used commercially.</p></div>
+          <div><h3>Is it finished?</h3><p>It is a draft at version 0.1.1. Comments are welcome through <a href="https://github.com/jwilliamsresearch/GEON/issues">GitHub issues</a>.</p></div>
+        </div>
+      </section>
+
+      <section class="row" id="cite">
+        <h2>Cite GEON</h2>
+        <div>
+          <p>The reasoning behind the format, and its evaluation, are in <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>.</p>
+          <pre class="block" id="bib" tabindex="0">@misc{williams2026geon,
+  author = {Williams, James},
+  title  = {Geospatial Experience-Oriented Notation (GEON): A Semantic Format for LLM-Native Spatial Intelligence},
+  year   = {2026},
+  url    = {https://jameswil.com/geon/}
+}</pre>
+          <div class="tools"><button class="btn" data-copy="bib"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+        </div>
+      </section>
+    </div>
+  </main>

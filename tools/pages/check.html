@@ -1,0 +1,24 @@
+<!--{"title": "GEON checker: validate a file and convert it to GeoJSON", "description": "Paste a GEON file to check it against the specification. Finds missing fields, values off the scales and indentation mistakes by line, and converts to GeoJSON.", "nav": "Check", "scripts": ["geon.js", "check.js"], "type": "app"}-->
+  <main id="main">
+    <div class="field"><div class="wrap top"><h1>Check a GEON file</h1><p>Paste a file or open one. It is checked in your browser and never uploaded.</p></div></div>
+    <div class="wrap">
+      <div class="checker">
+        <div>
+          <div class="tools" style="margin-bottom:1rem">
+            <select id="example" aria-label="Load an example"><option value="">Load an example</option>{{options}}</select>
+            <span><input type="file" id="file" accept=".geon,.txt,text/plain"><label class="filebtn" for="file">Open a file</label></span>
+          </div>
+          <textarea id="input" spellcheck="false" aria-label="GEON file" placeholder="PLACE: Victoria Park&#10;TYPE: public_space&#10;LOCATION: 52.9564, -1.1389"></textarea>
+        </div>
+        <div>
+          <div class="verdict" id="verdict" role="status">Paste a GEON file to check it.</div>
+          <ul id="issues"></ul>
+          <div class="panel"><header>As GeoJSON <button class="btn" style="padding:.3rem .9rem;border-width:1px" data-copy="geojson"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button></header><pre id="geojson" tabindex="0"></pre></div>
+        </div>
+      </div>
+      <section class="row" id="levels">
+        <h2>What it looks for</h2>
+        <div><ul><li><strong>Errors</strong> make a file invalid: a missing name, type or location, or coordinates out of range.</li><li><strong>Warnings</strong> are worth a look: a value off its scale, a boundary that is not closed, or indentation that would make a line be skipped.</li><li><strong>Suggestions</strong> are recommended fields that are empty. A short file is fine without them.</li></ul><p>These are the rules in <a href="spec.html#7-validation">section 7 of the specification</a>, plus checks on layout.</p></div>
+      </section>
+    </div>
+  </main>

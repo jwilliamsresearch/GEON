@@ -1,0 +1,14 @@
+PLACE: Central Park
+TYPE: public_space
+LOCATION: 40.7829, -73.9654
+PART_OF: Manhattan, New York City
+AREA: 3.41 km²
+PURPOSE:
+  - urban park
+  - recreation
+CHARACTER:
+  - Bethesda Terrace
+  - lung of the city
+ECOLOGY:
+  habitat_type: constructed nature
+  biodiversity: diverse

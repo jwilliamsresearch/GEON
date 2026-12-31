@@ -1,0 +1,14 @@
+PLACE: Taj Mahal
+TYPE: landmark
+LOCATION: 27.1751, 78.0421
+PART_OF: Agra, India
+PURPOSE:
+  - mausoleum
+  - tourism
+BUILT_FORM:
+  materials: white marble
+  style: Mughal architecture
+CHARACTER:
+  - UNESCO World Heritage Site
+  - Symbol of love
+  - symmetrical
