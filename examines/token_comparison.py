@@ -48,7 +48,7 @@ except ImportError:
 GEON_TEXT = """\
 PLACE: Birmingham Bullring Markets
 TYPE: public_space
-ID: osgb:1000000347112034
+ID: osm:way/191725370
 LOCATION: 52.4777, -1.8933
 BOUNDARY:
   - 52.4780, -1.8940
@@ -90,11 +90,10 @@ TEMPORAL:
   weekend_footfall: 8000-12000 people/hour (Saturday peak)
   seasonal_variation: +30% December (Christmas), -20% January
 SOURCE:
-  - Ordnance Survey MasterMap (2024-11)
   - OpenStreetMap (2025-01)
   - Field observation (2025-01-18)
 CONFIDENCE:
-  geometry: high (OS survey)
+  geometry: high (OpenStreetMap)
   footfall: medium (council estimates)
   experience_qualities: medium (single observation, winter)
 UPDATED: 2025-01-20T09:00:00Z
@@ -104,7 +103,7 @@ UPDATED: 2025-01-20T09:00:00Z
 
 GEOJSON_OBJ = {
     "type": "Feature",
-    "id": "osgb:1000000347112034",
+    "id": "osm:way/191725370",
     "geometry": {
         "type": "Polygon",
         "coordinates": [[
@@ -158,12 +157,11 @@ GEOJSON_OBJ = {
             "seasonal_variation": "+30% December (Christmas), -20% January",
         },
         "source": [
-            "Ordnance Survey MasterMap (2024-11)",
             "OpenStreetMap (2025-01)",
             "Field observation (2025-01-18)",
         ],
         "confidence": {
-            "geometry": "high (OS survey)",
+            "geometry": "high (OpenStreetMap)",
             "footfall": "medium (council estimates)",
             "experience_qualities": "medium (single observation, winter)",
         },
@@ -179,7 +177,7 @@ WKT_GEOM = "POLYGON((-1.8940 52.4780, -1.8926 52.4780, -1.8926 52.4774, -1.8940 
 WKT_METADATA = """\
 name: Birmingham Bullring Markets
 type: public_space
-id: osgb:1000000347112034
+id: osm:way/191725370
 area: 4200 sqm
 elevation: 142m above sea level
 purpose: retail (fresh food, flowers, clothing); social gathering; cultural heritage (market tradition since 1166); circulation (pedestrian link)
@@ -198,8 +196,8 @@ connectivity_cycling: Rea Valley Route (via Digbeth)
 temporal_weekday_footfall: 5000-8000 people/hour (Thursday peak)
 temporal_weekend_footfall: 8000-12000 people/hour (Saturday peak)
 temporal_seasonal_variation: +30% December (Christmas), -20% January
-source: Ordnance Survey MasterMap (2024-11); OpenStreetMap (2025-01); Field observation (2025-01-18)
-confidence_geometry: high (OS survey)
+source: OpenStreetMap (2025-01); Field observation (2025-01-18)
+confidence_geometry: high (OpenStreetMap)
 confidence_footfall: medium (council estimates)
 confidence_experience: medium (single observation, winter)
 updated: 2025-01-20T09:00:00Z"""
@@ -233,9 +231,9 @@ It has 4 pedestrian entries, vehicular access restricted to service vehicles bet
 11:00, and connects to the Rea Valley cycling route via Digbeth. Weekday footfall ranges from \
 5000 to 8000 people per hour peaking on Thursdays, weekend footfall reaches 8000 to 12000 \
 people per hour peaking on Saturdays, with seasonal variation of +30% in December and -20% \
-in January. Data sources include Ordnance Survey MasterMap (November 2024), OpenStreetMap \
+in January. Data sources include OpenStreetMap \
 (January 2025), and field observation on 18 January 2025. Geometry confidence is high from \
-OS survey, footfall confidence is medium from council estimates, and experience quality \
+OpenStreetMap, footfall confidence is medium from council estimates, and experience quality \
 confidence is medium from a single winter observation. Last updated 20 January 2025."""
 
 

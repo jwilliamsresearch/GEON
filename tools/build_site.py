@@ -59,7 +59,7 @@ name = lambda t: re.search(r"^PLACE: (.*)", t, re.M)[1]
 kind = lambda t: re.search(r"^TYPE: (.*)", t, re.M)[1].replace("_", " ").capitalize()
 order = sorted(files, key=lambda k: (k != "nottingham-market-square", k != "birmingham-bullring-markets", k))
 examples = "\n".join(f'''      <section class="row example" id="{k}">
-        <div><h2>{html.escape(name(files[k]))}</h2><p>{kind(files[k])}{", with places inside it" if "CONTAINS:" in files[k] else ""}</p></div>
+        <div><h2>{html.escape(name(files[k]))}</h2><p>{kind(files[k])}{", with places inside it" if "CONTAINS:" in files[k] else ""}</p>{"<p>The outline is from OpenStreetMap. The rest is made up to show the format.</p>" if "Illustrative values" in files[k] else ""}</div>
         <div>
           <pre class="block" id="x-{k}" tabindex="0">{highlight(files[k])}</pre>
           <div class="tools"><button class="btn" data-copy="x-{k}"><i class="i i-copy" aria-hidden="true"></i><span>Copy</span></button><a class="btn" href="examples/{k}.geon" download><i class="i i-download-simple" aria-hidden="true"></i>Download</a><a class="btn" href="check.html?example={k}"><i class="i i-check-circle" aria-hidden="true"></i>Open in the checker</a></div>

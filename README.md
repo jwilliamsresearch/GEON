@@ -103,4 +103,5 @@ The site is in `docs/`. The pages are built from `spec.md`, `docs/examples/` and
 ## License
 
 GEON Specification: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-Code Implementations: MIT License
+
+All code: [MIT](LICENSE)

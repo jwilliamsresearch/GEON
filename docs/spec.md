@@ -63,7 +63,7 @@ Field names are written in capitals and are case-sensitive.
 |---|---|---|
 | `PLACE` | Required | The name of the place |
 | `TYPE` | Required | One of the [place types](#31-place-types) |
-| `ID` | Optional | An identifier, such as a URI, a UUID or `osgb:1000000347112034` |
+| `ID` | Optional | An identifier, such as a URI, a UUID or `osm:way/191725370` |
 
 #### 2.2.2 Geometry
 
@@ -199,11 +199,11 @@ These are suggestions. `PURPOSE` accepts any text, so `retail (fresh food, flowe
 ```geon
 PLACE: Birmingham Bullring Markets
 TYPE: public_space
-LOCATION: 52.4777, -1.8933
+LOCATION: 52.4761, -1.8946
 CONTAINS:
   - PLACE: Rag Market
     TYPE: building
-    LOCATION: 52.4776, -1.8931
+    LOCATION: 52.4762, -1.8941
     PURPOSE:
       - retail (clothing, textiles, household)
 ```
@@ -212,7 +212,7 @@ A nested place should meet the same requirements as any other, and validators ch
 
 ### 4.2 Neighbours and views
 
-Write `ADJACENCIES` and `VIEWSHEDS` as a name followed by a note in brackets: `St Martin's Church (100m west)`. This states the relationship outright, so a reader does not have to work it out from geometry.
+Write `ADJACENCIES` and `VIEWSHEDS` as a name followed by a note in brackets: `St Martin's Church (130m northeast)`. This states the relationship outright, so a reader does not have to work it out from geometry.
 
 ## 5. Converting to and from GeoJSON
 
@@ -304,15 +304,19 @@ You may add fields of your own. Write the name in capitals with underscores, and
 ```geon
 PLACE: Birmingham Bullring Markets
 TYPE: public_space
-ID: osgb:1000000347112034
-LOCATION: 52.4777, -1.8933
+ID: osm:way/191725370
+LOCATION: 52.4761, -1.8946
 BOUNDARY:
-  - 52.4780, -1.8940
-  - 52.4780, -1.8926
-  - 52.4774, -1.8926
-  - 52.4774, -1.8940
-  - 52.4780, -1.8940
-AREA: 4200 sqm
+  - 52.4761, -1.8961
+  - 52.4755, -1.8955
+  - 52.4754, -1.8953
+  - 52.4756, -1.8947
+  - 52.4763, -1.8928
+  - 52.4765, -1.8929
+  - 52.4766, -1.8934
+  - 52.4764, -1.8959
+  - 52.4761, -1.8961
+AREA: 17000 sqm
 ELEVATION: 142m above sea level
 
 PURPOSE:
@@ -324,10 +328,10 @@ PURPOSE:
 EXPERIENCE:
   openness: medium
   enclosure: medium-high (surrounding buildings)
-  activity_density: high (weekdays), very_high (weekends)
+  activity_density: busy (weekdays), crowded (weekends)
   noise_level: loud
-  visual_complexity: very_high (stalls, signage, products)
-  sense_of_safety: high (daytime), moderate (evening)
+  visual_complexity: very_complex (stalls, signage, products)
+  sense_of_safety: safe (daytime), neutral (evening)
   social_diversity: very_high
 
 CHARACTER:
@@ -337,10 +341,10 @@ CHARACTER:
   - gritty (worn surfaces, informal trade)
 
 ADJACENCIES:
-  - Bullring Shopping Centre (immediate south)
-  - St Martin's Church (100m west)
-  - Moor Street Station (200m east)
-  - Smithfield Market site (300m north)
+  - Bullring Shopping Centre (immediate north)
+  - St Martin's Church (130m northeast)
+  - Moor Street Station (350m northeast)
+  - Smithfield site (south)
 
 CONNECTIVITY:
   pedestrian_entries: 4 (north, south, east, west)
@@ -350,7 +354,7 @@ CONNECTIVITY:
 CONTAINS:
   - PLACE: Outdoor Market
     TYPE: public_space
-    LOCATION: 52.4777, -1.8935
+    LOCATION: 52.4764, -1.8932
     PURPOSE: retail (fresh produce, flowers)
     TEMPORAL:
       trading_days: Tuesday, Thursday, Friday, Saturday
@@ -358,7 +362,7 @@ CONTAINS:
 
   - PLACE: Rag Market
     TYPE: building
-    LOCATION: 52.4776, -1.8931
+    LOCATION: 52.4762, -1.8941
     PURPOSE: retail (clothing, textiles, household)
     TEMPORAL:
       trading_days: Tuesday, Thursday, Friday, Saturday
@@ -367,9 +371,9 @@ CONTAINS:
 PART_OF: Digbeth and Eastside
 
 VIEWSHEDS:
-  - St Martin's Church spire (prominent, 100m west)
-  - Rotunda (visible, 200m southwest)
-  - Selfridges building (immediate south, iconic facade)
+  - St Martin's Church spire (prominent, 130m northeast)
+  - Rotunda (visible, 250m north)
+  - Selfridges building (240m northeast, iconic facade)
 
 TEMPORAL:
   weekday_footfall: 5000-8000 people/hour (Thursday peak)
@@ -399,22 +403,19 @@ ECONOMY:
   employment: ~200 traders + support staff
 
 SOURCE:
-  - Ordnance Survey MasterMap Topography Layer (2024-11)
-  - Birmingham City Council market data (2024)
-  - OpenStreetMap (2025-01)
-  - Field observation (2025-01-18, Saturday 11:00-13:00)
-  - Historical records (Birmingham Archives)
+  - OpenStreetMap (2026-12)
+  - Illustrative values, written to show the format (not surveyed)
 
 CONFIDENCE:
-  geometry: high (OS survey)
-  footfall: medium (council estimates, not direct measurement)
-  experience_qualities: medium (single observation, winter)
-  economic_data: low (estimated from partial sources)
+  geometry: high (OpenStreetMap building outlines)
+  footfall: low (illustrative figures)
+  experience_qualities: low (illustrative)
+  economic_data: low (illustrative figures)
 
-UPDATED: 2025-01-20T09:00:00Z
+UPDATED: 2026-12-31T12:00:00Z
 ```
 
-This example was published with 0.1.0 and is kept as it was. A few of its values, such as `very_high` for `visual_complexity`, fall outside the scales in section 3.2 and raise warnings. It is still a valid document.
+The outline and distances are drawn from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. Everything else, including how the place feels, its footfall and its rents, is made up to show the format and is not a survey of the real markets.
 
 ## Appendix B. Reference libraries
 
@@ -436,6 +437,7 @@ Known limits: when writing a document out, the libraries keep only the main fiel
 - Described indentation, comments, unknown fields and files with several places.
 - Set out how conversion to and from GeoJSON works.
 - Listed what each library supports.
+- Redrew the full example from OpenStreetMap, and brought its values onto the scales.
 - Made no change to fields, vocabularies or validation rules.
 
 ### 0.1.0, February 2026

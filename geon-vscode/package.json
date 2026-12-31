@@ -4,6 +4,7 @@
     "description": "Syntax highlighting and snippets for GEON (Geospatial Experience-Oriented Notation).",
     "version": "0.1.0",
     "publisher": "jameswilliams",
+    "license": "MIT",
     "engines": {
         "vscode": "^1.75.0"
     },

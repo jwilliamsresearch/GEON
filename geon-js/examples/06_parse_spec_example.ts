@@ -3,15 +3,19 @@ import { parse, generate } from '../src';
 const appendixA = `
 PLACE: Birmingham Bullring Markets
 TYPE: public_space
-ID: osgb:1000000347112034
-LOCATION: 52.4777, -1.8933
+ID: osm:way/191725370
+LOCATION: 52.4761, -1.8946
 BOUNDARY:
-  - 52.4780, -1.8940
-  - 52.4780, -1.8926
-  - 52.4774, -1.8926
-  - 52.4774, -1.8940
-  - 52.4780, -1.8940
-AREA: 4200 sqm
+  - 52.4761, -1.8961
+  - 52.4755, -1.8955
+  - 52.4754, -1.8953
+  - 52.4756, -1.8947
+  - 52.4763, -1.8928
+  - 52.4765, -1.8929
+  - 52.4766, -1.8934
+  - 52.4764, -1.8959
+  - 52.4761, -1.8961
+AREA: 17000 sqm
 ELEVATION: 142m above sea level
 
 PURPOSE:
@@ -29,15 +33,15 @@ CHARACTER:
 CONTAINS:
   - PLACE: Outdoor Market
     TYPE: public_space
-    LOCATION: 52.4777, -1.8935
+    LOCATION: 52.4764, -1.8932
 
   - PLACE: Rag Market
     TYPE: building
-    LOCATION: 52.4776, -1.8931
+    LOCATION: 52.4762, -1.8941
 
 VIEWSHEDS:
-  - St Martin's Church spire (prominent, 100m west)
-  - Rotunda (visible, 200m southwest)
+  - St Martin's Church spire (prominent, 130m northeast)
+  - Rotunda (visible, 250m north)
 
 TEMPORAL:
   weekday_footfall: 5000-8000 people/hour
@@ -47,7 +51,7 @@ BUILT_FORM:
   stall_configuration: modular
 
 SOURCE:
-  - Ordnance Survey MasterMap Topography Layer (2024-11)
+  - OpenStreetMap (2026-12)
 `;
 
 const place = parse(appendixA);

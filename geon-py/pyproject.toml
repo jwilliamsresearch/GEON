@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "geon"
 version = "0.1.0"
 description = "GEON: Geospatial Experience-Oriented Notation — A human and LLM-readable format for spatial intelligence"
 readme = "README.md"
-license = "CC-BY-4.0"
+license = "MIT"
 requires-python = ">=3.10"
 authors = [{ name = "James Williams", email = "james.williams@nottingham.ac.uk" }]
 keywords = ["geospatial", "llm", "gis", "geojson", "spatial", "notation"]

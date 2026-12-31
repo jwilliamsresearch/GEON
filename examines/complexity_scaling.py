@@ -86,7 +86,6 @@ def make_place(level: int) -> geon.GeonPlace:
             "event_schedule": "weekly market Saturday",
         }
         p.source = [
-            "Ordnance Survey (2024-11)",
             "OpenStreetMap (2025-01)",
             "Field observation (2025-01-18)",
         ]
