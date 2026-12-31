@@ -3,51 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GEON Builder</title>
+<title>GEON Builder: write a GEON file with a form</title>
+  <meta name="description" content="Describe a place by filling in a form that covers every GEON field, then copy or download the .geon file. Free, with no code and nothing to install.">
+  <link rel="canonical" href="https://jameswil.com/geon/form.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:title" content="GEON Builder: write a GEON file with a form">
+  <meta property="og:description" content="Describe a place by filling in a form that covers every GEON field, then copy or download the .geon file. Free, with no code and nothing to install.">
+  <meta property="og:url" content="https://jameswil.com/geon/form.html">
+  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
   /* ── Theme variables (shared with index.html) ─────────── */
   :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #242836;
-    --border: #2e3344;
-    --text: #e1e4ed;
-    --text-dim: #8b8fa3;
-    --accent: #6c8cff;
-    --accent-dim: #4a6ae0;
+    --bg: #0a1330;
+    --surface: #111d42;
+    --surface2: #182655;
+    --border: #2a3a70;
+    --text: #e6ecfb;
+    --text-dim: #a9b7dc;
+    --accent: #82b4ff;
+    --accent-dim: #5f97ea;
     --green: #4ade80;
     --orange: #fb923c;
     --red: #f87171;
     --shadow: rgba(0,0,0,0.4);
-    --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
-    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --syn-key: #6c8cff;
-    --syn-value: #e1e4ed;
-    --syn-list: #4ade80;
-    --syn-coord: #fb923c;
-    --syn-comment: #8b8fa3;
-    --syn-section: #c084fc;
+    --font-mono: "Red Hat Mono", ui-monospace, Consolas, monospace;
+    --font-sans: "Red Hat Text", system-ui, sans-serif;
+    --syn-key: #82b4ff;
+    --syn-value: #e6ecfb;
+    --syn-list: #ff9fd0;
+    --syn-coord: #ffcb6b;
+    --syn-comment: #a9b7dc;
+    --syn-section: #c4a7ff;
   }
 
   :root.light {
-    --bg: #f5f6f8;
-    --surface: #ffffff;
-    --surface2: #ebedf2;
-    --border: #d1d5e0;
-    --text: #1a1d27;
-    --text-dim: #5c6070;
-    --accent: #4a6ae0;
-    --accent-dim: #3a58c4;
+    --bg: #ffffff;
+    --surface: #f3f6fc;
+    --surface2: #e6edf9;
+    --border: #cdd8ec;
+    --text: #0a1c44;
+    --text-dim: #47577c;
+    --accent: #1257c4;
+    --accent-dim: #0d469f;
     --green: #16a34a;
     --orange: #d97706;
     --red: #dc2626;
     --shadow: rgba(0,0,0,0.1);
-    --syn-key: #2f54c9;
-    --syn-value: #1a1d27;
-    --syn-list: #16713a;
-    --syn-coord: #b45309;
-    --syn-comment: #6b7085;
-    --syn-section: #7c3aed;
+    --syn-key: #1257c4;
+    --syn-value: #0a1c44;
+    --syn-list: #a32a75;
+    --syn-coord: #8f5200;
+    --syn-comment: #47577c;
+    --syn-section: #5f33b0;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -494,16 +504,32 @@
   }
 
   .custom-purpose-row input { flex: 1; }
+
+  /* Site refresh: matches index.html, and fits small screens */
+  header h1 { font-family: "Red Hat Display", sans-serif; font-weight: 800; }
+  header .logo { width: 34px; height: 34px; border-radius: 0; box-shadow: none; }
+  .nav-link { border-radius: 99px; font-size: 14px; }
+  :root:not(.light) .btn:not(.btn-secondary) { color: #0a1330; }
+  @media (max-width: 800px) {
+    body { height: auto; min-height: 100vh; overflow: auto; }
+    header { flex-wrap: wrap; } header .subtitle, .resize-handle { display: none; } header h1 { flex: 1; }
+    .nav-links { order: 3; width: 100%; flex-wrap: wrap; }
+    .main { flex-direction: column; overflow: visible; }
+    .left-panel, .form-panel, .right-panel { width: 100% !important; min-width: 0 !important; max-width: none !important; flex: none !important; }
+    .left-panel { height: 60vh; } .right-panel { min-height: 50vh; } .status-bar { flex-wrap: wrap; }
+    .toolbar { flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <img class="logo" src="logo.png" alt="GEON logo">
+  <img class="logo" src="icon.svg" alt="GEON logo">
   <h1><span>GEON</span> Builder</h1>
   <span class="subtitle">Build a GEON place description from scratch</span>
   <nav class="nav-links">
     <a class="nav-link" href="index.html">About</a>
+    <a class="nav-link" href="spec.html">Spec</a>
     <a class="nav-link" href="explore.html">Map</a>
     <a class="nav-link active" href="form.html">Build</a>
   </nav>
@@ -850,7 +876,7 @@
 <div class="status-bar">
   <span id="statusInfo">Fill in the required fields to begin</span>
   <span class="sep">|</span>
-  <span>GEON v0.1.0</span>
+  <span>GEON v0.1.1</span>
   <span class="sep">|</span>
   <span>James Williams &mdash; University of Nottingham</span>
 </div>
@@ -858,7 +884,7 @@
 <script>
 // ── Theme ────────────────────────────────────────────────────────────────
 
-let currentTheme = localStorage.getItem('geon-theme') || 'dark';
+let currentTheme = localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 function applyTheme(theme) {
   currentTheme = theme;

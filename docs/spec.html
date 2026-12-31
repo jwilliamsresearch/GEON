@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEON specification 0.1.1: fields, vocabularies and syntax</title>
+  <meta name="description" content="The full GEON specification: required and optional fields, place types, 13 experience scales, nesting, syntax, validation and GeoJSON conversion, with examples.">
+  <link rel="canonical" href="https://jameswil.com/geon/spec.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEON">
+  <meta property="og:title" content="GEON specification 0.1.1: fields, vocabularies and syntax">
+  <meta property="og:description" content="The full GEON specification: required and optional fields, place types, 13 experience scales, nesting, syntax, validation and GeoJSON conversion, with examples.">
+  <meta property="og:url" content="https://jameswil.com/geon/spec.html">
+  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.classList.toggle('light', t === 'light');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GEON Specification 0.1.1", "description": "The full definition of the GEON text format for describing places.", "version": "0.1.1", "datePublished": "2026-02", "dateModified": "2026-12-31", "license": "https://creativecommons.org/licenses/by/4.0/", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "url": "https://jameswil.com/geon/spec.html", "isPartOf": {"@id": "https://jameswil.com/geon/#site"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+      <nav aria-label="Main">
+        <a href="index.html">About</a>
+        <a href="spec.html" aria-current=page>Specification</a>
+        <a href="explore.html">Map</a>
+        <a href="form.html">Build</a>
+        <a href="https://github.com/jwilliamsresearch/GEON">GitHub</a>
+      </nav>
+      <button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="Switch between light and dark">&#9790;</button>
+    </div>
+  </header>
+  <div class="wrap spec">
+    <nav class="toc" aria-label="Contents"><div class="toc">
+<ul>
+<li><a href="#1-introduction">1. Introduction</a><ul>
+<li><a href="#11-design-principles">1.1 Design principles</a></li>
+<li><a href="#12-terms-used-here">1.2 Terms used here</a></li>
+</ul>
+</li>
+<li><a href="#2-document-structure">2. Document structure</a><ul>
+<li><a href="#21-a-minimal-document">2.1 A minimal document</a></li>
+<li><a href="#22-core-fields">2.2 Core fields</a></li>
+<li><a href="#23-extended-fields">2.3 Extended fields</a></li>
+</ul>
+</li>
+<li><a href="#3-controlled-vocabularies">3. Controlled vocabularies</a><ul>
+<li><a href="#31-place-types">3.1 Place types</a></li>
+<li><a href="#32-experiential-qualities">3.2 Experiential qualities</a></li>
+<li><a href="#33-purposes">3.3 Purposes</a></li>
+</ul>
+</li>
+<li><a href="#4-relationships">4. Relationships</a><ul>
+<li><a href="#41-nested-places">4.1 Nested places</a></li>
+<li><a href="#42-neighbours-and-views">4.2 Neighbours and views</a></li>
+</ul>
+</li>
+<li><a href="#5-converting-to-and-from-geojson">5. Converting to and from GeoJSON</a><ul>
+<li><a href="#51-geon-to-geojson">5.1 GEON to GeoJSON</a></li>
+<li><a href="#52-geojson-to-geon">5.2 GeoJSON to GEON</a></li>
+</ul>
+</li>
+<li><a href="#6-using-geon-with-language-models">6. Using GEON with language models</a></li>
+<li><a href="#7-validation">7. Validation</a></li>
+<li><a href="#8-syntax">8. Syntax</a><ul>
+<li><a href="#81-indentation-and-structure">8.1 Indentation and structure</a></li>
+<li><a href="#82-comments">8.2 Comments</a></li>
+<li><a href="#83-several-places-in-one-file">8.3 Several places in one file</a></li>
+<li><a href="#84-unknown-fields">8.4 Unknown fields</a></li>
+</ul>
+</li>
+<li><a href="#9-extensions">9. Extensions</a></li>
+<li><a href="#appendix-a-a-full-example">Appendix A. A full example</a></li>
+<li><a href="#appendix-b-reference-libraries">Appendix B. Reference libraries</a></li>
+<li><a href="#appendix-c-changes">Appendix C. Changes</a><ul>
+<li><a href="#011-december-2026">0.1.1, December 2026</a></li>
+<li><a href="#010-february-2026">0.1.0, February 2026</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<p style="margin-top:1rem"><a href="spec.md">Plain text version</a></p></nav>
+    <main class="doc" id="main">
+<h1 id="geon-specification">GEON Specification</h1>
+<p><strong>Geospatial Experience-Oriented Notation, version 0.1.1</strong></p>
+<ul>
+<li><strong>Status:</strong> Draft, open for comment</li>
+<li><strong>Published:</strong> February 2026 (0.1.0). Revised December 2026 (0.1.1)</li>
+<li><strong>Author:</strong> James Williams</li>
+<li><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+</ul>
+<p>Version 0.1.1 is an editorial revision. It explains the format more fully and says what the reference libraries do in edge cases. No field, value or rule has changed, and every valid 0.1.0 document is a valid 0.1.1 document. See <a href="#appendix-c-changes">Changes</a>.</p>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>GEON is a plain text format for describing places. It records what a place is called, what it is for, how it feels, what is around it and how it changes, next to where it is. People can write it by hand, and language models can read it without decoding long lists of coordinates.</p>
+<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9548, -1.1581</span>
+<span class="geon-section">PURPOSE:</span><span class="geon-value"></span>
+<span class="geon-list">  - civic gathering</span>
+<span class="geon-list">  - events and festivals</span>
+<span class="geon-section">EXPERIENCE:</span><span class="geon-value"></span>
+  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
+  <span class="geon-key">noise_level:</span> <span class="geon-value">moderate</span>
+<span class="geon-section">ADJACENCIES:</span><span class="geon-value"></span>
+<span class="geon-list">  - Council House (immediate west)</span></code></pre>
+<h3 id="11-design-principles">1.1 Design principles</h3>
+<ol>
+<li><strong>Semantic richness over geometric precision.</strong> A few metres of uncertainty is acceptable when the description is good.</li>
+<li><strong>Human readability.</strong> Nobody should need GIS training to read or write a document.</li>
+<li><strong>LLM accessibility.</strong> Field names explain themselves, values use natural language, and there is little punctuation.</li>
+<li><strong>Interoperability.</strong> GEON converts to and from GeoJSON. It sits beside existing formats and does not replace them.</li>
+<li><strong>Hierarchical flexibility.</strong> Places contain other places.</li>
+<li><strong>Temporal awareness.</strong> Places change by the hour, the season and the decade.</li>
+<li><strong>Experiential grounding.</strong> How a place is perceived matters as much as its coordinates.</li>
+</ol>
+<h3 id="12-terms-used-here">1.2 Terms used here</h3>
+<p><strong>Must</strong> marks something a valid document needs. <strong>Should</strong> marks a recommendation, which a validator may report without rejecting the document. <strong>May</strong> marks something optional.</p>
+<h2 id="2-document-structure">2. Document structure</h2>
+<h3 id="21-a-minimal-document">2.1 A minimal document</h3>
+<p>A document describes one place. It must have a name, a type and a location. Everything else is optional.</p>
+<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Victoria Park</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9403, -1.1340</span></code></pre>
+<h3 id="22-core-fields">2.2 Core fields</h3>
+<p>Field names are written in capitals and are case-sensitive.</p>
+<h4 id="221-identity">2.2.1 Identity</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Status</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PLACE</code></td>
+<td>Required</td>
+<td>The name of the place</td>
+</tr>
+<tr>
+<td><code>TYPE</code></td>
+<td>Required</td>
+<td>One of the <a href="#31-place-types">place types</a></td>
+</tr>
+<tr>
+<td><code>ID</code></td>
+<td>Optional</td>
+<td>An identifier, such as a URI, a UUID or <code>osgb:1000000347112034</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="222-geometry">2.2.2 Geometry</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Status</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LOCATION</code></td>
+<td>Required</td>
+<td>Latitude, then longitude, in decimal degrees (WGS84)</td>
+</tr>
+<tr>
+<td><code>BOUNDARY</code></td>
+<td>Optional</td>
+<td>A list of coordinates. The last should repeat the first, to close the shape</td>
+</tr>
+<tr>
+<td><code>EXTENT</code></td>
+<td>Optional</td>
+<td>A bounding box: north, south, east, west</td>
+</tr>
+<tr>
+<td><code>ELEVATION</code></td>
+<td>Optional</td>
+<td>A value with its unit, such as <code>142m above sea level</code></td>
+</tr>
+<tr>
+<td><code>AREA</code></td>
+<td>Optional</td>
+<td>A value with its unit, such as <code>4200 sqm</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>GEON puts latitude first. GeoJSON puts longitude first. Converters must swap them.</p>
+<h4 id="223-semantic">2.2.3 Semantic</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Status</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PURPOSE</code></td>
+<td>Recommended</td>
+<td>A list of what the place is for. See <a href="#33-purposes">purposes</a></td>
+</tr>
+<tr>
+<td><code>EXPERIENCE</code></td>
+<td>Recommended</td>
+<td>Qualities and their values. See <a href="#32-experiential-qualities">experiential qualities</a></td>
+</tr>
+<tr>
+<td><code>CHARACTER</code></td>
+<td>Optional</td>
+<td>A list of descriptive traits</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="224-relational">2.2.4 Relational</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Status</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADJACENCIES</code></td>
+<td>Recommended</td>
+<td>A list of neighbours, with direction or distance in brackets</td>
+</tr>
+<tr>
+<td><code>CONNECTIVITY</code></td>
+<td>Recommended</td>
+<td>How the place is reached: on foot, by cycle, by vehicle, by public transport</td>
+</tr>
+<tr>
+<td><code>CONTAINS</code></td>
+<td>Optional</td>
+<td>Places inside this one. See <a href="#41-nested-places">nesting</a></td>
+</tr>
+<tr>
+<td><code>PART_OF</code></td>
+<td>Optional</td>
+<td>The name of the place this one belongs to</td>
+</tr>
+<tr>
+<td><code>VIEWSHEDS</code></td>
+<td>Optional</td>
+<td>What can be seen from here, with direction or distance</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="225-temporal">2.2.5 Temporal</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Status</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TEMPORAL</code></td>
+<td>Optional</td>
+<td>Patterns that vary with time, such as footfall, opening hours and events</td>
+</tr>
+<tr>
+<td><code>LIFESPAN</code></td>
+<td>Optional</td>
+<td>How old the place is and how long it is expected to last</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="226-provenance">2.2.6 Provenance</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Status</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOURCE</code></td>
+<td>Recommended</td>
+<td>A list of where the information came from, with dates</td>
+</tr>
+<tr>
+<td><code>CONFIDENCE</code></td>
+<td>Optional</td>
+<td>How far to trust each part of the description</td>
+</tr>
+<tr>
+<td><code>UPDATED</code></td>
+<td>Optional</td>
+<td>When the document was last changed, as an ISO 8601 date or timestamp</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="23-extended-fields">2.3 Extended fields</h3>
+<p>These hold details for particular fields of work. Each takes <code>key: value</code> pairs, and the keys are open.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BUILT_FORM</code></td>
+<td>Heights, materials, layout and condition</td>
+</tr>
+<tr>
+<td><code>ECOLOGY</code></td>
+<td>Habitat, canopy cover and species</td>
+</tr>
+<tr>
+<td><code>INFRASTRUCTURE</code></td>
+<td>Utilities, waste and digital coverage</td>
+</tr>
+<tr>
+<td><code>DEMOGRAPHICS</code></td>
+<td>Who lives in, works in or visits the place</td>
+</tr>
+<tr>
+<td><code>ECONOMY</code></td>
+<td>Rents, employment and types of business</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three more, <code>VISUAL</code>, <code>VERTICAL_PROFILE</code> and <code>HISTORY</code>, are described in <a href="#9-extensions">section 9</a>.</p>
+<h2 id="3-controlled-vocabularies">3. Controlled vocabularies</h2>
+<p>Shared words make documents comparable. A value outside these lists earns a warning, and the document is still valid.</p>
+<h3 id="31-place-types">3.1 Place types</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public_space</code></td>
+<td>Squares, plazas and parks</td>
+</tr>
+<tr>
+<td><code>street</code></td>
+<td>Roads, lanes and boulevards</td>
+</tr>
+<tr>
+<td><code>building</code></td>
+<td>Structures with a roof and walls</td>
+</tr>
+<tr>
+<td><code>transport_hub</code></td>
+<td>Stations and terminals</td>
+</tr>
+<tr>
+<td><code>infrastructure</code></td>
+<td>Utilities and facilities</td>
+</tr>
+<tr>
+<td><code>natural_feature</code></td>
+<td>Rivers, hills and woodland</td>
+</tr>
+<tr>
+<td><code>district</code></td>
+<td>Neighbourhoods and quarters</td>
+</tr>
+<tr>
+<td><code>landmark</code></td>
+<td>Monuments and notable structures</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>Gateways, bridges and boundaries</td>
+</tr>
+<tr>
+<td><code>hybrid</code></td>
+<td>Mixed-use places</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-experiential-qualities">3.2 Experiential qualities</h3>
+<p>There are thirteen qualities, each with a five-point scale running from left to right.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Quality</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openness</code></td>
+<td><code>very_low</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>very_high</code></td>
+</tr>
+<tr>
+<td><code>enclosure</code></td>
+<td><code>very_low</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>very_high</code></td>
+</tr>
+<tr>
+<td><code>permeability</code></td>
+<td><code>very_low</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>very_high</code></td>
+</tr>
+<tr>
+<td><code>legibility</code></td>
+<td><code>very_low</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>very_high</code></td>
+</tr>
+<tr>
+<td><code>noise_level</code></td>
+<td><code>very_quiet</code>, <code>quiet</code>, <code>moderate</code>, <code>loud</code>, <code>very_loud</code></td>
+</tr>
+<tr>
+<td><code>visual_complexity</code></td>
+<td><code>very_simple</code>, <code>simple</code>, <code>moderate</code>, <code>complex</code>, <code>very_complex</code></td>
+</tr>
+<tr>
+<td><code>air_quality</code></td>
+<td><code>very_poor</code>, <code>poor</code>, <code>moderate</code>, <code>good</code>, <code>very_good</code></td>
+</tr>
+<tr>
+<td><code>activity_density</code></td>
+<td><code>deserted</code>, <code>sparse</code>, <code>moderate</code>, <code>busy</code>, <code>crowded</code></td>
+</tr>
+<tr>
+<td><code>social_diversity</code></td>
+<td><code>very_low</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>very_high</code></td>
+</tr>
+<tr>
+<td><code>sense_of_safety</code></td>
+<td><code>very_unsafe</code>, <code>unsafe</code>, <code>neutral</code>, <code>safe</code>, <code>very_safe</code></td>
+</tr>
+<tr>
+<td><code>territoriality</code></td>
+<td><code>very_private</code>, <code>semi_private</code>, <code>semi_public</code>, <code>public</code>, <code>very_public</code></td>
+</tr>
+<tr>
+<td><code>pace</code></td>
+<td><code>very_slow</code>, <code>slow</code>, <code>moderate</code>, <code>fast</code>, <code>very_fast</code></td>
+</tr>
+<tr>
+<td><code>temporal_stability</code></td>
+<td><code>very_transient</code>, <code>transient</code>, <code>stable</code>, <code>permanent</code>, <code>very_permanent</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A value may carry a note in brackets, and may differ by time:</p>
+<pre tabindex="0"><code><span class="geon-section">EXPERIENCE:</span><span class="geon-value"></span>
+  <span class="geon-key">noise_level:</span> <span class="geon-value">loud (market days), quiet (Sundays)</span>
+  <span class="geon-key">sense_of_safety:</span> <span class="geon-value">safe (daytime), neutral (after dark)</span></code></pre>
+<p>A document may add qualities of its own, such as <code>accessibility</code>. Validators do not check them.</p>
+<p>These values record a judgement. Two people may describe the same place differently, so say who observed it, and when, in <code>SOURCE</code>.</p>
+<h3 id="33-purposes">3.3 Purposes</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Activities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Economic</td>
+<td>commerce, retail, services, production, agriculture</td>
+</tr>
+<tr>
+<td>Civic</td>
+<td>governance, community, education, health, emergency</td>
+</tr>
+<tr>
+<td>Social</td>
+<td>gathering, celebration, protest, exchange, encounter</td>
+</tr>
+<tr>
+<td>Cultural</td>
+<td>arts, heritage, performance, exhibition, worship</td>
+</tr>
+<tr>
+<td>Recreational</td>
+<td>play, sport, leisure, contemplation, exercise</td>
+</tr>
+<tr>
+<td>Residential</td>
+<td>dwelling, sleeping, domesticity</td>
+</tr>
+<tr>
+<td>Circulation</td>
+<td>movement, waiting, transition, parking</td>
+</tr>
+<tr>
+<td>Ecological</td>
+<td>habitat, biodiversity, environmental services</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are suggestions. <code>PURPOSE</code> accepts any text, so <code>retail (fresh food, flowers)</code> is fine.</p>
+<h2 id="4-relationships">4. Relationships</h2>
+<h3 id="41-nested-places">4.1 Nested places</h3>
+<p><code>CONTAINS</code> holds complete places, each starting with <code>- PLACE:</code>. Their own fields line up under the word <code>PLACE</code>. Nesting may go as deep as needed.</p>
+<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Bullring Markets</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4777, -1.8933</span>
+<span class="geon-section">CONTAINS:</span><span class="geon-value"></span>
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">Rag Market</span>
+    <span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4776, -1.8931</span>
+    <span class="geon-section">PURPOSE:</span><span class="geon-value"></span>
+<span class="geon-list">      - retail (clothing, textiles, household)</span></code></pre>
+<p>A nested place should meet the same requirements as any other, and validators check it the same way. To point to a parent without nesting, use <code>PART_OF</code>.</p>
+<h3 id="42-neighbours-and-views">4.2 Neighbours and views</h3>
+<p>Write <code>ADJACENCIES</code> and <code>VIEWSHEDS</code> as a name followed by a note in brackets: <code>St Martin's Church (100m west)</code>. This states the relationship outright, so a reader does not have to work it out from geometry.</p>
+<h2 id="5-converting-to-and-from-geojson">5. Converting to and from GeoJSON</h2>
+<h3 id="51-geon-to-geojson">5.1 GEON to GeoJSON</h3>
+<p>A place becomes a <code>Feature</code>. <code>BOUNDARY</code> becomes a <code>Polygon</code> when there is one, and otherwise <code>LOCATION</code> becomes a <code>Point</code>. <code>PLACE</code> becomes the property <code>name</code>, and <code>TYPE</code> becomes <code>geon_type</code>. Most other fields go into <code>properties</code>.</p>
+<h3 id="52-geojson-to-geon">5.2 GeoJSON to GEON</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>GeoJSON</th>
+<th>GEON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, or a similar property</td>
+<td><code>PLACE</code>, or <code>Unnamed</code> if there is none</td>
+</tr>
+<tr>
+<td><code>geon_type</code>, or common OpenStreetMap tags</td>
+<td><code>TYPE</code>, or <code>hybrid</code> if nothing matches</td>
+</tr>
+<tr>
+<td>Point</td>
+<td><code>LOCATION</code></td>
+</tr>
+<tr>
+<td>Polygon</td>
+<td><code>BOUNDARY</code>, with <code>LOCATION</code> as the average of its corners</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>ID</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>GeoJSON rarely says how a place feels, so a converted document needs a person to add <code>EXPERIENCE</code> and <code>CHARACTER</code>. Conversion does not preserve everything, so keep the GEON file as the original.</p>
+<h2 id="6-using-geon-with-language-models">6. Using GEON with language models</h2>
+<ul>
+<li>Give the model the document as plain text. No schema or preamble is needed.</li>
+<li>To save space, leave out fields that do not bear on the question. The three required fields are enough to identify a place.</li>
+<li>Ask for GEON back when you want a proposal that a person can read and edit, then validate it.</li>
+<li>Treat what a model writes as a suggestion. Record it in <code>SOURCE</code> and lower its <code>CONFIDENCE</code>.</li>
+</ul>
+<p>In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON. It has not yet been measured whether models reason better with it.</p>
+<h2 id="7-validation">7. Validation</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>Raised when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>The document is not valid</td>
+<td><code>PLACE</code>, <code>TYPE</code> or <code>LOCATION</code> is missing, or a coordinate is out of range</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>Valid, with something to check</td>
+<td><code>TYPE</code> or a listed quality uses a value outside the vocabulary, or a boundary is not closed</td>
+</tr>
+<tr>
+<td>Info</td>
+<td>Valid, and could say more</td>
+<td>A recommended field is empty</td>
+</tr>
+</tbody>
+</table></div>
+<p>Latitude must be between -90 and 90, and longitude between -180 and 180. Validation includes every place in <code>CONTAINS</code>.</p>
+<h2 id="8-syntax">8. Syntax</h2>
+<h3 id="81-indentation-and-structure">8.1 Indentation and structure</h3>
+<ul>
+<li>Files are UTF-8 text with the extension <code>.geon</code>.</li>
+<li>Each level is indented by exactly <strong>two spaces</strong>. Do not use tabs.</li>
+<li>A line is either <code>KEY: value</code>, a heading <code>KEY:</code> with indented lines below it, or a list item starting with a dash and a space.</li>
+<li>The first colon ends the key, so values may contain colons, as in <code>trading_hours: 09:00-17:00</code>.</li>
+<li>Blank lines are ignored.</li>
+<li>Fields may come in any order. The order in section 2 is the usual one.</li>
+<li>A list with one item may be written on the same line for <code>PURPOSE</code> and <code>SOURCE</code>.</li>
+</ul>
+<p>List items need their two spaces. Current libraries skip items that are indented differently, and do so without an error:</p>
+<pre tabindex="0"><code><span class="geon-section">PURPOSE:</span><span class="geon-value"></span>
+<span class="geon-list">  - retail</span>
+<span class="geon-list">  - social gathering</span></code></pre>
+<h3 id="82-comments">8.2 Comments</h3>
+<p>GEON 0.1 has no comment syntax. Some editors colour text after <code>#</code> as a comment, but the libraries keep it as part of the value. Put notes in brackets instead.</p>
+<h3 id="83-several-places-in-one-file">8.3 Several places in one file</h3>
+<p>Start each place with <code>PLACE:</code> at the left margin. A new <code>PLACE:</code> ends the one before it.</p>
+<h3 id="84-unknown-fields">8.4 Unknown fields</h3>
+<p>A reader must accept fields it does not recognise, and should keep them when it writes the document out.</p>
+<h2 id="9-extensions">9. Extensions</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VISUAL</code></td>
+<td>References to images, and how visible the place is</td>
+</tr>
+<tr>
+<td><code>VERTICAL_PROFILE</code></td>
+<td>What is on each floor or level</td>
+</tr>
+<tr>
+<td><code>HISTORY</code></td>
+<td>Dated events, as a list of entries</td>
+</tr>
+</tbody>
+</table></div>
+<pre tabindex="0"><code><span class="geon-section">HISTORY:</span><span class="geon-value"></span>
+  - <span class="geon-key">year:</span> <span class="geon-value">1166</span>
+    <span class="geon-key">event:</span> <span class="geon-value">market charter granted</span></code></pre>
+<p>You may add fields of your own. Write the name in capitals with underscores, and choose one that is unlikely to clash with a later version.</p>
+<h2 id="appendix-a-a-full-example">Appendix A. A full example</h2>
+<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Bullring Markets</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">ID:</span> <span class="geon-value">osgb:1000000347112034</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4777, -1.8933</span>
+<span class="geon-section">BOUNDARY:</span><span class="geon-value"></span>
+<span class="geon-list">  - 52.4780, -1.8940</span>
+<span class="geon-list">  - 52.4780, -1.8926</span>
+<span class="geon-list">  - 52.4774, -1.8926</span>
+<span class="geon-list">  - 52.4774, -1.8940</span>
+<span class="geon-list">  - 52.4780, -1.8940</span>
+<span class="geon-key">AREA:</span> <span class="geon-value">4200 sqm</span>
+<span class="geon-key">ELEVATION:</span> <span class="geon-value">142m above sea level</span>
+
+<span class="geon-section">PURPOSE:</span><span class="geon-value"></span>
+<span class="geon-list">  - retail (fresh food, flowers, clothing)</span>
+<span class="geon-list">  - social gathering</span>
+<span class="geon-list">  - cultural heritage (market tradition since 1166)</span>
+<span class="geon-list">  - circulation (pedestrian link)</span>
+
+<span class="geon-section">EXPERIENCE:</span><span class="geon-value"></span>
+  <span class="geon-key">openness:</span> <span class="geon-value">medium</span>
+  <span class="geon-key">enclosure:</span> <span class="geon-value">medium-high (surrounding buildings)</span>
+  <span class="geon-key">activity_density:</span> <span class="geon-value">high (weekdays), very_high (weekends)</span>
+  <span class="geon-key">noise_level:</span> <span class="geon-value">loud</span>
+  <span class="geon-key">visual_complexity:</span> <span class="geon-value">very_high (stalls, signage, products)</span>
+  <span class="geon-key">sense_of_safety:</span> <span class="geon-value">high (daytime), moderate (evening)</span>
+  <span class="geon-key">social_diversity:</span> <span class="geon-value">very_high</span>
+
+<span class="geon-section">CHARACTER:</span><span class="geon-value"></span>
+<span class="geon-list">  - vibrant (energetic street market atmosphere)</span>
+<span class="geon-list">  - diverse (multicultural vendors and shoppers)</span>
+<span class="geon-list">  - authentic (working market, not tourist recreation)</span>
+<span class="geon-list">  - gritty (worn surfaces, informal trade)</span>
+
+<span class="geon-section">ADJACENCIES:</span><span class="geon-value"></span>
+<span class="geon-list">  - Bullring Shopping Centre (immediate south)</span>
+<span class="geon-list">  - St Martin's Church (100m west)</span>
+<span class="geon-list">  - Moor Street Station (200m east)</span>
+<span class="geon-list">  - Smithfield Market site (300m north)</span>
+
+<span class="geon-section">CONNECTIVITY:</span><span class="geon-value"></span>
+  <span class="geon-key">pedestrian_entries:</span> <span class="geon-value">4 (north, south, east, west)</span>
+  <span class="geon-key">vehicular_access:</span> <span class="geon-value">service only (05:00-11:00)</span>
+  <span class="geon-key">cycling:</span> <span class="geon-value">Rea Valley Route (via Digbeth)</span>
+
+<span class="geon-section">CONTAINS:</span><span class="geon-value"></span>
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">Outdoor Market</span>
+    <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4777, -1.8935</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">retail (fresh produce, flowers)</span>
+    <span class="geon-section">TEMPORAL:</span><span class="geon-value"></span>
+      <span class="geon-key">trading_days:</span> <span class="geon-value">Tuesday, Thursday, Friday, Saturday</span>
+      <span class="geon-key">trading_hours:</span> <span class="geon-value">09:00-17:00</span>
+
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">Rag Market</span>
+    <span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4776, -1.8931</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">retail (clothing, textiles, household)</span>
+    <span class="geon-section">TEMPORAL:</span><span class="geon-value"></span>
+      <span class="geon-key">trading_days:</span> <span class="geon-value">Tuesday, Thursday, Friday, Saturday</span>
+      <span class="geon-key">trading_hours:</span> <span class="geon-value">09:00-17:00</span>
+
+<span class="geon-key">PART_OF:</span> <span class="geon-value">Digbeth and Eastside</span>
+
+<span class="geon-section">VIEWSHEDS:</span><span class="geon-value"></span>
+<span class="geon-list">  - St Martin's Church spire (prominent, 100m west)</span>
+<span class="geon-list">  - Rotunda (visible, 200m southwest)</span>
+<span class="geon-list">  - Selfridges building (immediate south, iconic facade)</span>
+
+<span class="geon-section">TEMPORAL:</span><span class="geon-value"></span>
+  <span class="geon-key">weekday_footfall:</span> <span class="geon-value">5000-8000 people/hour (Thursday peak)</span>
+  <span class="geon-key">weekend_footfall:</span> <span class="geon-value">8000-12000 people/hour (Saturday peak)</span>
+  <span class="geon-key">seasonal_variation:</span> <span class="geon-value">+30% December (Christmas), -20% January</span>
+  <span class="geon-key">event_schedule:</span> <span class="geon-value">none (regular trading only)</span>
+
+<span class="geon-section">BUILT_FORM:</span><span class="geon-value"></span>
+  <span class="geon-key">market_hall_height:</span> <span class="geon-value">2 stories</span>
+  <span class="geon-key">stall_configuration:</span> <span class="geon-value">modular (2m x 2m typical)</span>
+  <span class="geon-key">canopy:</span> <span class="geon-value">metal frame with fabric (outdoor market)</span>
+  <span class="geon-key">materials:</span> <span class="geon-value">brick (hall), steel and fabric (outdoor), asphalt (ground)</span>
+  <span class="geon-key">condition:</span> <span class="geon-value">fair (worn, functional, some weathering)</span>
+
+<span class="geon-section">INFRASTRUCTURE:</span><span class="geon-value"></span>
+  <span class="geon-key">utilities:</span> <span class="geon-value">electricity (stalls), water (limited), drainage</span>
+  <span class="geon-key">waste_management:</span> <span class="geon-value">commercial collection (daily)</span>
+  <span class="geon-key">digital:</span> <span class="geon-value">mobile coverage (good), limited public WiFi</span>
+
+<span class="geon-section">DEMOGRAPHICS:</span><span class="geon-value"></span>
+  <span class="geon-key">vendor_count:</span> <span class="geon-value">~120 (variable)</span>
+  <span class="geon-key">visitor_demographics:</span> <span class="geon-value">diverse (age, ethnicity, socioeconomic)</span>
+  <span class="geon-key">catchment:</span> <span class="geon-value">Birmingham city region + tourist visitors</span>
+
+<span class="geon-section">ECONOMY:</span><span class="geon-value"></span>
+  <span class="geon-key">stall_rents:</span> <span class="geon-value">50-150 per day (estimated, varies by location)</span>
+  <span class="geon-key">employment:</span> <span class="geon-value">~200 traders + support staff</span>
+
+<span class="geon-section">SOURCE:</span><span class="geon-value"></span>
+<span class="geon-list">  - Ordnance Survey MasterMap Topography Layer (2024-11)</span>
+<span class="geon-list">  - Birmingham City Council market data (2024)</span>
+<span class="geon-list">  - OpenStreetMap (2025-01)</span>
+<span class="geon-list">  - Field observation (2025-01-18, Saturday 11:00-13:00)</span>
+<span class="geon-list">  - Historical records (Birmingham Archives)</span>
+
+<span class="geon-section">CONFIDENCE:</span><span class="geon-value"></span>
+  <span class="geon-key">geometry:</span> <span class="geon-value">high (OS survey)</span>
+  <span class="geon-key">footfall:</span> <span class="geon-value">medium (council estimates, not direct measurement)</span>
+  <span class="geon-key">experience_qualities:</span> <span class="geon-value">medium (single observation, winter)</span>
+  <span class="geon-key">economic_data:</span> <span class="geon-value">low (estimated from partial sources)</span>
+
+<span class="geon-key">UPDATED:</span> <span class="geon-value">2025-01-20T09:00:00Z</span></code></pre>
+<p>This example was published with 0.1.0 and is kept as it was. A few of its values, such as <code>very_high</code> for <code>visual_complexity</code>, fall outside the scales in section 3.2 and raise warnings. It is still a valid document.</p>
+<h2 id="appendix-b-reference-libraries">Appendix B. Reference libraries</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>Rust</th>
+<th>JavaScript / TypeScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read GEON</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Write GEON</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>From GeoJSON</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>To GeoJSON</td>
+<td>Yes</td>
+<td>Not yet</td>
+<td>Not yet</td>
+</tr>
+<tr>
+<td>Validate</td>
+<td>Yes</td>
+<td>Not yet</td>
+<td>Not yet</td>
+</tr>
+</tbody>
+</table></div>
+<p>Known limits: when writing a document out, the libraries keep only the main fields of a nested place. The Python library does not yet write <code>HISTORY</code> in a form it can read back.</p>
+<h2 id="appendix-c-changes">Appendix C. Changes</h2>
+<h3 id="011-december-2026">0.1.1, December 2026</h3>
+<ul>
+<li>Published the full text of the specification on the web and in the repository.</li>
+<li>Described indentation, comments, unknown fields and files with several places.</li>
+<li>Set out how conversion to and from GeoJSON works.</li>
+<li>Listed what each library supports.</li>
+<li>Made no change to fields, vocabularies or validation rules.</li>
+</ul>
+<h3 id="010-february-2026">0.1.0, February 2026</h3>
+<ul>
+<li>First version, published with <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>.</li>
+</ul>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>GEON</strong>, Geospatial Experience-Oriented Notation. Specification 0.1.1. Developed by <a href="https://jameswil.com/">James Williams</a> at the University of Nottingham.</p>
+      <p>The specification is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under MIT. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    </div>
+  </footer>
+  <script>
+    let currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.classList.toggle('light', theme === 'light');
+      document.getElementById('themeBtn').innerHTML = theme === 'dark' ? '&#9790;' : '&#9788;';
+    }
+    function toggleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      localStorage.setItem('geon-theme', currentTheme);
+    }
+    applyTheme(currentTheme);
+  </script>
+</body>
+
+</html>

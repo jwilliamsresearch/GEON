@@ -1,4 +1,17 @@
-<p align="center"><img src="assets/logo.png" alt="GEON logo" width="280"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+    <img src="docs/logo.png" alt="GEON: Geospatial Experience-Oriented Notation" width="420">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://jameswil.com/geon/">Website</a> ·
+  <a href="spec.md">Specification</a> ·
+  <a href="https://jameswil.com/geon/explore.html">Map Explorer</a> ·
+  <a href="https://jameswil.com/geon/form.html">Place Builder</a> ·
+  <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">Paper</a>
+</p>
 
 # GEON — Geospatial Experience-Oriented Notation
 
@@ -26,7 +39,7 @@ TEMPORAL:
 ## The GEON Philosophy
 
 ### 1. Place > Geometry
-Traditional GIS formats treat the world as a collection of points, lines, and polygons. GEON treats the world as a collection of **Places**. A `PLACE` has identity, history, purpose, and feel — widely varying attributes that rigid schemas often failing to capture.
+Traditional GIS formats treat the world as a collection of points, lines, and polygons. GEON treats the world as a collection of **Places**. A `PLACE` has identity, history, purpose, and feel — widely varying attributes that rigid schemas often fail to capture.
 
 ### 2. Human-in-the-Loop Curation
 GEON is designed to be written and read by humans. Its indentation-based structure (resembling a clean YAML/Markdown hybrid) allows domain experts — urban planners, architects, historians — to curate spatial knowledge without fighting complex syntax (like JSON braces or XML tags).
@@ -44,7 +57,7 @@ GEON is language-agnostic. Official implementations are available for:
 | **Rust** | [`geon-rs/`](geon-rs/) | High-performance system integration & CLIs. |
 | **JavaScript** | [`geon-js/`](geon-js/) | Web & Node.js integration (TypeScript). |
 
-Each implementation supports the full GEON spec, including fast parsing, deterministic generation, and GeoJSON interoperability.
+Each implementation parses and generates GEON and converts from GeoJSON. The Python library also validates documents and converts back to GeoJSON.
 
 ## Conceptual Guidance
 
@@ -57,7 +70,7 @@ Each implementation supports the full GEON spec, including fast parsing, determi
 - **Rendering**: When you just need to draw raw shapes on a screen (Leaflet, Mapbox).
 - **Storage**: When storing raw geometric primitives in a spatial database (PostGIS).
 
-*Note: GEON includes robust converters for bi-directional compatibility with GeoJSON.*
+*Note: the Python library converts in both directions. See section 5 of the [specification](spec.md).*
 
 ## Ecosystem & Future Ideas
 
@@ -71,7 +84,7 @@ We are actively exploring tools to enhance the GEON ecosystem. Contributions are
 
 ## Specification
 
-See [`spec.md`](spec.md) for the complete version 0.1.0 specification, covering:
+See [`spec.md`](spec.md) for the complete version 0.1.1 specification, also [on the web](https://jameswil.com/geon/spec.html). Version 0.1.1 is an editorial revision: the format is the same as 0.1.0. It covers:
 - **Core Fields**: `PLACE`, `TYPE`, `LOCATION`, `BOUNDARY`.
 - **Semantic Fields**: `PURPOSE`, `EXPERIENCE`, `CHARACTER`.
 - **Relational Fields**: `ADJACENCIES`, `CONNECTIVITY`, `CONTAINS`.
@@ -81,3 +94,7 @@ See [`spec.md`](spec.md) for the complete version 0.1.0 specification, covering:
 
 GEON Specification: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 Code Implementations: MIT License
+
+## Editing the website
+
+The site is in `docs/`. After changing `spec.md`, rebuild its web page with `uv run --with markdown tools/build_site.py`.

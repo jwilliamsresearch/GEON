@@ -1,1630 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GEON &mdash; Geospatial Experience-Oriented Notation</title>
-  <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
-  <script src="hero-data.js"></script> <!-- Link to external data -->
-  <style>
-    /* ── Theme variables (shared) ───────────────────────── */
-    :root {
-      --map-filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
-      --bg: #0f1117;
-      --surface: #1a1d27;
-      --surface2: #242836;
-      --border: #2e3344;
-      --text: #e1e4ed;
-      --text-dim: #8b8fa3;
-      --accent: #6c8cff;
-      --accent-dim: #4a6ae0;
-      --green: #4ade80;
-      --orange: #fb923c;
-      --red: #f87171;
-      --purple: #c084fc;
-      --shadow: rgba(0, 0, 0, 0.4);
-      --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --syn-key: #6c8cff;
-      --syn-value: #e1e4ed;
-      --syn-list: #4ade80;
-      --syn-coord: #fb923c;
-      --syn-comment: #8b8fa3;
-      --syn-section: #c084fc;
-    }
-
-    :root.light {
-      --map-filter: none;
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --surface2: #ebedf2;
-      --border: #d1d5e0;
-      /* Hero overlay gradients for light mode */
-      --hero-overlay-start: rgba(245, 246, 248, 0.95);
-      --hero-overlay-end: rgba(245, 246, 248, 0.4);
-
-      --text: #1a1d27;
-      --text-dim: #5c6070;
-      --accent: #4a6ae0;
-      --accent-dim: #3a58c4;
-      --green: #16a34a;
-      --orange: #d97706;
-      --red: #dc2626;
-      --purple: #7c3aed;
-      --shadow: rgba(0, 0, 0, 0.1);
-      --syn-key: #2f54c9;
-      --syn-value: #1a1d27;
-      --syn-list: #16713a;
-      --syn-coord: #b45309;
-      --syn-comment: #6b7085;
-      --syn-section: #7c3aed;
-    }
-
-    :root {
-      /* Dark mode defaults matching existing variables */
-      --hero-overlay-start: rgba(15, 17, 23, 0.95);
-      --hero-overlay-end: rgba(15, 17, 23, 0.6);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: background 0.25s, color 0.25s;
-    }
-
-    /* ── Header ──────────────────────────────────────────── */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    header .logo {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      box-shadow: 0 6px 18px var(--shadow);
-    }
-
-    header h1 {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    header h1 span {
-      color: var(--accent);
-    }
-
-    header .subtitle {
-      color: var(--text-dim);
-      font-size: 13px;
-      flex: 1;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 4px;
-    }
-
-    .nav-link {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.15s;
-      text-decoration: none;
-      font-family: var(--font-sans);
-    }
-
-    .nav-link:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .nav-link.active {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--bg);
-    }
-
-    .theme-toggle {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s;
-      line-height: 1;
-    }
-
-    .theme-toggle:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    /* ── Scrollable content ──────────────────────────────── */
-    .scroll-wrap {
-      flex: 1;
-      overflow-y: auto;
-      scroll-behavior: smooth;
-    }
-
-    .scroll-wrap::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    .scroll-wrap::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .scroll-wrap::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 4px;
-    }
-
-    .scroll-wrap::-webkit-scrollbar-thumb:hover {
-      background: var(--text-dim);
-    }
-
-    .content {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 2;
-      /* Ensure content sits above hero map if overlaps occur */
-    }
-
-    /* ── Hero ─────────────────────────────────────────────── */
-    .hero {
-      position: relative;
-      height: calc(100vh - 65px);
-      min-height: 600px;
-      width: 100%;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      /* Spread content */
-      padding: 0 5%;
-      /* Add side padding */
-      border-bottom: 1px solid var(--border);
-    }
-
-    #heroMap {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--surface2);
-      /* Fallback */
-    }
-
-    /* leaflet control adjustment for hero */
-    .hero .leaflet-control-attribution {
-      background: rgba(255, 255, 255, 0.7) !important;
-      border-radius: 4px;
-      padding: 0 5px;
-      font-size: 10px;
-      color: #333;
-      z-index: 1000;
-      /* Ensure on top of overlays */
-    }
-
-    :root:not(.light) .hero .leaflet-control-attribution {
-      background: rgba(15, 17, 23, 0.7) !important;
-      color: #aaa;
-    }
-
-    :root:not(.light) .hero .leaflet-control-attribution a {
-      color: #aaa;
-    }
-
-    :root:not(.light) .hero-container .leaflet-control-attribution {
-      background: rgba(15, 17, 23, 0.7) !important;
-      color: #aaa;
-    }
-
-    :root:not(.light) .hero-container .leaflet-control-attribution a {
-      color: #aaa;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: radial-gradient(circle at center, var(--hero-overlay-end) 0%, var(--hero-overlay-start) 100%);
-      pointer-events: none;
-    }
-
-    .hero-text {
-      position: relative;
-      z-index: 2;
-      text-align: left;
-      /* Left align */
-      max-width: 600px;
-      /* Limit width */
-      padding: 0;
-    }
-
-    .hero-logo {
-      width: 100px;
-      height: 100px;
-      border-radius: 20px;
-      box-shadow: 0 12px 40px var(--shadow);
-      margin-bottom: 24px;
-      backdrop-filter: blur(10px);
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .hero h2 {
-      font-size: 48px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      text-shadow: 0 4px 12px var(--bg);
-      /* Improve contrast */
-    }
-
-    @media (max-width: 900px) {
-      .hero h2 {
-        font-size: 36px;
-      }
-
-      .hero {
-        min-height: auto;
-        height: auto;
-        padding: 100px 24px 60px;
-        /* More top padding for header */
-        flex-direction: column;
-        justify-content: center;
-        gap: 40px;
-      }
-
-      .hero-text {
-        text-align: center;
-        max-width: 100%;
-        margin: 0 auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero-code-card {
-        position: relative;
-        right: auto;
-        top: auto;
-        transform: none;
-        width: 100%;
-        max-width: 400px;
-        margin: 0 auto;
-        display: flex;
-        /* Show on mobile too, stacked */
-      }
-    }
-
-    .hero h2 .highlight {
-      color: var(--accent);
-    }
-
-    .hero .tagline {
-      font-size: 20px;
-      color: var(--text);
-      /* Brighter for contrast */
-      line-height: 1.6;
-      margin-bottom: 36px;
-      max-width: 600px;
-      margin: 0 auto 36px;
-      text-shadow: 0 2px 8px var(--bg);
-      opacity: 0.9;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-    }
-
-    /* Restoring missing button styles */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-decoration: none;
-      border: 1px solid transparent;
-      font-family: var(--font-sans);
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(74, 106, 224, 0.3);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dim);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(74, 106, 224, 0.4);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--surface2);
-      transform: translateY(-2px);
-    }
-
-    /* Floating Code Card */
-    .hero-code-card {
-      position: relative;
-      /* Change to relative for flex layout if needed, or keep absolute */
-      /* Let's keep absolute but position it clearly on the right */
-      position: absolute;
-      right: 5%;
-      bottom: auto;
-      /* Unset bottom if centered vertically */
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 10;
-      width: 400px;
-      /* Wider */
-      background: rgba(15, 17, 23, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: opacity 0.3s;
-    }
-
-    :root.light .hero-code-card {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-    }
-
-    @media (max-width: 900px) {
-      .hero-code-card {
-        display: none;
-        /* Hide on smaller screens to avoid clutter */
-      }
-    }
-
-    /* Reuse hero code styles from previous */
-    .hero-code-header {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      background: rgba(0, 0, 0, 0.2);
-    }
-
-    :root.light .hero-code-header {
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      background: rgba(0, 0, 0, 0.03);
-    }
-
-    .hero-code-header .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .hero-code-header .dot.red {
-      background: #ff5f56;
-    }
-
-    .hero-code-header .dot.yellow {
-      background: #ffbd2e;
-    }
-
-    .hero-code-header .dot.green {
-      background: #27c93f;
-    }
-
-    .hero-code-header .filename {
-      color: var(--text-dim);
-      font-size: 11px;
-      font-family: var(--font-mono);
-      margin-left: 8px;
-    }
-
-    #heroGeon {
-      padding: 16px;
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.6;
-      color: var(--text);
-      white-space: pre-wrap;
-    }
-
-    .typing-cursor::after {
-      content: '▋';
-      color: var(--accent);
-      animation: blink 1s step-end infinite;
-      margin-left: 2px;
-      font-size: 10px;
-      vertical-align: middle;
-    }
-
-    @keyframes blink {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0;
-      }
-    }
-
-
-
-    /* ── Section layout ──────────────────────────────────── */
-    .section {
-      padding: 48px 0;
-    }
-
-    .section+.section {
-      border-top: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .section h3 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    .section .desc {
-      font-size: 15px;
-      color: var(--text-dim);
-      line-height: 1.7;
-      max-width: 640px;
-      margin-bottom: 28px;
-    }
-
-    /* ── Pipeline demo ─────────────────────────────────── */
-    .place-chips {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .place-chip {
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      font-family: var(--font-sans);
-    }
-
-    .place-chip:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .place-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .pipeline-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: 12px;
-    }
-
-    @media (max-width: 768px) {
-      .pipeline-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero h2 {
-        font-size: 28px;
-      }
-    }
-
-    .pipeline-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-
-    @keyframes panelFlash {
-      0% {
-        border-color: var(--accent);
-        box-shadow: 0 0 16px rgba(108, 140, 255, 0.25);
-      }
-
-      100% {
-        border-color: var(--border);
-        box-shadow: none;
-      }
-    }
-
-    .pipeline-panel.flash {
-      animation: panelFlash 0.8s ease-out;
-    }
-
-    .pipeline-panel-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background: var(--surface2);
-      border-bottom: 1px solid var(--border);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .pipeline-panel-header .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .pipeline-panel-header .panel-label {
-      flex: 1;
-    }
-
-    .pipeline-panel-header .token-badge {
-      font-weight: 500;
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .pipeline-panel pre {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      line-height: 1.55;
-      padding: 12px;
-      margin: 0;
-      overflow: auto;
-      flex: 1;
-      max-height: 320px;
-    }
-
-    /* ── Map in pipeline ────────────────────────────────── */
-    #demoMap {
-      height: 320px;
-      width: 100%;
-    }
-
-    .leaflet-container {
-      background: var(--surface2);
-      font-family: var(--font-sans);
-    }
-
-    .leaflet-tile-pane {
-      filter: var(--map-filter);
-    }
-
-    .leaflet-popup-content-wrapper {
-      background: var(--surface) !important;
-      color: var(--text) !important;
-      border-radius: 8px !important;
-      border: 1px solid var(--border) !important;
-      box-shadow: 0 8px 24px var(--shadow) !important;
-    }
-
-    .leaflet-popup-tip {
-      background: var(--surface) !important;
-    }
-
-    .leaflet-popup-content {
-      font-size: 13px !important;
-      line-height: 1.5 !important;
-      margin: 10px 14px !important;
-    }
-
-    .leaflet-popup-content b {
-      color: var(--accent);
-    }
-
-    /* ── LLM panel ──────────────────────────────────────── */
-    .llm-content {
-      padding: 12px;
-      flex: 1;
-      overflow: auto;
-      max-height: 320px;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .llm-prompt {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      color: var(--text-dim);
-    }
-
-    .llm-prompt strong {
-      color: var(--accent);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .llm-response {
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--text);
-    }
-
-    .llm-response .geon-ref {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 12px;
-    }
-
-    .llm-grounding {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--text-dim);
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .llm-grounding .ground-ok {
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    .llm-grounding .ground-fields {
-      color: var(--accent);
-    }
-
-    /* ── Code panel (kept for other sections) ────────────── */
-    .code-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .code-panel-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--surface2);
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .code-panel-header .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .code-panel-header .format-label {
-      flex: 1;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .code-panel-header .token-badge {
-      font-weight: 500;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .code-panel pre {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.65;
-      padding: 16px;
-      margin: 0;
-      overflow-x: auto;
-      flex: 1;
-    }
-
-    /* ── Comparison table ────────────────────────────────── */
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    .compare-table th {
-      text-align: left;
-      padding: 12px 16px;
-      font-weight: 600;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-      border-bottom: 2px solid var(--border);
-    }
-
-    .compare-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .compare-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .compare-table .dim {
-      color: var(--text-dim);
-    }
-
-    .compare-table .good {
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    .compare-table .meh {
-      color: var(--orange);
-    }
-
-    .compare-table .bad {
-      color: var(--red);
-    }
-
-    /* ── Feature cards ───────────────────────────────────── */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-      margin-top: 4px;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      transition: border-color 0.2s;
-    }
-
-    .feature-card:hover {
-      border-color: var(--accent);
-    }
-
-    .feature-card .card-icon {
-      font-size: 26px;
-      margin-bottom: 12px;
-      display: block;
-      color: var(--accent);
-    }
-
-    .feature-card h4 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .feature-card p {
-      font-size: 13px;
-      color: var(--text-dim);
-      line-height: 1.6;
-    }
-
-    /* ── Stats row ───────────────────────────────────────── */
-    .stats-row {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-
-    .stat-card {
-      flex: 1;
-      min-width: 140px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-      text-align: center;
-    }
-
-    .stat-card .stat-value {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-      line-height: 1.2;
-    }
-
-    .stat-card .stat-label {
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-top: 4px;
-    }
-
-    /* ── Install block ───────────────────────────────────── */
-    .install-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .install-block pre {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.7;
-      padding: 20px;
-      margin: 0;
-      overflow-x: auto;
-    }
-
-    .install-block .comment {
-      color: var(--syn-comment);
-    }
-
-    .install-block .cmd {
-      color: var(--green);
-    }
-
-    /* ── Tool cards ──────────────────────────────────────── */
-    .tool-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .tool-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tool-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.2s;
-      display: block;
-    }
-
-    .tool-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px var(--shadow);
-    }
-
-    .tool-card .tool-icon {
-      font-size: 30px;
-      margin-bottom: 12px;
-      display: block;
-      color: var(--accent);
-    }
-
-    .tool-card h4 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .tool-card p {
-      font-size: 13px;
-      color: var(--text-dim);
-      line-height: 1.6;
-    }
-
-    /* ── Field reference ─────────────────────────────────── */
-    .field-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 640px) {
-      .field-columns {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field-col h4 {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .field-col ul {
-      list-style: none;
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    .field-col li code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--syn-key);
-      background: var(--surface2);
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
-
-    .field-col li .req {
-      font-size: 10px;
-      color: var(--red);
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-left: 4px;
-    }
-
-    .field-col li .opt {
-      font-size: 10px;
-      color: var(--text-dim);
-      margin-left: 4px;
-    }
-
-    /* ── Footer ──────────────────────────────────────────── */
-    .page-footer {
-      padding: 32px 0 48px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .page-footer strong {
-      color: var(--text);
-    }
-
-    .page-footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .page-footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* ── Status bar ──────────────────────────────────────── */
-    .status-bar {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 6px 16px;
-      font-size: 11px;
-      color: var(--text-dim);
-      display: flex;
-      gap: 16px;
-      flex-shrink: 0;
-    }
-
-    .status-bar .sep {
-      color: var(--border);
-    }
-
-    /* ── Syntax classes ──────────────────────────────────── */
-    .geon-key {
-      color: var(--syn-key);
-      font-weight: 600;
-    }
-
-    .geon-value {
-      color: var(--syn-value);
-    }
-
-    .geon-list {
-      color: var(--syn-list);
-    }
-
-    .geon-coord {
-      color: var(--syn-coord);
-    }
-
-    .geon-section {
-      color: var(--syn-section);
-      font-weight: 600;
-    }
-
-    /* ── Library Tabs ────────────────────────────────────── */
-    .lib-tabs {
-      display: flex;
-      gap: 2px;
-      margin-bottom: -1px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .lib-tab {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-bottom: none;
-      padding: 10px 20px;
-      border-radius: 8px 8px 0 0;
-      color: var(--text-dim);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.1s;
-    }
-
-    .lib-tab:hover {
-      color: var(--text);
-      background: var(--surface2);
-    }
-
-    .lib-tab.active {
-      background: var(--surface);
-      color: var(--accent);
-      border-top: 2px solid var(--accent);
-      padding-top: 8px;
-      /* Compensate for border */
-      border-bottom: 1px solid var(--surface);
-    }
-
-    .lib-tab i {
-      font-size: 16px;
-    }
-
-    .lib-content {
-      display: none;
-    }
-
-    .lib-content.active {
-      display: block;
-    }
-
-    .lib-pane {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0 10px 10px 10px;
-      overflow: hidden;
-    }
-
-    .lib-pane pre {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.7;
-      padding: 24px;
-      margin: 0;
-      overflow-x: auto;
-    }
-  </style>
+  <title>GEON: a human and AI-readable format for places</title>
+  <meta name="description" content="GEON is an open text format that describes what a place is for, how it feels and what surrounds it. Readable by people and LLMs, and converts to and from GeoJSON.">
+  <link rel="canonical" href="https://jameswil.com/geon/">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEON">
+  <meta property="og:title" content="GEON: a human and AI-readable format for places">
+  <meta property="og:description" content="GEON is an open text format that describes what a place is for, how it feels and what surrounds it. Readable by people and LLMs, and converts to and from GeoJSON.">
+  <meta property="og:url" content="https://jameswil.com/geon/">
+  <meta property="og:image" content="https://jameswil.com/geon/og.png">
+  <meta property="og:image:alt" content="GEON, a human and AI-readable format for place, beside a short GEON file">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="site.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('geon-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.classList.toggle('light', t === 'light');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jameswil.com/geon/#site", "url": "https://jameswil.com/geon/", "name": "GEON", "alternateName": "Geospatial Experience-Oriented Notation", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}}, {"@type": "SoftwareSourceCode", "name": "GEON", "description": "A human and AI-readable text format for describing places, with libraries in Python, Rust and TypeScript.", "codeRepository": "https://github.com/jwilliamsresearch/GEON", "programmingLanguage": ["Python", "Rust", "TypeScript"], "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "url": "https://jameswil.com/geon/"}, {"@type": "ScholarlyArticle", "headline": "Geospatial Experience-Oriented Notation (GEON): A Semantic Format for LLM-Native Spatial Intelligence", "author": {"@type": "Person", "name": "James Williams", "url": "https://jameswil.com/"}, "datePublished": "2026-02", "url": "https://jameswil.com/assets/papers/Williams2026GEON.pdf"}]}</script>
 </head>
-
 <body>
-
-  <header>
-    <img class="logo" src="logo.png" alt="GEON logo">
-    <h1><span>GEON</span></h1>
-    <span class="subtitle">Geospatial Experience-Oriented Notation</span>
-    <nav class="nav-links">
-      <a class="nav-link active" href="index.html">About</a>
-      <a class="nav-link" href="explore.html">Map</a>
-      <a class="nav-link" href="form.html">Build</a>
-    </nav>
-    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Toggle light/dark theme">&#9790;</button>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">GEON</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current=page>About</a>
+        <a href="spec.html">Specification</a>
+        <a href="explore.html">Map</a>
+        <a href="form.html">Build</a>
+        <a href="https://github.com/jwilliamsresearch/GEON">GitHub</a>
+      </nav>
+      <button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="Switch between light and dark">&#9790;</button>
+    </div>
   </header>
 
-  <div class="scroll-wrap">
-
-    <div class="hero">
-      <!-- Map Background -->
-      <div id="heroMap"></div>
-
-      <!-- Gradient Overlay -->
-      <div class="hero-overlay"></div>
-
-      <!-- Content (Code Card) -->
-      <div class="hero-code-card">
-        <div class="hero-code-header">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-          <span class="filename">stream.geon</span>
+  <main id="main">
+    <div class="wrap hero">
+      <div>
+        <h1>GEON: a human and AI-readable format for place</h1>
+        <p class="lead">Map files say where a place is. GEON also says what it is for, how it feels and what surrounds it, in plain text that people and language models can both read.</p>
+        <div class="actions">
+          <a class="btn main" href="explore.html">Explore the map</a>
+          <a class="btn" href="form.html">Build a place</a>
+          <a class="btn" href="spec.html">Read the spec</a>
         </div>
-        <pre id="heroGeon" class="typing-cursor"></pre>
       </div>
-
-      <!-- Centered Text Content -->
-      <div class="hero-text">
-        <img class="hero-logo" src="logo.png" alt="GEON" onerror="this.style.display='none'">
-        <h2>A <span class="highlight">human &amp; AI-readable</span><br>format for place.</h2>
-        <p class="tagline">GEON bridges the gap between machine-optimized geospatial data and rich,
-          semantic descriptions of place &mdash; making spatial reasoning accessible to both people
-          and AI agents.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="explore.html"><i class="ph ph-globe-hemisphere-west icon"></i> Explore
-            Map</a>
-          <a class="btn btn-secondary" href="form.html"><i class="ph ph-buildings icon"></i> Build a
-            Place</a>
-          <a class="btn btn-secondary" href="../spec.md"><i class="ph ph-file-text icon"></i> Spec</a>
-        </div>
+      <div class="stage">
+        <div id="heroMap" aria-hidden="true"></div>
+        <div class="card"><pre id="heroGeon" aria-label="Example GEON file"><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9548, -1.1581</span>
+<span class="geon-key">AREA:</span> <span class="geon-value">22000 sqm</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - civic gathering</span>
+<span class="geon-list">  - events</span>
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
+  <span class="geon-key">activity_density:</span> <span class="geon-value">variable</span></pre></div>
       </div>
     </div>
 
-    <div class="content">
-
-      <!-- ── Token stats ─────────────────────────────────── -->
-      <div class="section">
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-value">~24%</div>
-            <div class="stat-label">fewer tokens than GeoJSON</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">8.8</div>
-            <div class="stat-label">facts per 100 tokens</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">1.2x</div>
-            <div class="stat-label">more places per context window</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">10+</div>
-            <div class="stat-label">semantic field categories</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Interactive Pipeline Demo ─────────────────────── -->
-      <div class="section" id="pipelineSection">
-        <div class="section-label">Interactive Pipeline</div>
-        <h3>See the full flow</h3>
-        <p class="desc">Click a place and watch data flow through the pipeline &mdash; from a point
-          on the map to structured GEON, equivalent GeoJSON, and a grounded LLM response.</p>
-
-        <div class="place-chips" id="placeChips">
-          <button class="place-chip active" onclick="selectPlace(0)">Market Square</button>
-          <button class="place-chip" onclick="selectPlace(1)">Nottingham Castle</button>
-          <button class="place-chip" onclick="selectPlace(2)">Sherwood Forest</button>
-        </div>
-
-        <div class="pipeline-grid">
-          <!-- Map panel -->
-          <div class="pipeline-panel" id="pipeMap">
-            <div class="pipeline-panel-header">
-              <span class="dot" style="background:var(--accent)"></span>
-              <span class="panel-label">Map</span>
-              <span style="font-size:10px;color:var(--text-dim)">Click markers to switch</span>
-            </div>
-            <div id="demoMap"></div>
-          </div>
-
-          <!-- GEON panel -->
-          <div class="pipeline-panel" id="pipeGeon">
-            <div class="pipeline-panel-header">
-              <span class="dot" style="background:var(--green)"></span>
-              <span class="panel-label">GEON</span>
-              <span class="token-badge" id="geonTokenBadge"
-                style="background:rgba(74,222,128,0.15);color:var(--green)"></span>
-            </div>
-            <pre id="geonOutput"></pre>
-          </div>
-
-          <!-- GeoJSON panel -->
-          <div class="pipeline-panel" id="pipeGeojson">
-            <div class="pipeline-panel-header">
-              <span class="dot" style="background:var(--orange)"></span>
-              <span class="panel-label">GeoJSON</span>
-              <span class="token-badge" id="geojsonTokenBadge"
-                style="background:rgba(251,146,60,0.15);color:var(--orange)"></span>
-            </div>
-            <pre id="geojsonOutput" style="color:var(--text-dim);font-size:11px;"></pre>
-          </div>
-
-          <!-- LLM panel -->
-          <div class="pipeline-panel" id="pipeLlm">
-            <div class="pipeline-panel-header">
-              <span class="dot" style="background:var(--purple)"></span>
-              <span class="panel-label">LLM Response</span>
-              <span class="token-badge" id="llmFieldsBadge"
-                style="background:rgba(192,132,252,0.15);color:var(--purple)"></span>
-            </div>
-            <div class="llm-content" id="llmOutput"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Why GEON ────────────────────────────────────── -->
-      <div class="section">
-        <div class="section-label">Comparison</div>
-        <h3>Why GEON?</h3>
-        <p class="desc">Traditional geospatial formats are built for machines. GEON is built for
-          understanding.</p>
-
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th></th>
-              <th>GeoJSON</th>
-              <th>WKT</th>
-              <th>GEON</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Readability</strong></td>
-              <td class="dim">Machine-first</td>
-              <td class="dim">Machine-first</td>
-              <td class="good">Human &amp; LLM-first</td>
-            </tr>
-            <tr>
-              <td><strong>Semantics</strong></td>
-              <td class="dim">Flat properties bag</td>
-              <td class="bad">None</td>
-              <td class="good">Structured fields</td>
-            </tr>
-            <tr>
-              <td><strong>Experience</strong></td>
-              <td class="bad">Absent</td>
-              <td class="bad">Absent</td>
-              <td class="good">Core feature</td>
-            </tr>
-            <tr>
-              <td><strong>Relationships</strong></td>
-              <td class="meh">Requires computation</td>
-              <td class="bad">Absent</td>
-              <td class="good">Explicit</td>
-            </tr>
-            <tr>
-              <td><strong>Temporal</strong></td>
-              <td class="dim">Limited</td>
-              <td class="bad">None</td>
-              <td class="good">Integrated</td>
-            </tr>
-            <tr>
-              <td><strong>Token efficiency</strong></td>
-              <td class="meh">~24% more</td>
-              <td class="dim">Geometry only</td>
-              <td class="good">Baseline</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- ── Features ────────────────────────────────────── -->
-      <div class="section">
-        <div class="section-label">Format Features</div>
-        <h3>What GEON captures</h3>
-        <p class="desc">Every aspect of a place &mdash; from its physical form to how it feels to be
-          there.</p>
-
-        <div class="feature-grid">
-          <div class="feature-card">
-            <i class="ph ph-map-pin card-icon"></i>
-            <h4>Identity &amp; Geometry</h4>
-            <p>Name, type, coordinates, boundary polygons, elevation, area &mdash; the spatial
-              foundation.</p>
-          </div>
-          <div class="feature-card">
-            <i class="ph ph-crosshair card-icon"></i>
-            <h4>Purpose &amp; Function</h4>
-            <p>What a place is <em>for</em>: commerce, gathering, worship, recreation &mdash;
-              structured by category.</p>
-          </div>
-          <div class="feature-card">
-            <i class="ph ph-sparkle card-icon"></i>
-            <h4>Experiential Qualities</h4>
-            <p>Openness, noise, safety, pace, enclosure &mdash; 13 scales that describe how a place
-              <em>feels</em>.
-            </p>
-          </div>
-          <div class="feature-card">
-            <i class="ph ph-graph card-icon"></i>
-            <h4>Spatial Relationships</h4>
-            <p>Adjacencies, connectivity, containment, viewsheds &mdash; how places relate to each
-              other.</p>
-          </div>
-          <div class="feature-card">
-            <i class="ph ph-clock card-icon"></i>
-            <h4>Temporal Patterns</h4>
-            <p>Footfall rhythms, opening hours, seasonal events, lifespan &mdash; places change over
-              time.</p>
-          </div>
-          <div class="feature-card">
-            <i class="ph ph-shield-check card-icon"></i>
-            <h4>Provenance &amp; Trust</h4>
-            <p>Source attribution, confidence levels, update timestamps &mdash; know where your data
-              came from.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Field Reference ─────────────────────────────── -->
-      <div class="section">
-        <div class="section-label">Reference</div>
-        <h3>Field overview</h3>
-        <p class="desc">Three required fields, plus a rich set of optional semantic, relational,
-          temporal, and provenance fields.</p>
-
-        <div class="field-columns">
-          <div class="field-col">
-            <h4>Core Fields</h4>
-            <ul>
-              <li><code>PLACE</code> <span class="req">required</span> &mdash; name</li>
-              <li><code>TYPE</code> <span class="req">required</span> &mdash; classification</li>
-              <li><code>LOCATION</code> <span class="req">required</span> &mdash; lat, lon</li>
-              <li><code>BOUNDARY</code> <span class="opt">optional</span> &mdash; polygon</li>
-              <li><code>EXTENT</code> <span class="opt">optional</span> &mdash; bounding box</li>
-              <li><code>AREA</code> <span class="opt">optional</span> &mdash; surface area</li>
-              <li><code>ELEVATION</code> <span class="opt">optional</span> &mdash; height</li>
-              <li><code>ID</code> <span class="opt">optional</span> &mdash; identifier</li>
-            </ul>
-            <h4 style="margin-top:16px">Semantic Fields</h4>
-            <ul>
-              <li><code>PURPOSE</code> &mdash; activity types</li>
-              <li><code>EXPERIENCE</code> &mdash; 13 quality scales</li>
-              <li><code>CHARACTER</code> &mdash; descriptive traits</li>
-            </ul>
-          </div>
-          <div class="field-col">
-            <h4>Relational Fields</h4>
-            <ul>
-              <li><code>ADJACENCIES</code> &mdash; neighbours</li>
-              <li><code>CONNECTIVITY</code> &mdash; networks</li>
-              <li><code>CONTAINS</code> &mdash; nested places</li>
-              <li><code>PART_OF</code> &mdash; parent place</li>
-              <li><code>VIEWSHEDS</code> &mdash; visible landmarks</li>
-            </ul>
-            <h4 style="margin-top:16px">Temporal &amp; Provenance</h4>
-            <ul>
-              <li><code>TEMPORAL</code> &mdash; time-varying patterns</li>
-              <li><code>LIFESPAN</code> &mdash; age and permanence</li>
-              <li><code>SOURCE</code> &mdash; data origins</li>
-              <li><code>CONFIDENCE</code> &mdash; quality indicators</li>
-              <li><code>UPDATED</code> &mdash; last modified</li>
-            </ul>
-            <h4 style="margin-top:16px">Extended Domain</h4>
-            <ul>
-              <li><code>BUILT_FORM</code> <code>ECOLOGY</code> <code>INFRASTRUCTURE</code></li>
-              <li><code>DEMOGRAPHICS</code> <code>ECONOMY</code> <code>VISUAL</code></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Tools ───────────────────────────────────────── -->
-      <div class="section">
-        <div class="section-label">Interactive Tools</div>
-        <h3>Try it now</h3>
-        <p class="desc">Explore GEON with two browser-based tools &mdash; no install required.</p>
-
-        <div class="tool-grid">
-          <a class="tool-card" href="explore.html">
-            <i class="ph ph-globe-hemisphere-west tool-icon"></i>
-            <h4>Map Explorer</h4>
-            <p>Click the map to fetch OSM features, search by name, or paste GeoJSON. See instant
-              GEON output with syntax highlighting, validation, and token comparison.</p>
-          </a>
-          <a class="tool-card" href="form.html">
-            <i class="ph ph-buildings tool-icon"></i>
-            <h4>Place Builder</h4>
-            <p>Fill out every GEON field with a structured form. Purpose chips, experience
-              dropdowns, dynamic key-value editors &mdash; live GEON output as you type.</p>
-          </a>
-        </div>
-      </div>
-
-      <!-- ── Libraries ───────────────────────────────────── -->
-      <div class="section">
-        <div class="section-label">Official Libraries &amp; SDKs</div>
-        <h3>Build with GEON</h3>
-        <p class="desc">Native parsers, generators, and validators for your favorite languages.</p>
-
-        <div class="lib-tabs">
-          <button class="lib-tab active" onclick="switchLibTab('py')">
-            <i class="devicon-python-plain"></i> Python
-          </button>
-          <button class="lib-tab" onclick="switchLibTab('rs')">
-            <i class="devicon-rust-plain"></i> Rust
-          </button>
-          <button class="lib-tab" onclick="switchLibTab('js')">
-            <i class="devicon-typescript-plain"></i> TypeScript / JS
-          </button>
-        </div>
-
-        <div class="lib-pane">
-          <!-- Python -->
-          <div id="lib-py" class="lib-content active">
-            <pre><span class="comment"># Install from GitHub</span>
-<span class="cmd">pip install "git+https://github.com/jwilliamsresearch/GEON.git#subdirectory=geon-py"</span>
-
-<span class="comment"># Usage</span>
-<span class="cmd">import</span> geon
-
-place = geon.parse(<span class="geon-value">"""
-PLACE: Victoria Park
-TYPE: public_space
-LOCATION: 52.9403, -1.1340
-PURPOSE:
-  - recreation
-  - ecology
-"""</span>)
-
-<span class="cmd">print</span>(place.place)      <span class="comment"># "Victoria Park"</span>
-<span class="cmd">print</span>(place.location)   <span class="comment"># (52.9403, -1.1340)</span></pre>
-          </div>
-
-          <!-- Rust -->
-          <div id="lib-rs" class="lib-content">
-            <pre><span class="comment"># Add git dependency</span>
-<span class="cmd">cargo add --git https://github.com/jwilliamsresearch/GEON.git geon-rs</span>
-
-<span class="comment"># Usage</span>
-<span class="cmd">use</span> geon_rs::Geon;
-
-<span class="cmd">let</span> input = <span class="geon-value">r#"
-PLACE: Victoria Park
-TYPE: public_space
-LOCATION: 52.9403, -1.1340
-"#</span>;
-
-<span class="cmd">let</span> place: Geon = input.parse()?;
-<span class="cmd">println!</span>(<span class="geon-value">"Loaded: {}"</span>, place.identity.name);</pre>
-          </div>
-
-          <!-- JS -->
-          <div id="lib-js" class="lib-content">
-            <pre><span class="comment"># Install from GitHub (as workspace or submodule)</span>
-<span class="cmd">npm install github:jwilliamsresearch/GEON</span>
-
-<span class="comment"># Usage</span>
-<span class="cmd">import</span> { parse } <span class="cmd">from</span> <span class="geon-value">'geon-js'</span>;
-
-<span class="cmd">const</span> input = <span class="geon-value">`
-PLACE: Victoria Park
-TYPE: public_space
-LOCATION: 52.9403, -1.1340
-`</span>;
-
-<span class="cmd">const</span> place = parse(input);
-<span class="cmd">console</span>.log(place.identity.name);</pre>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Footer ──────────────────────────────────────── -->
-      <div class="page-footer">
-        <p><strong>GEON</strong> &mdash; Geospatial Experience-Oriented Notation &mdash; v0.1.0</p>
-        <p>Developed by <strong>James Williams</strong> at the <strong>University of
-            Nottingham</strong></p>
-        <p>Specification licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
-            4.0</a></p>
-      </div>
-
+    <div class="wrap facts">
+      <div><strong>20%</strong><p>fewer tokens than the same facts in GeoJSON</p></div>
+      <div><strong>8.8</strong><p>facts in every 100 tokens, 31% more than GeoJSON</p></div>
+      <div><strong>3</strong><p>required fields: a name, a type and a location</p></div>
+      <p>Token figures are from <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the GEON paper</a> (Williams, 2026), which compares formats holding the same information.</p>
     </div>
-  </div>
 
-  <div class="status-bar">
-    <span>GEON v0.1.0</span>
-    <span class="sep">|</span>
-    <span>James Williams &mdash; University of Nottingham</span>
-    <span class="sep">|</span>
-    <span>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank"
-        style="color:inherit;text-decoration:none;">OpenStreetMap</a> contributors</span>
-  </div>
+    <section class="wrap" id="demo">
+      <h2>From a map to an answer</h2>
+      <p>Choose a place to see it as GEON, as GeoJSON, and as something a language model could say about it.</p>
+      <div class="chips">
+        <button class="place-chip active" onclick="selectPlace(0)">Market Square</button>
+        <button class="place-chip" onclick="selectPlace(1)">Nottingham Castle</button>
+        <button class="place-chip" onclick="selectPlace(2)">Sherwood Forest</button>
+      </div>
+      <div class="demo">
+        <div class="panel"><header>Map <span>Select a marker to switch</span></header><div id="demoMap"></div></div>
+        <div class="panel"><header>GEON <span id="geonTokenBadge"></span></header><pre id="geonOutput" tabindex="0"></pre></div>
+        <div class="panel"><header>GeoJSON <span id="geojsonTokenBadge"></span></header><pre id="geojsonOutput" tabindex="0"></pre></div>
+        <div class="panel"><header>Example answer <span id="llmFieldsBadge"></span></header><div class="llm-content" id="llmOutput" tabindex="0"></div></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="write">
+      <h2>How to write a GEON file</h2>
+      <div class="steps">
+        <ol>
+          <li><strong>Name the place.</strong> Give it a <code>PLACE</code>, a <code>TYPE</code> and a <code>LOCATION</code>. That is already a valid file.</li>
+          <li><strong>Say what it is for.</strong> List its uses under <code>PURPOSE</code>, indented by two spaces.</li>
+          <li><strong>Say how it feels.</strong> Choose from the shared scales under <code>EXPERIENCE</code>, so that places can be compared.</li>
+          <li><strong>Say how you know.</strong> Put your <code>SOURCE</code> and its date. How a place feels is an observation, and somebody made it.</li>
+        </ol>
+        <pre class="block" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Victoria Park</span>
+<span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9403, -1.1340</span>
+<span class="geon-section">PURPOSE:</span>
+<span class="geon-list">  - recreation</span>
+<span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">noise_level:</span> <span class="geon-value">quiet</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
+<span class="geon-section">SOURCE:</span>
+<span class="geon-list">  - field visit (2026-05)</span></pre>
+      </div>
+    </section>
+
+    <section class="wrap" id="compare">
+      <h2>GEON compared with GeoJSON and WKT</h2>
+      <p>The usual formats were built for machines to draw shapes. GEON is built for understanding, and works beside them.</p>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>GEON</th><th>GeoJSON</th><th>WKT</th></tr></thead>
+        <tbody>
+          <tr><th>Written for</th><td>People and language models</td><td>Machines</td><td>Machines</td></tr>
+          <tr><th>Meaning</th><td>Named fields with shared words</td><td>Open properties, no shared meaning</td><td>None</td></tr>
+          <tr><th>How a place feels</th><td>13 scales</td><td>None</td><td>None</td></tr>
+          <tr><th>Relationships</th><td>Written out</td><td>Must be computed</td><td>Must be computed</td></tr>
+          <tr><th>Change over time</th><td>Built in</td><td>Limited</td><td>None</td></tr>
+          <tr><th>Tokens for the same facts</th><td>Baseline</td><td>About 24% more</td><td>Holds geometry only</td></tr>
+          <tr><th>Best for</th><td>Describing and reasoning</td><td>Drawing and exchange</td><td>Databases</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="wrap" id="fields">
+      <h2>What GEON can record</h2>
+      <p>Three fields are required. The rest are there when you need them, and the <a href="spec.html">specification</a> defines each one.</p>
+      <div class="groups">
+        <div class="group" style="--c: var(--syn-key)">
+          <h3>Identity and geometry</h3>
+          <div><p>Name, type and coordinates, with boundary, elevation and area where they help.</p><ul><li><code>PLACE</code> <span class="req">required</span></li><li><code>TYPE</code> <span class="req">required</span></li><li><code>LOCATION</code> <span class="req">required</span></li><li><code>ID</code></li><li><code>BOUNDARY</code></li><li><code>EXTENT</code></li><li><code>ELEVATION</code></li><li><code>AREA</code></li></ul></div>
+        </div>
+        <div class="group" style="--c: var(--syn-section)">
+          <h3>Purpose and character</h3>
+          <div><p>What a place is for, how it feels on 13 scales such as openness, noise and safety, and its traits.</p><ul><li><code>PURPOSE</code></li><li><code>EXPERIENCE</code></li><li><code>CHARACTER</code></li></ul></div>
+        </div>
+        <div class="group" style="--c: var(--syn-list)">
+          <h3>Relationships</h3>
+          <div><p>What is beside it, inside it and in view, and how people reach it.</p><ul><li><code>ADJACENCIES</code></li><li><code>CONNECTIVITY</code></li><li><code>CONTAINS</code></li><li><code>PART_OF</code></li><li><code>VIEWSHEDS</code></li></ul></div>
+        </div>
+        <div class="group" style="--c: var(--syn-coord)">
+          <h3>Time</h3>
+          <div><p>Footfall, opening hours, seasons and events, and how long the place has been there.</p><ul><li><code>TEMPORAL</code></li><li><code>LIFESPAN</code></li></ul></div>
+        </div>
+        <div class="group" style="--c: var(--syn-key)">
+          <h3>Provenance</h3>
+          <div><p>Where the information came from, how far to trust it and when it was last changed.</p><ul><li><code>SOURCE</code></li><li><code>CONFIDENCE</code></li><li><code>UPDATED</code></li></ul></div>
+        </div>
+        <div class="group" style="--c: var(--syn-section)">
+          <h3>Extended fields</h3>
+          <div><p>Details for particular kinds of work, from planning to ecology.</p><ul><li><code>BUILT_FORM</code></li><li><code>ECOLOGY</code></li><li><code>INFRASTRUCTURE</code></li><li><code>DEMOGRAPHICS</code></li><li><code>ECONOMY</code></li><li><code>VISUAL</code></li><li><code>VERTICAL_PROFILE</code></li><li><code>HISTORY</code></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="tools">
+      <h2>Try it in the browser</h2>
+      <p>Two tools, with nothing to install.</p>
+      <div class="two">
+        <div><h3><a href="explore.html">Map Explorer</a></h3><p>Click the map to fetch OpenStreetMap features, search by name or paste GeoJSON. It writes the GEON, checks it and compares the token counts.</p></div>
+        <div><h3><a href="form.html">Place Builder</a></h3><p>Fill in a form that covers every GEON field and watch the file appear as you type.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="libraries">
+      <h2>Libraries for Python, Rust and TypeScript</h2>
+      <p>All three read and write GEON and convert from GeoJSON. The Python library also validates, and converts back to GeoJSON.</p>
+      <div class="chips">
+        <button class="lib-tab active" aria-pressed="true" onclick="switchLibTab('py')">Python</button>
+        <button class="lib-tab" aria-pressed="false" onclick="switchLibTab('rs')">Rust</button>
+        <button class="lib-tab" aria-pressed="false" onclick="switchLibTab('js')">TypeScript</button>
+      </div>
+      <div class="block">
+        <pre id="lib-py" class="lib-content active" tabindex="0">pip install "git+https://github.com/jwilliamsresearch/GEON.git#subdirectory=geon-py"
+
+import geon
+
+place = geon.parse("""
+PLACE: Victoria Park
+TYPE: public_space
+LOCATION: 52.9403, -1.1340
+""")
+
+print(place.place)                  # Victoria Park
+print(geon.validate(place).valid)   # True
+print(geon.to_geojson(place))</pre>
+        <pre id="lib-rs" class="lib-content" tabindex="0">cargo add --git https://github.com/jwilliamsresearch/GEON.git geon-rs
+
+use geon_rs::parse;
+
+fn main() {
+    let place = parse("PLACE: Victoria Park\nTYPE: public_space\nLOCATION: 52.9403, -1.1340");
+    println!("{}", place.place);   // Victoria Park
+}</pre>
+        <pre id="lib-js" class="lib-content" tabindex="0">git clone https://github.com/jwilliamsresearch/GEON.git
+
+// The library is TypeScript source, not yet on npm. Run with: npx tsx example.ts
+import { parse } from './GEON/geon-js/src';
+
+const place = parse(`PLACE: Victoria Park
+TYPE: public_space
+LOCATION: 52.9403, -1.1340`);
+
+console.log(place.place);   // Victoria Park</pre>
+      </div>
+    </section>
+
+    <section class="wrap" id="questions">
+      <h2>Common questions</h2>
+      <div class="faq">
+        <div><h3>What is GEON?</h3><p>GEON stands for Geospatial Experience-Oriented Notation. It is a plain text format for describing places, written so that both people and language models can read it. Files end in <code>.geon</code>.</p></div>
+        <div><h3>Does it replace GeoJSON?</h3><p>No. GeoJSON is still the right choice for drawing shapes and storing geometry. GEON is for the point where a person or a model has to reason about a place, and it converts to and from GeoJSON.</p></div>
+        <div><h3>Do language models reason better with it?</h3><p>That has not been measured yet. The paper shows that GEON uses fewer tokens and carries more facts in each, and that two models could describe a place from it. A comparison of reasoning quality is future work.</p></div>
+        <div><h3>Do I need to write code?</h3><p>No. The <a href="form.html">Place Builder</a> is a form that writes the file for you, and a text editor is enough if you would rather type it.</p></div>
+        <div><h3>Is it free to use?</h3><p>Yes. The specification is CC BY 4.0 and the libraries are MIT, so both can be used commercially.</p></div>
+        <div><h3>Is it finished?</h3><p>It is a draft at version 0.1.1. Comments are welcome through <a href="https://github.com/jwilliamsresearch/GEON/issues">GitHub issues</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="cite">
+      <h2>Cite GEON</h2>
+      <p>The reasoning behind the format, and its evaluation, are in <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>. The <a href="https://jameswil.com/work/geon/">project page</a> tells the shorter story.</p>
+      <pre class="block" tabindex="0">@misc{williams2026geon,
+  author = {Williams, James},
+  title  = {Geospatial Experience-Oriented Notation (GEON): A Semantic Format for LLM-Native Spatial Intelligence},
+  year   = {2026},
+  url    = {https://jameswil.com/geon/}
+}</pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>GEON</strong>, Geospatial Experience-Oriented Notation. Specification 0.1.1. Developed by <a href="https://jameswil.com/">James Williams</a> at the University of Nottingham.</p>
+      <p>The specification is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under MIT. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    </div>
+  </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="hero-data.js"></script>
   <script>
     // ── Theme ────────────────────────────────────────────────────────────────
 
-    let currentTheme = localStorage.getItem('geon-theme') || 'dark';
-
+    let currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
     function applyTheme(theme) {
       currentTheme = theme;
       document.documentElement.classList.toggle('light', theme === 'light');
       document.getElementById('themeBtn').innerHTML = theme === 'dark' ? '&#9790;' : '&#9788;';
-      localStorage.setItem('geon-theme', theme);
     }
-
     function toggleTheme() {
       applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      localStorage.setItem('geon-theme', currentTheme);
     }
-
     applyTheme(currentTheme);
 
     function switchLibTab(lang) {
       document.querySelectorAll('.lib-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.lib-tab').forEach(t => t.setAttribute('aria-pressed', 'false'));
       event.currentTarget.classList.add('active');
+      event.currentTarget.setAttribute('aria-pressed', 'true');
       document.querySelectorAll('.lib-content').forEach(c => c.classList.remove('active'));
       document.getElementById('lib-' + lang).classList.add('active');
     }
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ── Place data ────────────────────────────────────────────────────────────
 
@@ -1912,20 +561,13 @@ UPDATED: 2025-01-15`,
       });
 
       // Pan map
-      demoMap.flyTo([place.lat, place.lon], place.name === 'Sherwood Forest' ? 12 : 15, { duration: 0.8 });
+      demoMap.flyTo([place.lat, place.lon], place.name === 'Sherwood Forest' ? 12 : 15, { duration: 0.8, animate: !still });
 
       // Cascade panel updates with flash animation
-      const panels = ['pipeMap', 'pipeGeon', 'pipeGeojson', 'pipeLlm'];
       const delays = [0, 150, 300, 450];
 
       delays.forEach((delay, i) => {
         setTimeout(() => {
-          const panel = document.getElementById(panels[i]);
-          if (!panel) return;
-          panel.classList.remove('flash');
-          void panel.offsetWidth;
-          panel.classList.add('flash');
-
           if (i === 1) updateGeonPanel(place);
           if (i === 2) updateGeojsonPanel(place);
           if (i === 3) updateLlmPanel(place);
@@ -1958,14 +600,10 @@ UPDATED: 2025-01-15`,
         </div>
         <div class="llm-response">${llm.response}</div>
         <div class="llm-grounding">
-          <span class="ground-ok">0 hallucinations</span>
-          <span class="ground-fields">${llm.fields} facts grounded in GEON</span>
-          <span>All <span class="geon-ref">highlighted</span> terms from source data</span>
+          An example answer. The <span class="geon-ref">highlighted</span> terms come from the GEON file.
         </div>
       `;
     }
-
-    // ── Initialize ────────────────────────────────────────────────────────────
 
     // ── Initialize ────────────────────────────────────────────────────────────
 
@@ -1986,9 +624,11 @@ UPDATED: 2025-01-15`,
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       className: 'hero-tiles'
     }).addTo(heroMap);
+
+    heroMap.attributionControl.setPosition('topright').setPrefix(false);
 
     // Hero marker
     const heroMarker = L.circleMarker([0, 0], {
@@ -2064,7 +704,8 @@ UPDATED: 2025-01-15`,
       const p = HERO_PLACES[heroIndex];
 
       // 1. Move Map & Marker
-      heroMap.flyTo([p.lat, p.lon], p.zoom, { duration: 3.0, easeLinearity: 0.25 });
+      if (still) heroMap.setView([p.lat, p.lon], p.zoom);
+      else heroMap.flyTo([p.lat, p.lon], p.zoom, { duration: 3.0, easeLinearity: 0.25 });
       heroMarker.setLatLng([p.lat, p.lon]);
 
       // 2. Start Typing
@@ -2074,14 +715,15 @@ UPDATED: 2025-01-15`,
         // highlightGeon is defined below, ensure it is available or hoisted.
         // JS functions are hoisted.
         const highlightedHtml = highlightGeon(p.text);
-        typeHeroHtml(highlightedHtml, 'heroGeon', 5);
+        if (still) document.getElementById('heroGeon').innerHTML = highlightedHtml;
+        else typeHeroHtml(highlightedHtml, 'heroGeon', 5);
       }, 500);
 
       // 3. Schedule Next Cycle
       heroIndex = (heroIndex + 1) % HERO_PLACES.length;
 
       if (heroTypingDetails.cycleTimeout) clearTimeout(heroTypingDetails.cycleTimeout);
-      heroTypingDetails.cycleTimeout = setTimeout(runHeroCycle, 12000); // 12s per place
+      if (!still) heroTypingDetails.cycleTimeout = setTimeout(runHeroCycle, 12000); // 12s per place
     }
 
     // Start Animation Loop once map is ready/loaded

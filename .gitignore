@@ -6,7 +6,6 @@
 *.log
 
 # Project Specific
-spec.md
 assets/image.png
 
 # Python
