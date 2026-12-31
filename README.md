@@ -38,7 +38,7 @@ ADJACENCIES:
 
 *Data: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL) and Wikidata (CC0).*
 
-> **Final version.** GEON is complete and no longer updated or supported. See [Status](#status).
+> **Final version.** GEON was completed in February 2026. James Williams came back to tidy it up in December 2026, before support ended. It is no longer updated or supported. See [Status](#status).
 
 ## The GEON Philosophy
 
@@ -78,7 +78,7 @@ Each implementation parses and generates GEON and converts from GeoJSON. The Pyt
 
 ## Status
 
-**GEON is complete and no longer supported.** Version 0.1.1, December 2026, is the final version. It was made during research roles at the University of Nottingham that have now ended. The site, specification and code stay online and free to use, but there will be no further updates, fixes or support. The licences let anyone copy it and carry it on.
+**GEON is complete and no longer supported.** It was completed in February 2026. James Williams came back in December 2026 to tidy it up before support ended, and version 0.1.1 is the final version. It was made during research roles at the University of Nottingham that have now ended. The site, specification and code stay online and free to use, but there will be no further updates, fixes or support. The licences let anyone copy it and carry it on.
 
 ## Specification
 

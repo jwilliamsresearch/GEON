@@ -3,7 +3,7 @@
 **Geospatial Experience-Oriented Notation, version 0.1.1**
 
 - **Status:** Final. No further versions are planned, and the format is no longer supported
-- **Published:** February 2026 (0.1.0). Revised December 2026 (0.1.1)
+- **Published:** February 2026 (0.1.0). Tidied up in December 2026 (0.1.1), before support ended
 - **Author:** James Williams
 - **Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
