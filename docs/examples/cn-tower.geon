@@ -1,11 +1,49 @@
 PLACE: CN Tower
 TYPE: landmark
-LOCATION: 43.6426, -79.3871
-ELEVATION: 553.3m
-PART_OF: Toronto, Canada
+ID: osm:way/32742038
+LOCATION: 43.64259, -79.38709
+BOUNDARY:
+  - 43.64262, -79.38737
+  - 43.64264, -79.38744
+  - 43.64269, -79.38742
+  - 43.64268, -79.38735
+  - 43.64279, -79.38718
+  - 43.64275, -79.38680
+  - 43.64271, -79.38685
+  - 43.64253, -79.38681
+  - 43.64235, -79.38697
+  - 43.64245, -79.38731
+  - 43.64262, -79.38737
+AREA: 1800 sqm
 PURPOSE:
-  - communications tower
   - tourism
-CHARACTER:
-  - glass floor
-  - 360 restaurant
+  - communications
+  - broadcasting
+EXPERIENCE:
+  openness: low (42% of the ground within 150m is under buildings)
+  permeability: high (9.6 street and path junctions per hectare within 250m)
+ADJACENCIES:
+  - Rogers Centre (180m southwest)
+  - Roundhouse Park (180m southeast)
+  - Simcoe Park (220m north)
+  - Simcoe Wave Deck (420m southeast)
+CONNECTIVITY:
+  nearest_station: Toronto Union Station (550m)
+  nearest_tram_stop: Rees Street (390m)
+  wheelchair_access: yes
+PART_OF: Toronto
+TEMPORAL:
+  opening_hours: Mo-Su 09:00-22:00
+LIFESPAN:
+  opened: 1976
+BUILT_FORM:
+  architect: John Andrews
+  height: 553m
+  materials: concrete, steel
+SOURCE:
+  - OpenStreetMap contributors (way/32742038), ODbL
+  - Wikidata (Q134883), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

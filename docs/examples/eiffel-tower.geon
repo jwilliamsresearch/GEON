@@ -1,12 +1,51 @@
 PLACE: Eiffel Tower
 TYPE: landmark
-LOCATION: 48.8584, 2.2945
-ELEVATION: 330m (tip)
-PART_OF: Paris, France
-ADJACENCIES:
-  - Champ de Mars
-  - River Seine
+ID: osm:way/5013364
+LOCATION: 48.85826, 2.29450
+BOUNDARY:
+  - 48.85748, 2.29451
+  - 48.85800, 2.29414
+  - 48.85825, 2.29331
+  - 48.85849, 2.29410
+  - 48.85905, 2.29448
+  - 48.85850, 2.29489
+  - 48.85827, 2.29569
+  - 48.85803, 2.29488
+  - 48.85748, 2.29451
+AREA: 9700 sqm
+PURPOSE:
+  - tourism
+  - heritage
+  - broadcasting
+EXPERIENCE:
+  openness: very_high (2% of the ground within 150m is under buildings)
+  permeability: high (10.9 street and path junctions per hectare within 250m)
 CHARACTER:
-  - wrought iron construction
-  - global icon
-  - engineering marvel
+  - listed as monument historique inscrit
+  - listed as Historic Civil Engineering Landmark
+ADJACENCIES:
+  - Field of Mars (280m southeast)
+  - Quai Branly Museum (320m northeast)
+  - Trocadéro Gardens (440m northwest)
+  - Maison de la Culture du Japon (460m southwest)
+CONNECTIVITY:
+  nearest_station: Champ de Mars - Tour Eiffel (310m)
+  wheelchair_access: limited
+PART_OF: 7th arrondissement of Paris
+TEMPORAL:
+  opening_hours: 09:30-23:45, Jun 21-Sep 02: 09:00-00:45, Jul 14,Jul 15 off
+  visitors: 6,207,303 in 2017
+LIFESPAN:
+  established: 1887
+  opened: 1889
+BUILT_FORM:
+  architect: Stephen Sauvestre
+  height: 330m
+  materials: wrought iron, steel, puddled iron
+SOURCE:
+  - OpenStreetMap contributors (way/5013364), ODbL
+  - Wikidata (Q243), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

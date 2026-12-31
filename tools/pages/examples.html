@@ -1,7 +1,8 @@
-<!--{"title": "GEON examples: 13 places described in plain text", "description": "Thirteen example GEON files to read, copy and download, from the Eiffel Tower and Uluru to a street market with places nested inside it. Free to reuse.", "nav": "Examples", "type": "article"}-->
+<!--{"title": "GEON examples: real places described in plain text", "description": "GEON files for real places, built from OpenStreetMap and Wikidata: the Eiffel Tower, Central Park, a street market and more. Read, copy, download and check them.", "nav": "Examples", "type": "article"}-->
   <main id="main">
-    <div class="field"><div class="wrap top"><h1>GEON examples</h1><p>Thirteen places, from a few lines to a full record. Copy one and change it to describe somewhere you know.</p></div></div>
+    <div class="field"><div class="wrap top"><h1>GEON examples</h1><p>{{count}} real places, built from OpenStreetMap and Wikidata. Copy one and change it to describe somewhere you know.</p></div></div>
     <div class="wrap">
+      <section class="row"><h2>Where the data comes from</h2><div><p>A script reads each place from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and <a href="https://www.wikidata.org/">Wikidata</a>, and every file names its records under <code>SOURCE</code>. Outlines are simplified, and distances run in a straight line to the middle of each neighbour.</p><p>Two qualities are calculated. <code>openness</code> is how much of the ground within 150 metres is free of buildings and trees, and <code>permeability</code> is how many junctions between streets and paths there are within 250 metres. The other eleven, such as noise and safety, are left out because they need somebody to go there.</p><p>&copy; OpenStreetMap contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">Open Database Licence</a>. Wikidata is CC0.</p></div></section>
 {{examples}}
     </div>
   </main>

@@ -1,4 +1,4 @@
-// The front page: the opening map and the demo. Needs leaflet.js, basemap.js, site.js and hero-data.js.
+// The front page: the opening map and the demo. Needs leaflet.js, basemap.js, site.js and places.js, which holds PLACES and HERO_PLACES.
 const mapStyle = (t) => t === 'light' ? 'bright' : 'fiord';
 
 function switchLibTab(lang) {
@@ -13,224 +13,6 @@ function switchLibTab(lang) {
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── Place data ────────────────────────────────────────────────────────────
-
-const PLACES = [
-  {
-    name: 'Nottingham Market Square',
-    lat: 52.9534, lon: -1.1499,
-    geon: `PLACE: Nottingham Market Square
-TYPE: public_space
-LOCATION: 52.95340, -1.14990
-AREA: 22000 sqm
-PURPOSE:
-  - civic gathering
-  - events and festivals
-  - informal commerce
-  - circulation
-EXPERIENCE:
-  openness: high
-  enclosure: medium
-  accessibility: high
-  activity_density: busy (daytime), sparse (evening)
-CHARACTER:
-  - one of the largest public squares in England
-  - Georgian and Victorian surrounding architecture
-  - civic focal point since medieval era
-ADJACENCIES:
-  - Old Market Square tram stop (beside the square)
-  - Council House (immediate east)
-  - Exchange Arcade (southeast corner)
-CONNECTIVITY:
-  pedestrian_entries: 6
-  vehicular_access: restricted
-  public_transport: tram (adjacent)
-TEMPORAL:
-  weekday_footfall: 2000-3000 people/hour
-  weekend_events: 2-3 per month
-  evening_activity: low (20% of daytime)
-SOURCE:
-  - field survey (2025-01)
-  - OpenStreetMap
-UPDATED: 2025-01-15`,
-    geojson: {
-      type: 'Feature',
-      geometry: { type: 'Point', coordinates: [-1.1499, 52.9534] },
-      properties: {
-        name: 'Nottingham Market Square',
-        type: 'public_space',
-        area: '22000 sqm',
-        purpose: ['civic gathering', 'events and festivals', 'informal commerce', 'circulation'],
-        experience_openness: 'high',
-        experience_enclosure: 'medium',
-        experience_accessibility: 'high',
-        experience_activity_density: 'busy (daytime), sparse (evening)',
-        character: [
-          'one of the largest public squares in England',
-          'Georgian and Victorian surrounding architecture',
-          'civic focal point since medieval era'
-        ],
-        adjacency_1: 'Old Market Square tram stop (beside the square)',
-        adjacency_2: 'Council House (immediate east)',
-        adjacency_3: 'Exchange Arcade (southeast corner)',
-        connectivity_pedestrian_entries: 6,
-        connectivity_vehicular_access: 'restricted',
-        connectivity_public_transport: 'tram (adjacent)',
-        temporal_weekday_footfall: '2000-3000 people/hour',
-        temporal_weekend_events: '2-3 per month',
-        temporal_evening_activity: 'low (20% of daytime)',
-        source: ['field survey (2025-01)', 'OpenStreetMap'],
-        updated: '2025-01-15'
-      }
-    },
-    llm: {
-      prompt: 'Using this GEON data, describe this place for a first-time visitor.',
-      response: 'Nottingham Market Square is one of England\'s largest <span class="geon-ref">public squares</span> (<span class="geon-ref">22,000 sqm</span>), serving as the city\'s civic heart since the medieval era. Expect a <span class="geon-ref">highly open</span> space with <span class="geon-ref">busy daytimes</span>. It hosts <span class="geon-ref">2-3 weekend events</span> monthly with <span class="geon-ref">2,000-3,000 people/hour</span> on weekdays. The surrounding <span class="geon-ref">Georgian and Victorian architecture</span> frames a space used for <span class="geon-ref">civic gathering, events, and informal commerce</span>. The square is easily accessible by <span class="geon-ref">tram (adjacent)</span> with <span class="geon-ref">6 pedestrian entries</span>, though <span class="geon-ref">vehicular access is restricted</span>. Evening activity drops to about <span class="geon-ref">20% of daytime</span> levels.',
-      fields: 12,
-      hallucinations: 0
-    }
-  },
-  {
-    name: 'Nottingham Castle',
-    lat: 52.9490, lon: -1.1560,
-    geon: `PLACE: Nottingham Castle
-TYPE: landmark
-LOCATION: 52.94900, -1.15600
-ELEVATION: 40m above river level
-PURPOSE:
-  - tourism (museum and gallery)
-  - heritage
-  - recreation
-EXPERIENCE:
-  openness: medium
-  enclosure: medium
-  accessibility: medium
-  safety: high
-CHARACTER:
-  - 17th-century ducal mansion on medieval castle site
-  - panoramic views across Nottingham from Castle Rock
-  - Robin Hood heritage and legend connections
-ADJACENCIES:
-  - Ye Olde Trip to Jerusalem (50m south)
-  - Castle Boulevard (immediate south)
-  - The Park Estate (west)
-CONNECTIVITY:
-  pedestrian_access: stepped and ramped
-  vehicular_access: limited
-  nearest_tram: Nottingham station (400m)
-TEMPORAL:
-  opening_hours: 10:00-17:00 (Tue-Sun)
-  peak_season: summer (June-August)
-  events: seasonal exhibitions
-SOURCE:
-  - Nottingham City Council
-  - OpenStreetMap
-UPDATED: 2025-01-15`,
-    geojson: {
-      type: 'Feature',
-      geometry: { type: 'Point', coordinates: [-1.1560, 52.9490] },
-      properties: {
-        name: 'Nottingham Castle',
-        type: 'landmark',
-        elevation: '40m above river level',
-        purpose: ['tourism (museum and gallery)', 'heritage', 'recreation'],
-        experience_openness: 'medium',
-        experience_enclosure: 'medium',
-        experience_accessibility: 'medium',
-        experience_safety: 'high',
-        character: [
-          '17th-century ducal mansion on medieval castle site',
-          'panoramic views across Nottingham from Castle Rock',
-          'Robin Hood heritage and legend connections'
-        ],
-        adjacency_1: 'Ye Olde Trip to Jerusalem (50m south)',
-        adjacency_2: 'Castle Boulevard (immediate south)',
-        connectivity_pedestrian_access: 'stepped and ramped',
-        connectivity_vehicular_access: 'limited',
-        temporal_opening_hours: '10:00-17:00 (Tue-Sun)',
-        temporal_peak_season: 'summer (June-August)',
-        source: ['Nottingham City Council', 'OpenStreetMap'],
-        updated: '2025-01-15'
-      }
-    },
-    llm: {
-      prompt: 'Using this GEON data, describe this place for a first-time visitor.',
-      response: 'Nottingham Castle is a <span class="geon-ref">landmark</span> perched on <span class="geon-ref">Castle Rock</span>, <span class="geon-ref">40m above river level</span>, offering <span class="geon-ref">panoramic views across Nottingham</span>. The current <span class="geon-ref">17th-century ducal mansion</span> replaced the medieval fortification and now operates as a <span class="geon-ref">museum and gallery</span>, open <span class="geon-ref">Tue-Sun 10:00-17:00</span>. Expect <span class="geon-ref">medium accessibility</span> due to <span class="geon-ref">stepped and ramped pedestrian access</span> on the elevated site. The castle connects to <span class="geon-ref">Robin Hood heritage</span>, and nearby you\'ll find <span class="geon-ref">Ye Olde Trip to Jerusalem</span> (50m south), one of England\'s oldest pubs. <span class="geon-ref">Summer</span> is peak season for visitors.',
-      fields: 11,
-      hallucinations: 0
-    }
-  },
-  {
-    name: 'Sherwood Forest',
-    lat: 53.2036, lon: -1.0689,
-    geon: `PLACE: Sherwood Forest
-TYPE: natural_feature
-LOCATION: 53.20360, -1.06890
-AREA: 423 hectares
-PURPOSE:
-  - ecology
-  - recreation
-  - heritage
-EXPERIENCE:
-  openness: high
-  noise: low
-  safety: high
-  naturalness: very_high
-CHARACTER:
-  - ancient oak woodland, remnant of royal hunting forest
-  - home to the Major Oak (800+ years old)
-  - Robin Hood legend origins
-ADJACENCIES:
-  - Edwinstowe village (immediate east)
-  - Sherwood Forest visitor centre (within)
-  - Clumber Park (8km north)
-CONNECTIVITY:
-  pedestrian_trails: extensive network
-  vehicular_access: car park at visitor centre
-  nearest_rail: Mansfield (10km)
-TEMPORAL:
-  peak_season: summer (June-August)
-  autumn_interest: high (leaf colour)
-  dawn_chorus: April-June
-SOURCE:
-  - Natural England
-  - OpenStreetMap
-UPDATED: 2025-01-15`,
-    geojson: {
-      type: 'Feature',
-      geometry: { type: 'Point', coordinates: [-1.0689, 53.2036] },
-      properties: {
-        name: 'Sherwood Forest',
-        type: 'natural_feature',
-        area: '423 hectares',
-        purpose: ['ecology', 'recreation', 'heritage'],
-        experience_openness: 'high',
-        experience_noise: 'low',
-        experience_safety: 'high',
-        experience_naturalness: 'very_high',
-        character: [
-          'ancient oak woodland, remnant of royal hunting forest',
-          'home to the Major Oak (800+ years old)',
-          'Robin Hood legend origins'
-        ],
-        adjacency_1: 'Edwinstowe village (immediate east)',
-        adjacency_2: 'Sherwood Forest visitor centre (within)',
-        adjacency_3: 'Clumber Park (8km north)',
-        connectivity_pedestrian_trails: 'extensive network',
-        connectivity_vehicular_access: 'car park at visitor centre',
-        temporal_peak_season: 'summer (June-August)',
-        temporal_autumn_interest: 'high (leaf colour)',
-        source: ['Natural England', 'OpenStreetMap'],
-        updated: '2025-01-15'
-      }
-    },
-    llm: {
-      prompt: 'Using this GEON data, describe this place for a first-time visitor.',
-      response: 'Sherwood Forest is a <span class="geon-ref">natural feature</span> covering <span class="geon-ref">423 hectares</span> of <span class="geon-ref">ancient oak woodland</span> north of Nottingham, famous as the <span class="geon-ref">origin of the Robin Hood legend</span>. The <span class="geon-ref">very high naturalness</span> and <span class="geon-ref">low noise</span> levels create a peaceful retreat with <span class="geon-ref">high safety</span>. The centrepiece is the <span class="geon-ref">Major Oak (800+ years old)</span>, accessible via an <span class="geon-ref">extensive pedestrian trail network</span>. Visit in <span class="geon-ref">summer</span> for the best weather, <span class="geon-ref">April-June for the dawn chorus</span>, or <span class="geon-ref">autumn for spectacular leaf colours</span>. Park at the <span class="geon-ref">visitor centre</span> near <span class="geon-ref">Edwinstowe village</span>.',
-      fields: 12,
-      hallucinations: 0
-    }
-  }
-];
 
 // ── Helpers ───────────────────────────────────────────────────────────────
 
@@ -298,7 +80,7 @@ function selectPlace(idx) {
   });
 
   // Pan map
-  demoMap.flyTo([place.lat, place.lon], place.name === 'Sherwood Forest' ? 12 : 15, { duration: 0.8, animate: !still });
+  demoMap.flyTo([place.lat, place.lon], place.zoom, { duration: 0.8, animate: !still });
 
   // Cascade panel updates with flash animation
   const delays = [0, 150, 300, 450];
@@ -329,7 +111,7 @@ function updateGeojsonPanel(place) {
 
 function updateLlmPanel(place) {
   const llm = place.llm;
-  document.getElementById('llmFieldsBadge').textContent = `${llm.fields} fields used`;
+  document.getElementById('llmFieldsBadge').textContent = '';
   document.getElementById('llmOutput').innerHTML = `
     <div class="llm-prompt">
       <strong>Prompt</strong>
@@ -337,7 +119,7 @@ function updateLlmPanel(place) {
     </div>
     <div class="llm-response">${llm.response}</div>
     <div class="llm-grounding">
-      An example answer. The <span class="geon-ref">highlighted</span> terms come from the GEON file.
+      Written by a language model from this file alone. The <span class="geon-ref">highlighted</span> terms come from the file.
     </div>
   `;
 }
@@ -371,7 +153,6 @@ const heroMarker = L.circleMarker([0, 0], {
 let heroIndex = 0;
 let heroTypingDetails = { timeout: null, interval: null, cycleTimeout: null };
 
-// NOTE: HERO_PLACES is now loaded from hero-data.js
 
 // --- Improved HTML Typing for Syntax Highlighting ---
 
@@ -430,7 +211,7 @@ function typeHeroHtml(html, elementId, speed = 10) {
 
 function runHeroCycle() {
   if (typeof HERO_PLACES === 'undefined' || HERO_PLACES.length === 0) {
-    console.warn('HERO_PLACES not found or empty.');
+    console.warn('No places were loaded.');
     return;
   }
 

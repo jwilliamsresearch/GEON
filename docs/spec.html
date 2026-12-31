@@ -102,17 +102,19 @@
 <p>Version 0.1.1 is an editorial revision. It explains the format more fully and says what the reference libraries do in edge cases. No field, value or rule has changed, and every valid 0.1.0 document is a valid 0.1.1 document. See <a href="#appendix-c-changes">Changes</a>.</p>
 <h2 id="1-introduction">1. Introduction</h2>
 <p>GEON is a plain text format for describing places. It records what a place is called, what it is for, how it feels, what is around it and how it changes, next to where it is. People can write it by hand, and language models can read it without decoding long lists of coordinates.</p>
-<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
+<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Old Market Square, Nottingham</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9534, -1.1499</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.95337, -1.15016</span>
 <span class="geon-section">PURPOSE:</span>
-<span class="geon-list">  - civic gathering</span>
-<span class="geon-list">  - events and festivals</span>
+<span class="geon-list">  - public square</span>
 <span class="geon-section">EXPERIENCE:</span>
-  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
-  <span class="geon-key">noise_level:</span> <span class="geon-value">moderate</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">low (54% of the ground within 150m is under buildings)</span>
+  <span class="geon-key">permeability:</span> <span class="geon-value">high (10.6 street and path junctions per hectare within 250m)</span>
 <span class="geon-section">ADJACENCIES:</span>
-<span class="geon-list">  - Council House (immediate east)</span></code></pre>
+<span class="geon-list">  - Council House (40m east)</span>
+<span class="geon-list">  - St Peter with St James Church (120m southeast)</span>
+<span class="geon-list">  - Theatre Royal (200m north)</span>
+<span class="geon-list">  - Royal Concert Hall (240m northwest)</span></code></pre>
 <h3 id="11-design-principles">1.1 Design principles</h3>
 <ol>
 <li><strong>Semantic richness over geometric precision.</strong> A few metres of uncertainty is acceptable when the description is good.</li>
@@ -128,9 +130,9 @@
 <h2 id="2-document-structure">2. Document structure</h2>
 <h3 id="21-a-minimal-document">2.1 A minimal document</h3>
 <p>A document describes one place. It must have a name, a type and a location. Everything else is optional.</p>
-<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Victoria Park</span>
+<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Old Market Square, Nottingham</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9564, -1.1389</span></code></pre>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.95337, -1.15016</span></code></pre>
 <h3 id="22-core-fields">2.2 Core fields</h3>
 <p>Field names are written in capitals and are case-sensitive.</p>
 <h4 id="221-identity">2.2.1 Identity</h4>
@@ -188,12 +190,12 @@
 <tr>
 <td><code>ELEVATION</code></td>
 <td>Optional</td>
-<td>A value with its unit, such as <code>142m above sea level</code></td>
+<td>A value with its unit, such as <code>15m above sea level</code></td>
 </tr>
 <tr>
 <td><code>AREA</code></td>
 <td>Optional</td>
-<td>A value with its unit, such as <code>4200 sqm</code></td>
+<td>A value with its unit, such as <code>5600 sqm</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -461,7 +463,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>A value may carry a note in brackets, and may differ by time:</p>
+<p>A value may carry a note in brackets, and may differ by time. These lines show the syntax and do not describe a real place:</p>
 <pre tabindex="0"><code><span class="geon-section">EXPERIENCE:</span>
   <span class="geon-key">noise_level:</span> <span class="geon-value">loud (market days), quiet (Sundays)</span>
   <span class="geon-key">sense_of_safety:</span> <span class="geon-value">safe (daytime), neutral (after dark)</span></code></pre>
@@ -514,15 +516,20 @@
 <h2 id="4-relationships">4. Relationships</h2>
 <h3 id="41-nested-places">4.1 Nested places</h3>
 <p><code>CONTAINS</code> holds complete places, each starting with <code>- PLACE:</code>. Their own fields line up under the word <code>PLACE</code>. Nesting may go as deep as needed.</p>
-<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Bullring Markets</span>
+<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Bull Ring Markets, Birmingham</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4761, -1.8946</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.47607, -1.89467</span>
 <span class="geon-section">CONTAINS:</span>
-  - <span class="geon-key">PLACE:</span> <span class="geon-value">Rag Market</span>
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">The Ring Open Market</span>
+    <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.47636, -1.89322</span>
+    <span class="geon-key">AREA:</span> <span class="geon-value">1800 sqm</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">market trading</span>
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Rag Market</span>
     <span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
-    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4762, -1.8941</span>
-    <span class="geon-section">PURPOSE:</span>
-<span class="geon-list">      - retail (clothing, textiles, household)</span></code></pre>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.47614, -1.89416</span>
+    <span class="geon-key">AREA:</span> <span class="geon-value">4900 sqm</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">market trading</span></code></pre>
 <p>A nested place should meet the same requirements as any other, and validators check it the same way. To point to a parent without nesting, use <code>PART_OF</code>.</p>
 <h3 id="42-neighbours-and-views">4.2 Neighbours and views</h3>
 <p>Write <code>ADJACENCIES</code> and <code>VIEWSHEDS</code> as a name followed by a note in brackets: <code>St Martin's Church (130m northeast)</code>. This states the relationship outright, so a reader does not have to work it out from geometry.</p>
@@ -568,7 +575,7 @@
 <li>Ask for GEON back when you want a proposal that a person can read and edit, then validate it.</li>
 <li>Treat what a model writes as a suggestion. Record it in <code>SOURCE</code> and lower its <code>CONFIDENCE</code>.</li>
 </ul>
-<p>In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON. It has not yet been measured whether models reason better with it.</p>
+<p>In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The <a href="https://jameswil.com/geon/geojson.html">comparison page</a> measures the real examples. It has not yet been measured whether models reason better with it.</p>
 <h2 id="7-validation">7. Validation</h2>
 <div class="scroll"><table>
 <thead>
@@ -642,122 +649,65 @@
 </tbody>
 </table></div>
 <pre tabindex="0"><code><span class="geon-section">HISTORY:</span>
-  - <span class="geon-key">year:</span> <span class="geon-value">1166</span>
-    <span class="geon-key">event:</span> <span class="geon-value">market charter granted</span></code></pre>
+  - <span class="geon-key">year:</span> <span class="geon-value">1973</span>
+    <span class="geon-key">event:</span> <span class="geon-value">opened</span>
+  - <span class="geon-key">year:</span> <span class="geon-value">2007</span>
+    <span class="geon-key">event:</span> <span class="geon-value">listed as a World Heritage Site</span></code></pre>
 <p>You may add fields of your own. Write the name in capitals with underscores, and choose one that is unlikely to clash with a later version.</p>
 <h2 id="appendix-a-a-full-example">Appendix A. A full example</h2>
-<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Bullring Markets</span>
+<pre tabindex="0"><code><span class="geon-key">PLACE:</span> <span class="geon-value">Bull Ring Markets, Birmingham</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
 <span class="geon-key">ID:</span> <span class="geon-value">osm:way/191725370</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4761, -1.8946</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.47607, -1.89467</span>
 <span class="geon-section">BOUNDARY:</span>
-<span class="geon-list">  - 52.4761, -1.8961</span>
-<span class="geon-list">  - 52.4755, -1.8955</span>
-<span class="geon-list">  - 52.4754, -1.8953</span>
-<span class="geon-list">  - 52.4756, -1.8947</span>
-<span class="geon-list">  - 52.4763, -1.8928</span>
-<span class="geon-list">  - 52.4765, -1.8929</span>
-<span class="geon-list">  - 52.4766, -1.8934</span>
-<span class="geon-list">  - 52.4764, -1.8959</span>
-<span class="geon-list">  - 52.4761, -1.8961</span>
+<span class="geon-list">  - 52.47542, -1.89536</span>
+<span class="geon-list">  - 52.47546, -1.89552</span>
+<span class="geon-list">  - 52.47614, -1.89607</span>
+<span class="geon-list">  - 52.47633, -1.89611</span>
+<span class="geon-list">  - 52.47658, -1.89339</span>
+<span class="geon-list">  - 52.47651, -1.89289</span>
+<span class="geon-list">  - 52.47628, -1.89280</span>
+<span class="geon-list">  - 52.47556, -1.89466</span>
+<span class="geon-list">  - 52.47542, -1.89536</span>
 <span class="geon-key">AREA:</span> <span class="geon-value">17000 sqm</span>
-<span class="geon-key">ELEVATION:</span> <span class="geon-value">142m above sea level</span>
-
 <span class="geon-section">PURPOSE:</span>
-<span class="geon-list">  - retail (fresh food, flowers, clothing)</span>
-<span class="geon-list">  - social gathering</span>
-<span class="geon-list">  - cultural heritage (market tradition since 1166)</span>
-<span class="geon-list">  - circulation (pedestrian link)</span>
-
+<span class="geon-list">  - market trading</span>
+<span class="geon-list">  - retail</span>
 <span class="geon-section">EXPERIENCE:</span>
-  <span class="geon-key">openness:</span> <span class="geon-value">medium</span>
-  <span class="geon-key">enclosure:</span> <span class="geon-value">medium-high (surrounding buildings)</span>
-  <span class="geon-key">activity_density:</span> <span class="geon-value">busy (weekdays), crowded (weekends)</span>
-  <span class="geon-key">noise_level:</span> <span class="geon-value">loud</span>
-  <span class="geon-key">visual_complexity:</span> <span class="geon-value">very_complex (stalls, signage, products)</span>
-  <span class="geon-key">sense_of_safety:</span> <span class="geon-value">safe (daytime), neutral (evening)</span>
-  <span class="geon-key">social_diversity:</span> <span class="geon-value">very_high</span>
-
-<span class="geon-section">CHARACTER:</span>
-<span class="geon-list">  - vibrant (energetic street market atmosphere)</span>
-<span class="geon-list">  - diverse (multicultural vendors and shoppers)</span>
-<span class="geon-list">  - authentic (working market, not tourist recreation)</span>
-<span class="geon-list">  - gritty (worn surfaces, informal trade)</span>
-
+  <span class="geon-key">openness:</span> <span class="geon-value">low (50% of the ground within 150m is under buildings)</span>
+  <span class="geon-key">permeability:</span> <span class="geon-value">high (9.5 street and path junctions per hectare within 250m)</span>
 <span class="geon-section">ADJACENCIES:</span>
-<span class="geon-list">  - Bullring Shopping Centre (immediate north)</span>
-<span class="geon-list">  - St Martin's Church (130m northeast)</span>
-<span class="geon-list">  - Moor Street Station (350m northeast)</span>
-<span class="geon-list">  - Smithfield site (south)</span>
-
+<span class="geon-list">  - St Martins (40m northeast)</span>
+<span class="geon-list">  - The Old Repertory Theatre (150m west)</span>
+<span class="geon-list">  - Back To Backs (170m southwest)</span>
+<span class="geon-list">  - The Rotunda (210m north)</span>
 <span class="geon-section">CONNECTIVITY:</span>
-  <span class="geon-key">pedestrian_entries:</span> <span class="geon-value">4 (north, south, east, west)</span>
-  <span class="geon-key">vehicular_access:</span> <span class="geon-value">service only (05:00-11:00)</span>
-  <span class="geon-key">cycling:</span> <span class="geon-value">Rea Valley Route (via Digbeth)</span>
-
+  <span class="geon-key">nearest_station:</span> <span class="geon-value">Birmingham New Street (230m)</span>
+  <span class="geon-key">nearest_tram_stop:</span> <span class="geon-value">Grand Central (330m)</span>
+  <span class="geon-key">nearest_bus_station:</span> <span class="geon-value">Birmingham Coach Station (310m)</span>
 <span class="geon-section">CONTAINS:</span>
-  - <span class="geon-key">PLACE:</span> <span class="geon-value">Outdoor Market</span>
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">The Ring Open Market</span>
     <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4764, -1.8932</span>
-    <span class="geon-key">PURPOSE:</span> <span class="geon-value">retail (fresh produce, flowers)</span>
-    <span class="geon-section">TEMPORAL:</span>
-      <span class="geon-key">trading_days:</span> <span class="geon-value">Tuesday, Thursday, Friday, Saturday</span>
-      <span class="geon-key">trading_hours:</span> <span class="geon-value">09:00-17:00</span>
-
-  - <span class="geon-key">PLACE:</span> <span class="geon-value">Rag Market</span>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.47636, -1.89322</span>
+    <span class="geon-key">AREA:</span> <span class="geon-value">1800 sqm</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">market trading</span>
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Rag Market</span>
     <span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
-    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.4762, -1.8941</span>
-    <span class="geon-key">PURPOSE:</span> <span class="geon-value">retail (clothing, textiles, household)</span>
-    <span class="geon-section">TEMPORAL:</span>
-      <span class="geon-key">trading_days:</span> <span class="geon-value">Tuesday, Thursday, Friday, Saturday</span>
-      <span class="geon-key">trading_hours:</span> <span class="geon-value">09:00-17:00</span>
-
-<span class="geon-key">PART_OF:</span> <span class="geon-value">Digbeth and Eastside</span>
-
-<span class="geon-section">VIEWSHEDS:</span>
-<span class="geon-list">  - St Martin's Church spire (prominent, 130m northeast)</span>
-<span class="geon-list">  - Rotunda (visible, 250m north)</span>
-<span class="geon-list">  - Selfridges building (240m northeast, iconic facade)</span>
-
-<span class="geon-section">TEMPORAL:</span>
-  <span class="geon-key">weekday_footfall:</span> <span class="geon-value">5000-8000 people/hour (Thursday peak)</span>
-  <span class="geon-key">weekend_footfall:</span> <span class="geon-value">8000-12000 people/hour (Saturday peak)</span>
-  <span class="geon-key">seasonal_variation:</span> <span class="geon-value">+30% December (Christmas), -20% January</span>
-  <span class="geon-key">event_schedule:</span> <span class="geon-value">none (regular trading only)</span>
-
-<span class="geon-section">BUILT_FORM:</span>
-  <span class="geon-key">market_hall_height:</span> <span class="geon-value">2 stories</span>
-  <span class="geon-key">stall_configuration:</span> <span class="geon-value">modular (2m x 2m typical)</span>
-  <span class="geon-key">canopy:</span> <span class="geon-value">metal frame with fabric (outdoor market)</span>
-  <span class="geon-key">materials:</span> <span class="geon-value">brick (hall), steel and fabric (outdoor), asphalt (ground)</span>
-  <span class="geon-key">condition:</span> <span class="geon-value">fair (worn, functional, some weathering)</span>
-
-<span class="geon-section">INFRASTRUCTURE:</span>
-  <span class="geon-key">utilities:</span> <span class="geon-value">electricity (stalls), water (limited), drainage</span>
-  <span class="geon-key">waste_management:</span> <span class="geon-value">commercial collection (daily)</span>
-  <span class="geon-key">digital:</span> <span class="geon-value">mobile coverage (good), limited public WiFi</span>
-
-<span class="geon-section">DEMOGRAPHICS:</span>
-  <span class="geon-key">vendor_count:</span> <span class="geon-value">~120 (variable)</span>
-  <span class="geon-key">visitor_demographics:</span> <span class="geon-value">diverse (age, ethnicity, socioeconomic)</span>
-  <span class="geon-key">catchment:</span> <span class="geon-value">Birmingham city region + tourist visitors</span>
-
-<span class="geon-section">ECONOMY:</span>
-  <span class="geon-key">stall_rents:</span> <span class="geon-value">50-150 per day (estimated, varies by location)</span>
-  <span class="geon-key">employment:</span> <span class="geon-value">~200 traders + support staff</span>
-
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.47614, -1.89416</span>
+    <span class="geon-key">AREA:</span> <span class="geon-value">4900 sqm</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">market trading</span>
+  - <span class="geon-key">PLACE:</span> <span class="geon-value">Birmingham Indoor Market</span>
+    <span class="geon-key">TYPE:</span> <span class="geon-value">building</span>
+    <span class="geon-key">LOCATION:</span> <span class="geon-coord">52.47595, -1.89539</span>
+    <span class="geon-key">AREA:</span> <span class="geon-value">7000 sqm</span>
+    <span class="geon-key">PURPOSE:</span> <span class="geon-value">market trading</span>
 <span class="geon-section">SOURCE:</span>
-<span class="geon-list">  - OpenStreetMap (2026-12)</span>
-<span class="geon-list">  - Illustrative values, written to show the format (not surveyed)</span>
-
+<span class="geon-list">  - OpenStreetMap contributors (way/191725370, way/28695995, way/23975772), ODbL</span>
 <span class="geon-section">CONFIDENCE:</span>
-  <span class="geon-key">geometry:</span> <span class="geon-value">high (OpenStreetMap building outlines)</span>
-  <span class="geon-key">footfall:</span> <span class="geon-value">low (illustrative figures)</span>
-  <span class="geon-key">experience_qualities:</span> <span class="geon-value">low (illustrative)</span>
-  <span class="geon-key">economic_data:</span> <span class="geon-value">low (illustrative figures)</span>
-
-<span class="geon-key">UPDATED:</span> <span class="geon-value">2026-12-31T12:00:00Z</span></code></pre>
-<p>The outline and distances are drawn from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © OpenStreetMap contributors. Everything else, including how the place feels, its footfall and its rents, is made up to show the format and is not a survey of the real markets.</p>
+  <span class="geon-key">geometry:</span> <span class="geon-value">high (mapped outline, simplified)</span>
+  <span class="geon-key">experience:</span> <span class="geon-value">medium (calculated from the map, not observed)</span>
+<span class="geon-key">UPDATED:</span> <span class="geon-value">2026-12-31</span></code></pre>
+<p>Everything in this example comes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © OpenStreetMap contributors, or is calculated from it. More are on the <a href="https://jameswil.com/geon/examples.html">examples page</a>.</p>
 <h2 id="appendix-b-reference-libraries">Appendix B. Reference libraries</h2>
 <div class="scroll"><table>
 <thead>
@@ -809,7 +759,7 @@
 <li>Described indentation, comments, unknown fields and files with several places.</li>
 <li>Set out how conversion to and from GeoJSON works.</li>
 <li>Listed what each library supports.</li>
-<li>Redrew the full example from OpenStreetMap, and brought its values onto the scales.</li>
+<li>Replaced every example with a real place, built from OpenStreetMap and Wikidata.</li>
 <li>Made no change to fields, vocabularies or validation rules.</li>
 </ul>
 <h3 id="010-february-2026">0.1.0, February 2026</h3>

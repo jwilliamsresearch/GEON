@@ -1,13 +1,54 @@
 PLACE: Sydney Opera House
 TYPE: building
-LOCATION: -33.8568, 151.2153
-PART_OF: Bennelong Point, Sydney
+ID: osm:relation/9596872
+LOCATION: -33.85711, 151.21512
+BOUNDARY:
+  - -33.85793, 151.21533
+  - -33.85775, 151.21443
+  - -33.85683, 151.21469
+  - -33.85652, 151.21471
+  - -33.85651, 151.21466
+  - -33.85633, 151.21475
+  - -33.85636, 151.21529
+  - -33.85666, 151.21530
+  - -33.85650, 151.21551
+  - -33.85663, 151.21589
+  - -33.85775, 151.21550
+  - -33.85773, 151.21540
+  - -33.85793, 151.21533
+AREA: 16000 sqm
+ELEVATION: 15m above sea level
 PURPOSE:
-  - performing arts centre
+  - performing arts
   - tourism
-BUILT_FORM:
-  architect: Jørn Utzon
-  roof: shell-like structure
+EXPERIENCE:
+  openness: very_high (1% of the ground within 150m is under buildings or trees)
+  permeability: high (6.4 street and path junctions per hectare within 250m)
 CHARACTER:
-  - waterfront setting
-  - icon of Australia
+  - expressionist architecture
+  - listed as World Heritage Site
+  - listed on the Australian National Heritage List
+  - listed as Heritage Act — State Heritage Register
+ADJACENCIES:
+  - Government House (220m south)
+  - Cadman's Cottage (500m west)
+  - Museum of Contemporary Art (550m southwest)
+  - Royal Botanic Garden (560m south)
+CONNECTIVITY:
+  nearest_station: Circular Quay (530m)
+  wheelchair_access: yes
+PART_OF: City of Sydney
+TEMPORAL:
+  visitors: 10,900,000 in 2026
+LIFESPAN:
+  opened: 1973
+BUILT_FORM:
+  architect: Jørn Utzon, Peter Hall
+  materials: concrete
+SOURCE:
+  - OpenStreetMap contributors (relation/9596872), ODbL
+  - Wikidata (Q45178), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

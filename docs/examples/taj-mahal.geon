@@ -1,14 +1,42 @@
 PLACE: Taj Mahal
 TYPE: landmark
-LOCATION: 27.1751, 78.0421
-PART_OF: Agra, India
+ID: osm:way/375257537
+LOCATION: 27.17501, 78.04210
+BOUNDARY:
+  - 27.17548, 78.04259
+  - 27.17456, 78.04262
+  - 27.17454, 78.04159
+  - 27.17548, 78.04158
+  - 27.17548, 78.04259
+AREA: 9500 sqm
 PURPOSE:
-  - mausoleum
   - tourism
-BUILT_FORM:
-  materials: white marble
-  style: Mughal architecture
+  - mausoleum
+EXPERIENCE:
+  openness: very_high (4% of the ground within 150m is under buildings)
+  permeability: low (1.2 street and path junctions per hectare within 250m)
 CHARACTER:
-  - UNESCO World Heritage Site
-  - Symbol of love
-  - symmetrical
+  - Islamic architecture
+  - architecture of Iran
+  - Mughal architecture
+  - listed as Monument of National Importance
+  - listed as World Heritage Site
+CONNECTIVITY:
+  nearest_station: Taj Mahal (910m)
+  wheelchair_access: yes
+PART_OF: Agra
+TEMPORAL:
+  visitors: 6,532,366 in 2018
+LIFESPAN:
+  established: 1631
+  opened: 1653
+BUILT_FORM:
+  architect: Ahmad Lahori
+  materials: marble
+SOURCE:
+  - OpenStreetMap contributors (way/375257537), ODbL
+  - Wikidata (Q9141), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

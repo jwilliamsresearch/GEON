@@ -14,17 +14,19 @@ Version 0.1.1 is an editorial revision. It explains the format more fully and sa
 GEON is a plain text format for describing places. It records what a place is called, what it is for, how it feels, what is around it and how it changes, next to where it is. People can write it by hand, and language models can read it without decoding long lists of coordinates.
 
 ```geon
-PLACE: Nottingham Market Square
+PLACE: Old Market Square, Nottingham
 TYPE: public_space
-LOCATION: 52.9534, -1.1499
+LOCATION: 52.95337, -1.15016
 PURPOSE:
-  - civic gathering
-  - events and festivals
+  - public square
 EXPERIENCE:
-  openness: high
-  noise_level: moderate
+  openness: low (54% of the ground within 150m is under buildings)
+  permeability: high (10.6 street and path junctions per hectare within 250m)
 ADJACENCIES:
-  - Council House (immediate east)
+  - Council House (40m east)
+  - St Peter with St James Church (120m southeast)
+  - Theatre Royal (200m north)
+  - Royal Concert Hall (240m northwest)
 ```
 
 ### 1.1 Design principles
@@ -48,9 +50,9 @@ ADJACENCIES:
 A document describes one place. It must have a name, a type and a location. Everything else is optional.
 
 ```geon
-PLACE: Victoria Park
+PLACE: Old Market Square, Nottingham
 TYPE: public_space
-LOCATION: 52.9564, -1.1389
+LOCATION: 52.95337, -1.15016
 ```
 
 ### 2.2 Core fields
@@ -72,8 +74,8 @@ Field names are written in capitals and are case-sensitive.
 | `LOCATION` | Required | Latitude, then longitude, in decimal degrees (WGS84) |
 | `BOUNDARY` | Optional | A list of coordinates. The last should repeat the first, to close the shape |
 | `EXTENT` | Optional | A bounding box: north, south, east, west |
-| `ELEVATION` | Optional | A value with its unit, such as `142m above sea level` |
-| `AREA` | Optional | A value with its unit, such as `4200 sqm` |
+| `ELEVATION` | Optional | A value with its unit, such as `15m above sea level` |
+| `AREA` | Optional | A value with its unit, such as `5600 sqm` |
 
 GEON puts latitude first. GeoJSON puts longitude first. Converters must swap them.
 
@@ -163,7 +165,7 @@ There are thirteen qualities, each with a five-point scale running from left to 
 | `pace` | `very_slow`, `slow`, `moderate`, `fast`, `very_fast` |
 | `temporal_stability` | `very_transient`, `transient`, `stable`, `permanent`, `very_permanent` |
 
-A value may carry a note in brackets, and may differ by time:
+A value may carry a note in brackets, and may differ by time. These lines show the syntax and do not describe a real place:
 
 ```geon
 EXPERIENCE:
@@ -197,15 +199,20 @@ These are suggestions. `PURPOSE` accepts any text, so `retail (fresh food, flowe
 `CONTAINS` holds complete places, each starting with `- PLACE:`. Their own fields line up under the word `PLACE`. Nesting may go as deep as needed.
 
 ```geon
-PLACE: Birmingham Bullring Markets
+PLACE: Bull Ring Markets, Birmingham
 TYPE: public_space
-LOCATION: 52.4761, -1.8946
+LOCATION: 52.47607, -1.89467
 CONTAINS:
-  - PLACE: Rag Market
+  - PLACE: The Ring Open Market
+    TYPE: public_space
+    LOCATION: 52.47636, -1.89322
+    AREA: 1800 sqm
+    PURPOSE: market trading
+  - PLACE: Birmingham Rag Market
     TYPE: building
-    LOCATION: 52.4762, -1.8941
-    PURPOSE:
-      - retail (clothing, textiles, household)
+    LOCATION: 52.47614, -1.89416
+    AREA: 4900 sqm
+    PURPOSE: market trading
 ```
 
 A nested place should meet the same requirements as any other, and validators check it the same way. To point to a parent without nesting, use `PART_OF`.
@@ -239,7 +246,7 @@ GeoJSON rarely says how a place feels, so a converted document needs a person to
 - Ask for GEON back when you want a proposal that a person can read and edit, then validate it.
 - Treat what a model writes as a suggestion. Record it in `SOURCE` and lower its `CONFIDENCE`.
 
-In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON. It has not yet been measured whether models reason better with it.
+In the evaluation published with version 0.1.0, GEON used 20% fewer tokens than equivalent GeoJSON laid out in the usual way, for one test document. GeoJSON on one line can be smaller. The [comparison page](https://jameswil.com/geon/geojson.html) measures the real examples. It has not yet been measured whether models reason better with it.
 
 ## 7. Validation
 
@@ -293,8 +300,10 @@ A reader must accept fields it does not recognise, and should keep them when it 
 
 ```geon
 HISTORY:
-  - year: 1166
-    event: market charter granted
+  - year: 1973
+    event: opened
+  - year: 2007
+    event: listed as a World Heritage Site
 ```
 
 You may add fields of your own. Write the name in capitals with underscores, and choose one that is unlikely to clash with a later version.
@@ -302,120 +311,61 @@ You may add fields of your own. Write the name in capitals with underscores, and
 ## Appendix A. A full example
 
 ```geon
-PLACE: Birmingham Bullring Markets
+PLACE: Bull Ring Markets, Birmingham
 TYPE: public_space
 ID: osm:way/191725370
-LOCATION: 52.4761, -1.8946
+LOCATION: 52.47607, -1.89467
 BOUNDARY:
-  - 52.4761, -1.8961
-  - 52.4755, -1.8955
-  - 52.4754, -1.8953
-  - 52.4756, -1.8947
-  - 52.4763, -1.8928
-  - 52.4765, -1.8929
-  - 52.4766, -1.8934
-  - 52.4764, -1.8959
-  - 52.4761, -1.8961
+  - 52.47542, -1.89536
+  - 52.47546, -1.89552
+  - 52.47614, -1.89607
+  - 52.47633, -1.89611
+  - 52.47658, -1.89339
+  - 52.47651, -1.89289
+  - 52.47628, -1.89280
+  - 52.47556, -1.89466
+  - 52.47542, -1.89536
 AREA: 17000 sqm
-ELEVATION: 142m above sea level
-
 PURPOSE:
-  - retail (fresh food, flowers, clothing)
-  - social gathering
-  - cultural heritage (market tradition since 1166)
-  - circulation (pedestrian link)
-
+  - market trading
+  - retail
 EXPERIENCE:
-  openness: medium
-  enclosure: medium-high (surrounding buildings)
-  activity_density: busy (weekdays), crowded (weekends)
-  noise_level: loud
-  visual_complexity: very_complex (stalls, signage, products)
-  sense_of_safety: safe (daytime), neutral (evening)
-  social_diversity: very_high
-
-CHARACTER:
-  - vibrant (energetic street market atmosphere)
-  - diverse (multicultural vendors and shoppers)
-  - authentic (working market, not tourist recreation)
-  - gritty (worn surfaces, informal trade)
-
+  openness: low (50% of the ground within 150m is under buildings)
+  permeability: high (9.5 street and path junctions per hectare within 250m)
 ADJACENCIES:
-  - Bullring Shopping Centre (immediate north)
-  - St Martin's Church (130m northeast)
-  - Moor Street Station (350m northeast)
-  - Smithfield site (south)
-
+  - St Martins (40m northeast)
+  - The Old Repertory Theatre (150m west)
+  - Back To Backs (170m southwest)
+  - The Rotunda (210m north)
 CONNECTIVITY:
-  pedestrian_entries: 4 (north, south, east, west)
-  vehicular_access: service only (05:00-11:00)
-  cycling: Rea Valley Route (via Digbeth)
-
+  nearest_station: Birmingham New Street (230m)
+  nearest_tram_stop: Grand Central (330m)
+  nearest_bus_station: Birmingham Coach Station (310m)
 CONTAINS:
-  - PLACE: Outdoor Market
+  - PLACE: The Ring Open Market
     TYPE: public_space
-    LOCATION: 52.4764, -1.8932
-    PURPOSE: retail (fresh produce, flowers)
-    TEMPORAL:
-      trading_days: Tuesday, Thursday, Friday, Saturday
-      trading_hours: 09:00-17:00
-
-  - PLACE: Rag Market
+    LOCATION: 52.47636, -1.89322
+    AREA: 1800 sqm
+    PURPOSE: market trading
+  - PLACE: Birmingham Rag Market
     TYPE: building
-    LOCATION: 52.4762, -1.8941
-    PURPOSE: retail (clothing, textiles, household)
-    TEMPORAL:
-      trading_days: Tuesday, Thursday, Friday, Saturday
-      trading_hours: 09:00-17:00
-
-PART_OF: Digbeth and Eastside
-
-VIEWSHEDS:
-  - St Martin's Church spire (prominent, 130m northeast)
-  - Rotunda (visible, 250m north)
-  - Selfridges building (240m northeast, iconic facade)
-
-TEMPORAL:
-  weekday_footfall: 5000-8000 people/hour (Thursday peak)
-  weekend_footfall: 8000-12000 people/hour (Saturday peak)
-  seasonal_variation: +30% December (Christmas), -20% January
-  event_schedule: none (regular trading only)
-
-BUILT_FORM:
-  market_hall_height: 2 stories
-  stall_configuration: modular (2m x 2m typical)
-  canopy: metal frame with fabric (outdoor market)
-  materials: brick (hall), steel and fabric (outdoor), asphalt (ground)
-  condition: fair (worn, functional, some weathering)
-
-INFRASTRUCTURE:
-  utilities: electricity (stalls), water (limited), drainage
-  waste_management: commercial collection (daily)
-  digital: mobile coverage (good), limited public WiFi
-
-DEMOGRAPHICS:
-  vendor_count: ~120 (variable)
-  visitor_demographics: diverse (age, ethnicity, socioeconomic)
-  catchment: Birmingham city region + tourist visitors
-
-ECONOMY:
-  stall_rents: 50-150 per day (estimated, varies by location)
-  employment: ~200 traders + support staff
-
+    LOCATION: 52.47614, -1.89416
+    AREA: 4900 sqm
+    PURPOSE: market trading
+  - PLACE: Birmingham Indoor Market
+    TYPE: building
+    LOCATION: 52.47595, -1.89539
+    AREA: 7000 sqm
+    PURPOSE: market trading
 SOURCE:
-  - OpenStreetMap (2026-12)
-  - Illustrative values, written to show the format (not surveyed)
-
+  - OpenStreetMap contributors (way/191725370, way/28695995, way/23975772), ODbL
 CONFIDENCE:
-  geometry: high (OpenStreetMap building outlines)
-  footfall: low (illustrative figures)
-  experience_qualities: low (illustrative)
-  economic_data: low (illustrative figures)
-
-UPDATED: 2026-12-31T12:00:00Z
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31
 ```
 
-The outline and distances are drawn from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. Everything else, including how the place feels, its footfall and its rents, is made up to show the format and is not a survey of the real markets.
+Everything in this example comes from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, or is calculated from it. More are on the [examples page](https://jameswil.com/geon/examples.html).
 
 ## Appendix B. Reference libraries
 
@@ -437,7 +387,7 @@ Known limits: when writing a document out, the libraries keep only the main fiel
 - Described indentation, comments, unknown fields and files with several places.
 - Set out how conversion to and from GeoJSON works.
 - Listed what each library supports.
-- Redrew the full example from OpenStreetMap, and brought its values onto the scales.
+- Replaced every example with a real place, built from OpenStreetMap and Wikidata.
 - Made no change to fields, vocabularies or validation rules.
 
 ### 0.1.0, February 2026

@@ -1,14 +1,42 @@
 PLACE: Central Park
 TYPE: public_space
-LOCATION: 40.7829, -73.9654
-PART_OF: Manhattan, New York City
-AREA: 3.41 km²
+ID: osm:way/427818536
+LOCATION: 40.78249, -73.96555
+BOUNDARY:
+  - 40.80031, -73.95770
+  - 40.79659, -73.94961
+  - 40.76473, -73.97371
+  - 40.76846, -73.98141
+  - 40.80031, -73.95770
+AREA: 3.40 km²
 PURPOSE:
-  - urban park
   - recreation
+EXPERIENCE:
+  openness: high (16% of the ground within 150m is under buildings or trees)
+  permeability: medium (3.6 street and path junctions per hectare within 250m)
 CHARACTER:
-  - Bethesda Terrace
-  - lung of the city
-ECOLOGY:
-  habitat_type: constructed nature
-  biodiversity: diverse
+  - listed as National Register of Historic Places listed place
+  - listed as Tentative World Heritage Site
+  - listed as New York City Landmark
+ADJACENCIES:
+  - Payne Whitney House (40m south)
+  - Congregation Sherith Israel (40m southwest)
+  - The Jewish Museum (40m northeast)
+  - Neue Galerie New York (50m east)
+CONNECTIVITY:
+  nearest_station: 96th Street (20m)
+  wheelchair_access: yes
+PART_OF: Manhattan
+TEMPORAL:
+  opening_hours: 06:00-01:00
+LIFESPAN:
+  established: 1856
+BUILT_FORM:
+  architect: Frederick Law Olmsted, Calvert Vaux
+SOURCE:
+  - OpenStreetMap contributors (way/427818536), ODbL
+  - Wikidata (Q160409), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

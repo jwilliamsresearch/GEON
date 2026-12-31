@@ -4,49 +4,15 @@
     <div class="wrap">
       <section class="wide">
         <h2>The same place, twice</h2>
-        <p>Both hold the same facts about Nottingham's Market Square.</p>
+        <p>Both hold the same facts about Old Market Square in Nottingham, taken from OpenStreetMap.</p>
         <div class="pair">
-          <div class="panel"><header>GEON <span>{{tokens:geon}} tokens</span></header><pre tabindex="0">{{geon:PLACE: Nottingham Market Square
-TYPE: public_space
-LOCATION: 52.9534, -1.1499
-PURPOSE:
-  - civic gathering
-  - events and festivals
-EXPERIENCE:
-  openness: high
-  noise_level: moderate
-ADJACENCIES:
-  - Council House (immediate east)}}</pre></div>
-          <div class="panel"><header>GeoJSON <span>{{tokens:pretty}} tokens, or {{tokens:compact}} on one line</span></header><pre tabindex="0">{
-  "type": "Feature",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -1.1499,
-      52.9534
-    ]
-  },
-  "properties": {
-    "name": "Nottingham Market Square",
-    "geon_type": "public_space",
-    "purpose": [
-      "civic gathering",
-      "events and festivals"
-    ],
-    "experience": {
-      "openness": "high",
-      "noise_level": "moderate"
-    },
-    "adjacencies": [
-      "Council House (immediate east)"
-    ]
-  }
-}</pre></div>
+          <div class="panel"><header>GEON <span>{{tokens:geon}} tokens</span></header><pre tabindex="0">{{compare:geon}}</pre></div>
+          <div class="panel"><header>GeoJSON <span>{{tokens:pretty}} tokens, or {{tokens:compact}} on one line</span></header><pre tabindex="0">{{compare:geojson}}</pre></div>
         </div>
       </section>
       <section class="row" id="tokens">
         <h2>How many tokens</h2>
-        <div><p>In this example GEON takes {{tokens:geon}} tokens. GeoJSON takes {{tokens:pretty}} laid out in the usual way, and {{tokens:compact}} with every space and line break removed. Most of the saving is in brackets, quotes and indentation.</p><p>So if you only care about size, compact GeoJSON comes close. It is also hard for a person to read, and its property names mean whatever their author decided. Across the fuller comparison in <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>, GEON used 20% fewer tokens.</p><p>Counted with the <code>cl100k_base</code> tokeniser. Other models count a little differently.</p></div>
+        <div><p>It depends on how the GeoJSON is written. In this example GEON takes {{tokens:geon}} tokens, and GeoJSON takes {{tokens:pretty}} laid out in the usual way or {{tokens:compact}} on one line.</p><p>Across all {{saving:n}} <a href="examples.html">example places</a>, outlines included, GEON uses <strong>{{saving:pretty}}% fewer</strong> tokens than GeoJSON in the usual layout, and <strong>{{saving:more}}% more</strong> than GeoJSON on one line.</p><p>So size alone is not a reason to choose GEON. If tokens are all that matter, send compact GeoJSON. GEON is for when a person has to read, write or check the same file that the model sees. <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">The paper</a> found GEON 20% smaller than GeoJSON in the usual layout, on one test document.</p><p>Counted with the <code>cl100k_base</code> tokeniser. Other models count a little differently.</p></div>
       </section>
       <section class="row" id="differences">
         <h2>How they differ</h2>
@@ -69,7 +35,7 @@ ADJACENCIES:
         <div><p>The <a href="check.html">checker</a> turns GEON into GeoJSON in the browser, and the <a href="explore.html">Map Explorer</a> goes the other way. In Python:</p><pre class="block" tabindex="0">import json
 import geon
 
-place = geon.parse(open("square.geon").read())
+place = geon.parse(open("old-market-square-nottingham.geon").read())
 json.dump(geon.to_geojson(place), open("square.geojson", "w"))
 
 back = geon.from_geojson(json.load(open("square.geojson")))</pre><p>Going to GeoJSON leaves out nested places, views, lifespan and history. Coming back, the converter restores the name, type, location, boundary, purposes, experience and sources. Keep the GEON file as the original.</p></div>

@@ -1,10 +1,40 @@
 PLACE: Elizabeth Tower (Big Ben)
 TYPE: landmark
-LOCATION: 51.5007, -0.1246
-PART_OF: Palace of Westminster
-BUILT_FORM:
-  style: neo-gothic
+ID: osm:way/123557148
+LOCATION: 51.50070, -0.12457
+BOUNDARY:
+  - 51.50065, -0.12466
+  - 51.50077, -0.12466
+  - 51.50075, -0.12447
+  - 51.50063, -0.12449
+  - 51.50065, -0.12466
+AREA: 190 sqm
+ELEVATION: 17m above sea level
 PURPOSE:
-  - clock tower
-  - timekeeping
-  - symbol of London
+  - tourism
+EXPERIENCE:
+  openness: medium (32% of the ground within 150m is under buildings)
+  permeability: very_high (15.0 street and path junctions per hectare within 250m)
+CHARACTER:
+  - Gothic Revival style
+ADJACENCIES:
+  - Boudica (60m northeast)
+  - Westminster Hall (100m southwest)
+  - Palace of Westminster (140m south)
+  - Parliament Square (150m west)
+CONNECTIVITY:
+  nearest_station: Westminster (70m)
+PART_OF: City of Westminster
+LIFESPAN:
+  established: 1843
+BUILT_FORM:
+  architect: Augustus Pugin, Charles Barry
+  height: 96m
+  materials: Caen stone, limestone
+SOURCE:
+  - OpenStreetMap contributors (way/123557148), ODbL
+  - Wikidata (Q41225), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

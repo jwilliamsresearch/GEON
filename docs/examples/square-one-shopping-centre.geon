@@ -1,12 +1,43 @@
 PLACE: Square One Shopping Centre
 TYPE: building
-LOCATION: 43.5932, -79.6424
-PART_OF: Mississauga, Canada
+ID: osm:way/680646318
+LOCATION: 43.59276, -79.64322
+BOUNDARY:
+  - 43.59542, -79.64570
+  - 43.59463, -79.64398
+  - 43.59605, -79.64229
+  - 43.59383, -79.63896
+  - 43.59243, -79.63900
+  - 43.58920, -79.64281
+  - 43.59267, -79.64856
+  - 43.59393, -79.64725
+  - 43.59322, -79.64606
+  - 43.59350, -79.64566
+  - 43.59423, -79.64650
+  - 43.59542, -79.64570
+AREA: 330000 sqm
 PURPOSE:
-  - commercial complex
   - retail
-BUILT_FORM:
-  scale: very_large
+EXPERIENCE:
+  openness: very_low (97% of the ground within 150m is under buildings)
+  permeability: high (9.7 street and path junctions per hectare within 250m)
 ADJACENCIES:
-  - transit hub
-  - urban centre
+  - Mississauga Celebration Square Amphitheatre (50m south)
+  - Mississauga Civic Centre (110m south)
+  - Living Arts Centre (130m southwest)
+  - Hazel McCallion Central Library (190m south)
+CONNECTIVITY:
+  nearest_station: Cooksville GO (1.6km)
+  nearest_bus_station: City Centre Transit Terminal (20m)
+PART_OF: Ontario
+TEMPORAL:
+  opening_hours: Mo-Sa 10:00-21:00, Su 11:00-19:00
+LIFESPAN:
+  opened: 1973
+SOURCE:
+  - OpenStreetMap contributors (way/680646318), ODbL
+  - Wikidata (Q1629202), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

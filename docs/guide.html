@@ -45,43 +45,45 @@
     <div class="wrap">
       <section class="row" id="three-lines">
         <h2>Start with three lines</h2>
-        <div><p>Every file needs a name, a type and a location. Latitude comes first, then longitude.</p><pre class="block" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Victoria Park</span>
+        <div><p>Every file needs a name, a type and a location. Latitude comes first, then longitude. The examples on this page describe Old Market Square in Nottingham.</p><pre class="block" tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Old Market Square, Nottingham</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9564, -1.1389</span></pre><p>There are ten types: public space, street, building, transport hub, infrastructure, natural feature, district, landmark, threshold and hybrid. If two fit, choose the one a visitor would say. A railway station in a grand building is a <code>transport_hub</code>.</p></div>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.95337, -1.15016</span></pre><p>There are ten types: public space, street, building, transport hub, infrastructure, natural feature, district, landmark, threshold and hybrid. If two fit, choose the one a visitor would say. A railway station in a grand building is a <code>transport_hub</code>.</p></div>
       </section>
       <section class="row" id="purpose">
         <h2>Say what it is for</h2>
         <div><p>List the uses, most important first, each on its own line after two spaces and a dash. Say what people really do there, and not only what it was built for.</p><pre class="block" tabindex="0"><span class="geon-section">PURPOSE:</span>
-<span class="geon-list">  - recreation</span>
-<span class="geon-list">  - walking route to the city centre</span>
-<span class="geon-list">  - lunch breaks (office workers)</span></pre></div>
+<span class="geon-list">  - public square</span>
+<span class="geon-list">  - events</span>
+<span class="geon-list">  - meeting place</span></pre></div>
       </section>
       <section class="row" id="experience">
         <h2>Say how it feels</h2>
-        <div><p>Thirteen qualities have shared scales, so that two places can be compared. Use the ones you noticed and leave out the rest.</p><pre class="block" tabindex="0"><span class="geon-section">EXPERIENCE:</span>
-  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
-  <span class="geon-key">noise_level:</span> <span class="geon-value">moderate (road on the north side)</span>
-  <span class="geon-key">sense_of_safety:</span> <span class="geon-value">safe (daytime), neutral (after dark)</span></pre><p>A note in brackets explains a value, and a second value covers a different time. The <a href="spec.html#32-experiential-qualities">specification lists every scale</a>. For anything a scale can't say, use <code>CHARACTER</code>.</p></div>
+        <div><p>Thirteen qualities have shared scales, so that two places can be compared. Use the ones you noticed and leave out the rest. These two were calculated from a map, and the note in brackets says how.</p><pre class="block" tabindex="0"><span class="geon-section">EXPERIENCE:</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">low (54% of the ground within 150m is under buildings)</span>
+  <span class="geon-key">permeability:</span> <span class="geon-value">high (10.6 street and path junctions per hectare within 250m)</span></pre><p>The others need somebody to go there. A second value can cover a different time, written as <code>sense_of_safety: safe (daytime), neutral (after dark)</code>. The <a href="spec.html#32-experiential-qualities">specification lists every scale</a>. For anything a scale can't say, use <code>CHARACTER</code>.</p></div>
       </section>
       <section class="row" id="around">
         <h2>Say what is around it</h2>
         <div><p>Name the neighbours and give a direction or a distance. This saves the reader from working it out from coordinates.</p><pre class="block" tabindex="0"><span class="geon-section">ADJACENCIES:</span>
-<span class="geon-list">  - swimming baths (immediate south)</span>
-<span class="geon-list">  - tram stop (400m west)</span>
+<span class="geon-list">  - Council House (40m east)</span>
+<span class="geon-list">  - St Peter with St James Church (120m southeast)</span>
+<span class="geon-list">  - Theatre Royal (200m north)</span>
+<span class="geon-list">  - Royal Concert Hall (240m northwest)</span>
 <span class="geon-section">CONNECTIVITY:</span>
-  <span class="geon-key">pedestrian_entries:</span> <span class="geon-value">4</span>
-  <span class="geon-key">cycling:</span> <span class="geon-value">shared path</span>
-<span class="geon-key">PART_OF:</span> <span class="geon-value">Sneinton</span></pre><p>To describe places inside this one, such as the stalls in a market, nest them under <code>CONTAINS</code>. The <a href="examples.html#birmingham-bullring-markets">Bullring Markets example</a> shows how.</p></div>
+  <span class="geon-key">nearest_station:</span> <span class="geon-value">Nottingham (720m)</span>
+  <span class="geon-key">nearest_tram_stop:</span> <span class="geon-value">Old Market Square (10m)</span>
+  <span class="geon-key">nearest_bus_station:</span> <span class="geon-value">Broad Marsh Bus Station (470m)</span>
+<span class="geon-key">PART_OF:</span> <span class="geon-value">City of Nottingham</span></pre><p>To describe places inside this one, such as the stalls in a market, nest them under <code>CONTAINS</code>. The <a href="examples.html#bull-ring-markets-birmingham">Bull Ring Markets example</a> shows how.</p></div>
       </section>
       <section class="row" id="source">
         <h2>Say how you know</h2>
-        <div><p>How a place feels is an observation, and somebody made it. Record who, how and when, and how sure you are.</p><pre class="block" tabindex="0"><span class="geon-section">SOURCE:</span>
-<span class="geon-list">  - site visit (2026-05-14, Thursday 12:00-13:00)</span>
-<span class="geon-list">  - OpenStreetMap (2026-05)</span>
+        <div><p>How a place feels is an observation, and somebody made it. Record who, how and when, and how sure you are. For a visit, write the day and the time, as a square on a wet Monday is not the same place on a Saturday.</p><pre class="block" tabindex="0"><span class="geon-section">SOURCE:</span>
+<span class="geon-list">  - OpenStreetMap contributors (relation/1060214), ODbL</span>
+<span class="geon-list">  - Wikidata (Q7084480), CC0</span>
 <span class="geon-section">CONFIDENCE:</span>
-  <span class="geon-key">geometry:</span> <span class="geon-value">high</span>
-  <span class="geon-key">experience:</span> <span class="geon-value">medium (one visit, dry weather)</span>
-<span class="geon-key">UPDATED:</span> <span class="geon-value">2026-05-14</span></pre></div>
+  <span class="geon-key">geometry:</span> <span class="geon-value">high (mapped outline, simplified)</span>
+  <span class="geon-key">experience:</span> <span class="geon-value">medium (calculated from the map, not observed)</span>
+<span class="geon-key">UPDATED:</span> <span class="geon-value">2026-12-31</span></pre></div>
       </section>
       <section class="row" id="models">
         <h2>Use it with a language model</h2>

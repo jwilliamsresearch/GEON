@@ -1,0 +1,32 @@
+PLACE: Sherwood Forest National Nature Reserve
+TYPE: natural_feature
+ID: osm:way/29432331
+LOCATION: 53.20837, -1.08393
+BOUNDARY:
+  - 53.19750, -1.10471
+  - 53.21957, -1.10266
+  - 53.21809, -1.07050
+  - 53.21362, -1.06221
+  - 53.20297, -1.05938
+  - 53.19846, -1.06425
+  - 53.20161, -1.07163
+  - 53.19755, -1.09206
+  - 53.19750, -1.10471
+AREA: 6.00 km²
+PURPOSE:
+  - nature conservation
+EXPERIENCE:
+  openness: very_low (100% of the ground within 150m is under buildings or trees)
+  permeability: very_low (0.5 street and path junctions per hectare within 250m)
+ADJACENCIES:
+  - Thynghowe (20m west)
+  - St Mary's Church (300m southeast)
+  - Budby Castle (550m northeast)
+PART_OF: Nottinghamshire
+SOURCE:
+  - OpenStreetMap contributors (way/29432331), ODbL
+  - Wikidata (Q919191), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

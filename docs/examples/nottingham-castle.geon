@@ -1,33 +1,47 @@
 PLACE: Nottingham Castle
 TYPE: landmark
-LOCATION: 52.94900, -1.15600
-ELEVATION: 40m above river level
+ID: osm:way/16459858
+LOCATION: 52.94940, -1.15451
+BOUNDARY:
+  - 52.94921, -1.15455
+  - 52.94928, -1.15435
+  - 52.94941, -1.15448
+  - 52.94934, -1.15467
+  - 52.94941, -1.15474
+  - 52.94940, -1.15488
+  - 52.94954, -1.15505
+  - 52.94972, -1.15459
+  - 52.94919, -1.15400
+  - 52.94905, -1.15437
+  - 52.94921, -1.15455
+AREA: 2000 sqm
 PURPOSE:
-  - tourism (museum and gallery)
   - heritage
-  - recreation
 EXPERIENCE:
-  openness: medium
-  enclosure: medium
-  accessibility: medium
-  safety: high
+  openness: high (18% of the ground within 150m is under buildings or trees)
+  permeability: very_high (19.4 street and path junctions per hectare within 250m)
 CHARACTER:
-  - 17th-century ducal mansion on medieval castle site
-  - panoramic views across Nottingham from Castle Rock
-  - Robin Hood heritage and legend connections
+  - listed as scheduled monument
+  - listed as Grade I listed building
 ADJACENCIES:
-  - Ye Olde Trip to Jerusalem (50m south)
-  - Castle Boulevard (immediate south)
-  - The Park Estate (west)
+  - Brewhouse Yard (70m east)
+  - Ye Olde Trip to Jerusalem (90m east)
+  - Grace Church (170m southeast)
+  - University of Nottingham Castle Meadow Campus (240m south)
 CONNECTIVITY:
-  pedestrian_access: stepped and ramped
-  vehicular_access: limited
-  nearest_tram: Nottingham station (400m)
-TEMPORAL:
-  opening_hours: 10:00-17:00 (Tue-Sun)
-  peak_season: summer (June-August)
-  events: seasonal exhibitions
+  nearest_station: Nottingham (640m)
+  nearest_tram_stop: Old Market Square (470m)
+  nearest_bus_station: Broad Marsh Bus Station (470m)
+  wheelchair_access: no
+PART_OF: City of Nottingham
+LIFESPAN:
+  established: 1067
+BUILT_FORM:
+  architect: Thomas Chambers Hine
 SOURCE:
-  - Nottingham City Council
-  - OpenStreetMap
-UPDATED: 2025-01-15
+  - OpenStreetMap contributors (way/16459858), ODbL
+  - Wikidata (Q17642916), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

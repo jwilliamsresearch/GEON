@@ -1,0 +1,35 @@
+PLACE: Old Market Square, Nottingham
+TYPE: public_space
+ID: osm:relation/1060214
+LOCATION: 52.95337, -1.15016
+BOUNDARY:
+  - 52.95359, -1.15117
+  - 52.95354, -1.15012
+  - 52.95358, -1.14922
+  - 52.95324, -1.14920
+  - 52.95306, -1.15063
+  - 52.95350, -1.15113
+  - 52.95359, -1.15117
+AREA: 5600 sqm
+PURPOSE:
+  - public square
+EXPERIENCE:
+  openness: low (54% of the ground within 150m is under buildings)
+  permeability: high (10.6 street and path junctions per hectare within 250m)
+ADJACENCIES:
+  - Council House (40m east)
+  - St Peter with St James Church (120m southeast)
+  - Theatre Royal (200m north)
+  - Royal Concert Hall (240m northwest)
+CONNECTIVITY:
+  nearest_station: Nottingham (720m)
+  nearest_tram_stop: Old Market Square (10m)
+  nearest_bus_station: Broad Marsh Bus Station (470m)
+PART_OF: City of Nottingham
+SOURCE:
+  - OpenStreetMap contributors (relation/1060214), ODbL
+  - Wikidata (Q7084480), CC0
+CONFIDENCE:
+  geometry: high (mapped outline, simplified)
+  experience: medium (calculated from the map, not observed)
+UPDATED: 2026-12-31

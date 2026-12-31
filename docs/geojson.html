@@ -45,41 +45,45 @@
     <div class="wrap">
       <section class="wide">
         <h2>The same place, twice</h2>
-        <p>Both hold the same facts about Nottingham's Market Square.</p>
+        <p>Both hold the same facts about Old Market Square in Nottingham, taken from OpenStreetMap.</p>
         <div class="pair">
-          <div class="panel"><header>GEON <span>68 tokens</span></header><pre tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
+          <div class="panel"><header>GEON <span>125 tokens</span></header><pre tabindex="0"><span class="geon-key">PLACE:</span> <span class="geon-value">Old Market Square, Nottingham</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9534, -1.1499</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.95337, -1.15016</span>
 <span class="geon-section">PURPOSE:</span>
-<span class="geon-list">  - civic gathering</span>
-<span class="geon-list">  - events and festivals</span>
+<span class="geon-list">  - public square</span>
 <span class="geon-section">EXPERIENCE:</span>
-  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
-  <span class="geon-key">noise_level:</span> <span class="geon-value">moderate</span>
+  <span class="geon-key">openness:</span> <span class="geon-value">low (54% of the ground within 150m is under buildings)</span>
+  <span class="geon-key">permeability:</span> <span class="geon-value">high (10.6 street and path junctions per hectare within 250m)</span>
 <span class="geon-section">ADJACENCIES:</span>
-<span class="geon-list">  - Council House (immediate east)</span></pre></div>
-          <div class="panel"><header>GeoJSON <span>132 tokens, or 76 on one line</span></header><pre tabindex="0">{
+<span class="geon-list">  - Council House (40m east)</span>
+<span class="geon-list">  - St Peter with St James Church (120m southeast)</span>
+<span class="geon-list">  - Theatre Royal (200m north)</span>
+<span class="geon-list">  - Royal Concert Hall (240m northwest)</span></pre></div>
+          <div class="panel"><header>GeoJSON <span>188 tokens, or 129 on one line</span></header><pre tabindex="0">{
   "type": "Feature",
   "geometry": {
     "type": "Point",
     "coordinates": [
-      -1.1499,
-      52.9534
+      -1.15016,
+      52.95337
     ]
   },
   "properties": {
-    "name": "Nottingham Market Square",
+    "name": "Old Market Square, Nottingham",
     "geon_type": "public_space",
     "purpose": [
-      "civic gathering",
-      "events and festivals"
+      "public square"
     ],
     "experience": {
-      "openness": "high",
-      "noise_level": "moderate"
+      "openness": "low (54% of the ground within 150m is under buildings)",
+      "permeability": "high (10.6 street and path junctions per hectare within 250m)"
     },
     "adjacencies": [
-      "Council House (immediate east)"
+      "Council House (40m east)",
+      "St Peter with St James Church (120m southeast)",
+      "Theatre Royal (200m north)",
+      "Royal Concert Hall (240m northwest)"
     ]
   }
 }</pre></div>
@@ -87,7 +91,7 @@
       </section>
       <section class="row" id="tokens">
         <h2>How many tokens</h2>
-        <div><p>In this example GEON takes 68 tokens. GeoJSON takes 132 laid out in the usual way, and 76 with every space and line break removed. Most of the saving is in brackets, quotes and indentation.</p><p>So if you only care about size, compact GeoJSON comes close. It is also hard for a person to read, and its property names mean whatever their author decided. Across the fuller comparison in <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the paper</a>, GEON used 20% fewer tokens.</p><p>Counted with the <code>cl100k_base</code> tokeniser. Other models count a little differently.</p></div>
+        <div><p>It depends on how the GeoJSON is written. In this example GEON takes 125 tokens, and GeoJSON takes 188 laid out in the usual way or 129 on one line.</p><p>Across all 11 <a href="examples.html">example places</a>, outlines included, GEON uses <strong>25% fewer</strong> tokens than GeoJSON in the usual layout, and <strong>15% more</strong> than GeoJSON on one line.</p><p>So size alone is not a reason to choose GEON. If tokens are all that matter, send compact GeoJSON. GEON is for when a person has to read, write or check the same file that the model sees. <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">The paper</a> found GEON 20% smaller than GeoJSON in the usual layout, on one test document.</p><p>Counted with the <code>cl100k_base</code> tokeniser. Other models count a little differently.</p></div>
       </section>
       <section class="row" id="differences">
         <h2>How they differ</h2>
@@ -110,7 +114,7 @@
         <div><p>The <a href="check.html">checker</a> turns GEON into GeoJSON in the browser, and the <a href="explore.html">Map Explorer</a> goes the other way. In Python:</p><pre class="block" tabindex="0">import json
 import geon
 
-place = geon.parse(open("square.geon").read())
+place = geon.parse(open("old-market-square-nottingham.geon").read())
 json.dump(geon.to_geojson(place), open("square.geojson", "w"))
 
 back = geon.from_geojson(json.load(open("square.geojson")))</pre><p>Going to GeoJSON leaves out nested places, views, lifespan and history. Coming back, the converter restores the name, type, location, boundary, purposes, experience and sources. Keep the GEON file as the original.</p></div>

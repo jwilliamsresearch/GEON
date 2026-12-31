@@ -55,34 +55,33 @@
         </div>
         <div class="stage">
           <div class="shape"><div id="heroMap" aria-hidden="true"></div></div>
-          <div class="card"><pre id="heroGeon" aria-label="Example GEON file"><span class="geon-key">PLACE:</span> <span class="geon-value">Nottingham Market Square</span>
+          <div class="card"><pre id="heroGeon" aria-label="Example GEON file"><span class="geon-key">PLACE:</span> <span class="geon-value">Old Market Square, Nottingham</span>
 <span class="geon-key">TYPE:</span> <span class="geon-value">public_space</span>
-<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.9534, -1.1499</span>
-<span class="geon-key">AREA:</span> <span class="geon-value">22000 sqm</span>
+<span class="geon-key">LOCATION:</span> <span class="geon-coord">52.95337, -1.15016</span>
+<span class="geon-key">AREA:</span> <span class="geon-value">5600 sqm</span>
 <span class="geon-section">PURPOSE:</span>
-<span class="geon-list">  - civic gathering</span>
-<span class="geon-list">  - events</span>
+<span class="geon-list">  - public square</span>
 <span class="geon-section">EXPERIENCE:</span>
-  <span class="geon-key">openness:</span> <span class="geon-value">high</span>
-  <span class="geon-key">activity_density:</span> <span class="geon-value">busy</span></pre></div>
+  <span class="geon-key">openness:</span> <span class="geon-value">low</span>
+  <span class="geon-key">permeability:</span> <span class="geon-value">high</span></pre></div>
           <p class="credit">Map: <a href="https://openfreemap.org">OpenFreeMap</a>, &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
         </div>
       </div>
     </div>
     <div class="wrap">
       <div class="facts">
-        <div class="sky"><strong>20%</strong>fewer tokens than the same facts in GeoJSON</div>
-        <div class="mint"><strong>8.8</strong>facts in every 100 tokens, 31% more than GeoJSON</div>
+        <div class="sky"><strong>25%</strong>fewer tokens than GeoJSON laid out in the usual way</div>
+        <div class="mint"><strong>11</strong>real places to read, copy and check</div>
         <div class="sun"><strong>13</strong>shared scales for how a place feels</div>
         <div class="coral"><strong>3</strong>required fields: a name, a type and a location</div>
       </div>
-      <p class="note">Token figures are from <a href="https://jameswil.com/assets/papers/Williams2026GEON.pdf">the GEON paper</a> (Williams, 2026). <a href="geojson.html">See how the formats compare</a>.</p>
+      <p class="note">Measured across the <a href="examples.html">11 example places</a>, all built from OpenStreetMap and Wikidata. GeoJSON squeezed onto one line is smaller still, though hard to read: GEON takes 15% more than that. <a href="geojson.html">See how the formats compare</a>.</p>
 
       <section class="wide" id="demo">
         <h2>From a map to an answer</h2>
         <p>Choose a place to see it as GEON, as GeoJSON, and as something a language model could say about it.</p>
         <div class="chips">
-          <button class="chip place-chip active" onclick="selectPlace(0)">Market Square</button>
+          <button class="chip place-chip active" onclick="selectPlace(0)">Old Market Square</button>
           <button class="chip place-chip" onclick="selectPlace(1)">Nottingham Castle</button>
           <button class="chip place-chip" onclick="selectPlace(2)">Sherwood Forest</button>
         </div>
@@ -90,7 +89,7 @@
           <div class="panel"><header>Map <span>Select a marker to switch</span></header><div id="demoMap"></div></div>
           <div class="panel"><header>GEON <span id="geonTokenBadge"></span></header><pre id="geonOutput" tabindex="0"></pre></div>
           <div class="panel"><header>GeoJSON <span id="geojsonTokenBadge"></span></header><pre id="geojsonOutput" tabindex="0"></pre></div>
-          <div class="panel"><header>Example answer <span id="llmFieldsBadge"></span></header><div class="llm-content" id="llmOutput" tabindex="0"></div></div>
+          <div class="panel"><header>Answer <span id="llmFieldsBadge"></span></header><div class="llm-content" id="llmOutput" tabindex="0"></div></div>
         </div>
       </section>
 
@@ -141,12 +140,12 @@
 import geon
 
 place = geon.parse("""
-PLACE: Victoria Park
+PLACE: Old Market Square
 TYPE: public_space
-LOCATION: 52.9564, -1.1389
+LOCATION: 52.95337, -1.15016
 """)
 
-print(place.place)                  # Victoria Park
+print(place.place)                  # Old Market Square
 print(geon.validate(place).valid)   # True
 print(geon.to_geojson(place))</pre>
             <pre id="lib-rs" class="lib-content" tabindex="0">cargo add --git https://github.com/jwilliamsresearch/GEON.git geon-rs
@@ -154,19 +153,19 @@ print(geon.to_geojson(place))</pre>
 use geon_rs::parse;
 
 fn main() {
-    let place = parse("PLACE: Victoria Park\nTYPE: public_space\nLOCATION: 52.9564, -1.1389");
-    println!("{}", place.place);   // Victoria Park
+    let place = parse("PLACE: Old Market Square\nTYPE: public_space\nLOCATION: 52.95337, -1.15016");
+    println!("{}", place.place);   // Old Market Square
 }</pre>
             <pre id="lib-js" class="lib-content" tabindex="0">git clone https://github.com/jwilliamsresearch/GEON.git
 
 // The library is TypeScript source, not yet on npm. Run with: npx tsx example.ts
 import { parse } from './GEON/geon-js/src';
 
-const place = parse(`PLACE: Victoria Park
+const place = parse(`PLACE: Old Market Square
 TYPE: public_space
-LOCATION: 52.9564, -1.1389`);
+LOCATION: 52.95337, -1.15016`);
 
-console.log(place.place);   // Victoria Park</pre>
+console.log(place.place);   // Old Market Square</pre>
           </div>
         </div>
       </section>
@@ -175,7 +174,7 @@ console.log(place.place);   // Victoria Park</pre>
         <h2>Common questions</h2>
         <div class="qa">
           <div><h3>Does it replace GeoJSON?</h3><p>No. GeoJSON is still the right choice for drawing shapes and storing geometry. GEON is for the point where a person or a model has to reason about a place. <a href="geojson.html">Compare the two</a>.</p></div>
-          <div><h3>Do language models reason better with it?</h3><p>That has not been measured yet. The paper shows that GEON uses fewer tokens and carries more facts in each, and that two models could describe a place from it. A comparison of reasoning quality is future work.</p></div>
+          <div><h3>Do language models reason better with it?</h3><p>That has not been measured yet. The paper shows that two models could describe a place from a GEON file. It measured size and not reasoning. A comparison of reasoning quality is future work.</p></div>
           <div><h3>Do I need to write code?</h3><p>No. The <a href="form.html">Place Builder</a> writes the file for you, and any text editor will do if you would rather type it.</p></div>
           <div><h3>Is it free to use?</h3><p>Yes. The specification is CC BY 4.0 and the libraries are MIT, so both can be used commercially.</p></div>
           <div><h3>Is it finished?</h3><p>It is a draft at version 0.1.1. Comments are welcome through <a href="https://github.com/jwilliamsresearch/GEON/issues">GitHub issues</a>.</p></div>
@@ -213,7 +212,7 @@ console.log(place.place);   // Victoria Park</pre>
   <script src="site.js"></script>
   <script src="shared/map/leaflet.js"></script>
   <script src="shared/map/basemap.js"></script>
-  <script src="hero-data.js"></script>
+  <script src="places.js"></script>
   <script src="home.js"></script>
 </body>
 

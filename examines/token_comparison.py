@@ -1,4 +1,7 @@
-"""Compare token counts between GEON, GeoJSON, WKT, and other formats.
+"""MOCK DATA: this script measures the made-up document used in the 2026 paper. Its places are real
+but its figures are not. For real places see docs/examples.
+
+Compare token counts between GEON, GeoJSON, WKT, and other formats.
 
 This script encodes the **same spatial data** in multiple formats and
 counts the tokens each representation consumes.  This is directly
