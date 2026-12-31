@@ -78,7 +78,7 @@ Each implementation parses and generates GEON and converts from GeoJSON. The Pyt
 
 ## Status
 
-**GEON is complete and no longer supported.** Version 0.1.1, December 2026, is the final version. The site, specification and code stay online and free to use, but there will be no further updates, fixes or support. The licences let anyone copy it and carry it on.
+**GEON is complete and no longer supported.** Version 0.1.1, December 2026, is the final version. It was made during research roles at the University of Nottingham that have now ended. The site, specification and code stay online and free to use, but there will be no further updates, fixes or support. The licences let anyone copy it and carry it on.
 
 ## Specification
 
